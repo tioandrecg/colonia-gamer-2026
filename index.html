@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Colônia Gamer 2026 • Tio André – Atividades Infantis</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #eef2ff;
+      --ink: #141829;
+      --muted: #5a627a;
+      --border: #dfe4f2;
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --accent: #06b6d4;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --header-bg: linear-gradient(135deg, #161b33 0%, #312e81 60%, #0e7490 100%);
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(20, 24, 41, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: var(--header-bg);
+      color: #fff;
+      padding: 18px 16px 20px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.18);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+    .brand p { font-size: 0.85rem; color: rgba(255, 255, 255, 0.85); }
+
+    .mode-switch {
+      display: flex;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .container { max-width: 980px; margin: 20px auto 48px; padding: 0 14px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title { font-size: 1.08rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s ease;
+      text-decoration: none;
+    }
+
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover:not(:disabled) { filter: brightness(0.94); }
+    .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--border); }
+    .btn-outline:hover:not(:disabled) { background: var(--bg); }
+    .btn-danger { background: #fee2e2; color: #b91c1c; }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; border-radius: 9px; }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+
+    input[type="text"], input[type="password"], input[type="number"], select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    /* LOGÍSTICA */
+    .logistics-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      align-items: center;
+    }
+
+    .logistics-pill {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+
+    .logistics-pill span { display: block; font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .logistics-pill strong { font-size: 0.96rem; color: var(--ink); }
+
+    /* PLACAR DAS EQUIPES */
+    .teams-list { display: grid; gap: 10px; }
+
+    .team-row {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 13px;
+    }
+
+    .team-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .team-xp-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .team-xp-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* AVISOS */
+    .notices-list { display: grid; gap: 10px; }
+
+    .notice-item {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 5px solid var(--warning);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .notice-item h3 { font-size: 0.96rem; font-weight: 800; margin-bottom: 4px; }
+    .notice-item p { font-size: 0.9rem; color: #451a03; }
+
+    /* PROGRAMAÇÃO + CHECKLIST */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .schedule-card {
+      background: var(--surface-soft);
+      border: 1px solid #dbe2fe;
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .schedule-date {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--primary-dark);
+      background: #fff;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .schedule-theme { font-size: 0.96rem; font-weight: 800; }
+    .schedule-details { font-size: 0.85rem; color: var(--muted); }
+
+    .checklist-box {
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed #c7d2fe;
+    }
+
+    .checklist-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 5px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.83rem;
+      margin-bottom: 4px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-item input:checked + span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* GALERIA */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 680px) {
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    }
+
+    .photo-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-thumb-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #e2e8f0;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .photo-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+    .photo-thumb-wrap:hover img { transform: scale(1.03); }
+
+    .photo-meta { padding: 9px 10px; display: flex; flex-direction: column; gap: 8px; }
+    .photo-day { font-size: 0.78rem; font-weight: 700; color: var(--primary-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .photo-actions { display: flex; gap: 6px; }
+    .photo-actions .btn { flex: 1; padding: 7px 8px; font-size: 0.8rem; }
+
+    .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 9px 13px;
+      border-radius: 11px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .upload-dropzone {
+      border: 2px dashed #a5b4fc;
+      background: #f8faff;
+      border-radius: 14px;
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s ease;
+      display: block;
+    }
+
+    .upload-dropzone:hover { border-color: var(--primary); background: #eef2ff; }
+    .upload-dropzone input[type="file"] { display: none; }
+
+    .preview-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .preview-strip img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
+
+    .progress-box { margin-top: 14px; background: #f1f5f9; border-radius: 12px; padding: 12px; display: none; }
+    .progress-box.visible { display: block; }
+    .progress-track { width: 100%; height: 12px; background: #cbd5e1; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.2s ease; }
+
+    .inline-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .inline-row > input { flex: 1; min-width: 160px; }
+
+    .quick-pass-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease;
+      z-index: 9999;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 14, 26, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9990;
+      padding: 16px;
+    }
+
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 76vh; border-radius: 12px; object-fit: contain; }
+
+    .lightbox-bar {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      color: #fff;
+      flex-wrap: wrap;
+    }
+
+    .hidden { display: none !important; }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--muted);
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">🎮</div>
+        <div>
+          <h1>Colônia Gamer 2026</h1>
+          <p>Tio André – Atividades Infantis</p>
+        </div>
+      </div>
+      <nav class="mode-switch" aria-label="Alternar área">
+        <button id="btnModeFamily" class="mode-btn active" type="button">Área das Famílias</button>
+        <button id="btnModeAdmin" class="mode-btn" type="button">Painel Admin</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ÁREA DAS FAMÍLIAS -->
+    <section id="familyView">
+      <!-- LOGÍSTICA RÁPIDA -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📍 Informações Rápidas</h2>
+          <button id="btnRefreshPublic" class="btn btn-outline btn-sm" type="button">Atualizar tudo</button>
+        </div>
+        <div id="publicLogisticsBar" class="logistics-bar"></div>
+      </div>
+
+      <!-- PLACAR GAMER AO VIVO -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🏆 Placar das Equipes (XP ao Vivo)</h2>
+        </div>
+        <div id="publicTeamsList" class="teams-list"></div>
+      </div>
+
+      <!-- AVISOS -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📢 Avisos do Tio André</h2>
+        </div>
+        <div id="publicNoticesList" class="notices-list"></div>
+      </div>
+
+      <!-- PROGRAMAÇÃO + CHECKLIST DA MOCHILA -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📅 Programação &amp; 🎒 O que levar</h2>
+        </div>
+        <div id="publicScheduleGrid" class="schedule-grid"></div>
+      </div>
+
+      <!-- GALERIA DE FOTOS -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📸 Galeria de Fotos</h2>
+          <div id="galleryHeaderActions" class="hidden inline-row">
+            <button id="btnRefreshGallery" class="btn btn-outline btn-sm" type="button">Atualizar fotos</button>
+            <button id="btnFamilyLogout" class="btn btn-outline btn-sm" type="button">Sair</button>
+          </div>
+        </div>
+
+        <form id="familyLoginBox">
+          <p class="muted" style="margin-bottom: 12px;">
+            Digite a senha única das famílias (enviada no WhatsApp) para visualizar e baixar todas as fotos sem lotar a memória do celular.
+          </p>
+          <div class="inline-row">
+            <input
+              id="familyPasswordInput"
+              type="text"
+              placeholder="Senha das famílias (padrão: GAMER2026)"
+              autocomplete="off"
+              autocapitalize="characters"
+              required
+            />
+            <button id="btnFamilyLogin" class="btn btn-primary" type="submit">Acessar Galeria</button>
+          </div>
+          <p id="familyLoginError" class="muted hidden" style="color: var(--danger); margin-top: 8px; font-weight: 700;"></p>
+        </form>
+
+        <div id="familyGalleryBox" class="hidden">
+          <div id="galleryFilterBar" class="filter-bar"></div>
+          <div id="familyGalleryGrid" class="gallery-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAINEL ADMINISTRATIVO -->
+    <section id="adminView" class="hidden">
+      <div id="adminLoginCard" class="card">
+        <div class="card-header">
+          <h2 class="card-title">🔐 Acesso do Tio André (Admin)</h2>
+        </div>
+        <form id="adminLoginForm">
+          <div class="field">
+            <label for="adminPasswordInput">Senha do Administrador</label>
+            <input id="adminPasswordInput" type="password" placeholder="Digite a senha do painel admin" required />
+          </div>
+          <button class="btn btn-primary" type="submit">Entrar no Painel</button>
+          <p id="adminLoginError" class="muted hidden" style="color: var(--danger); margin-top: 8px; font-weight: 700;"></p>
+        </form>
+      </div>
+
+      <div id="adminDashboard" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🛠️ Painel Administrativo</h2>
+            <button id="btnAdminLogout" class="btn btn-outline btn-sm" type="button">Sair do Admin</button>
+          </div>
+
+          <div class="admin-tabs">
+            <button class="tab-btn active" data-tab="tabPhotos" type="button">Adicionar fotos</button>
+            <button class="tab-btn" data-tab="tabTeams" type="button">Placar</button>
+            <button class="tab-btn" data-tab="tabNotices" type="button">Avisos</button>
+            <button class="tab-btn" data-tab="tabSchedule" type="button">Programação</button>
+            <button class="tab-btn" data-tab="tabSettings" type="button">Configurações</button>
+          </div>
+
+          <!-- ABA 1: ADICIONAR FOTOS (SIMPLIFICADA) -->
+          <div id="tabPhotos" class="admin-tab-panel">
+            <div class="quick-pass-box">
+              <div class="card-header" style="margin-bottom: 8px;">
+                <strong style="font-size: 0.92rem;">🔑 Senha única das famílias</strong>
+                <button id="btnCopyWhatsappQuick" class="btn btn-success btn-sm" type="button">
+                  Copiar convite para WhatsApp
+                </button>
+              </div>
+              <div class="inline-row">
+                <input id="quickFamilyPassInput" type="text" autocapitalize="characters" />
+                <button id="btnSaveQuickFamilyPass" class="btn btn-outline btn-sm" type="button">Salvar senha</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="photoDaySelect">Data e tema do dia</label>
+              <select id="photoDaySelect"></select>
+            </div>
+
+            <div class="field">
+              <label>Fotos da galeria do celular</label>
+              <label class="upload-dropzone" for="photoFilesInput">
+                <div style="font-size: 1.8rem; margin-bottom: 4px;">📱📸</div>
+                <strong style="display: block;">Toque para selecionar várias fotos</strong>
+                <span class="muted">As imagens são comprimidas automaticamente antes do envio</span>
+                <input id="photoFilesInput" type="file" accept="image/*" multiple />
+              </label>
+              <div id="selectedCountText" class="muted" style="margin-top: 8px;">Nenhuma foto selecionada.</div>
+              <div id="selectedPreviewStrip" class="preview-strip"></div>
+            </div>
+
+            <button id="btnPublishPhotos" class="btn btn-primary" style="width: 100%;" type="button">
+              Publicar fotos agora
+            </button>
+
+            <div id="uploadProgressBox" class="progress-box">
+              <div style="display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 700;">
+                <span id="uploadProgressLabel">Preparando...</span>
+                <span id="uploadProgressPercent">0%</span>
+              </div>
+              <div class="progress-track">
+                <div id="uploadProgressFill" class="progress-fill"></div>
+              </div>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 22px 0 16px;" />
+            <div class="card-header">
+              <h3 class="card-title" style="font-size: 1rem;">🖼️ Fotos publicadas</h3>
+              <span id="adminPhotoCount" class="muted">0 fotos</span>
+            </div>
+            <div id="adminPhotosGrid" class="gallery-grid"></div>
+          </div>
+
+          <!-- ABA 2: PLACAR DAS EQUIPES -->
+          <div id="tabTeams" class="admin-tab-panel hidden">
+            <p class="muted" style="margin-bottom: 12px;">Ajuste os pontos (XP) de cada equipe e toque em salvar para atualizar ao vivo para as famílias.</p>
+            <div id="adminTeamsEditor" style="display: grid; gap: 10px; margin-bottom: 14px;"></div>
+            <button id="btnSaveTeams" class="btn btn-primary" type="button">Salvar placar</button>
+          </div>
+
+          <!-- ABA 3: AVISOS -->
+          <div id="tabNotices" class="admin-tab-panel hidden">
+            <form id="addNoticeForm" style="margin-bottom: 18px;">
+              <div class="field">
+                <label for="noticeTitleInput">Título do aviso</label>
+                <input id="noticeTitleInput" type="text" placeholder="Ex: Lembrete de sexta-feira" required />
+              </div>
+              <div class="field">
+                <label for="noticeMessageInput">Mensagem para as famílias</label>
+                <textarea id="noticeMessageInput" rows="3" placeholder="Escreva o aviso..." required></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit">Publicar aviso</button>
+            </form>
+            <div id="adminNoticesList" class="notices-list"></div>
+          </div>
+
+          <!-- ABA 4: PROGRAMAÇÃO + CHECKLIST -->
+          <div id="tabSchedule" class="admin-tab-panel hidden">
+            <div id="adminScheduleEditor" style="display: grid; gap: 12px; margin-bottom: 14px;"></div>
+            <div class="inline-row">
+              <button id="btnAddScheduleDay" class="btn btn-outline" type="button">+ Adicionar dia</button>
+              <button id="btnSaveSchedule" class="btn btn-primary" type="button">Salvar programação</button>
+            </div>
+          </div>
+
+          <!-- ABA 5: CONFIGURAÇÕES & LOGÍSTICA -->
+          <div id="tabSettings" class="admin-tab-panel hidden">
+            <div class="field">
+              <label for="settingsFamilyPassInput">Senha padrão das famílias (Área das Famílias)</label>
+              <div class="inline-row">
+                <input id="settingsFamilyPassInput" type="text" autocapitalize="characters" />
+                <button id="btnSaveSettingsFamilyPass" class="btn btn-primary" type="button">Salvar senha</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Convite pronto para enviar no grupo dos pais</label>
+              <button id="btnCopyWhatsappSettings" class="btn btn-success" type="button">
+                Copiar convite para WhatsApp
+              </button>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 18px 0;" />
+
+            <h3 class="card-title" style="font-size: 1rem; margin-bottom: 12px;">📍 Logística &amp; Contato Direto</h3>
+            <div class="field">
+              <label for="logHoursInput">Horário da Colônia</label>
+              <input id="logHoursInput" type="text" placeholder="Ex: 08h00 às 17h00" />
+            </div>
+            <div class="field">
+              <label for="logLocationInput">Nome / Endereço do Local</label>
+              <input id="logLocationInput" type="text" placeholder="Ex: Clube / Rua Exemplo, 123" />
+            </div>
+            <div class="field">
+              <label for="logMapsInput">Link do Google Maps ou Waze (opcional)</label>
+              <input id="logMapsInput" type="text" placeholder="https://maps.google.com/..." />
+            </div>
+            <div class="field">
+              <label for="logWhatsappInput">WhatsApp do Tio André (apenas números com DDD, ex: 5567999999999)</label>
+              <input id="logWhatsappInput" type="text" placeholder="5567999999999" />
+            </div>
+            <button id="btnSaveLogistics" class="btn btn-primary" type="button">Salvar informações de logística</button>
+
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 18px 0;" />
+
+            <div class="field">
+              <label for="settingsNewAdminPassInput">Alterar senha do Painel Administrativo (opcional)</label>
+              <div class="inline-row">
+                <input id="settingsNewAdminPassInput" type="password" placeholder="Nova senha admin (mín. 4 caracteres)" />
+                <button id="btnSaveAdminPass" class="btn btn-outline" type="button">Atualizar senha admin</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <img id="lightboxImg" src="" alt="Foto da Colônia Gamer 2026" />
+    <div class="lightbox-bar">
+      <div id="lightboxCaption" style="font-size: 0.9rem; font-weight: 700;"></div>
+      <div class="inline-row">
+        <button id="btnLbPrev" class="btn btn-outline btn-sm" type="button">◀ Anterior</button>
+        <button id="btnLbNext" class="btn btn-outline btn-sm" type="button">Próxima ▶</button>
+        <a id="btnLbDownload" class="btn btn-success btn-sm" href="#" download>⬇ Baixar foto</a>
+        <button id="btnLbClose" class="btn btn-danger btn-sm" type="button">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const state = {
+      logistics: { hours: "08h00 às 17h00", locationName: "Espaço Colônia Gamer 2026", mapsUrl: "", whatsappNumber: "" },
+      teams: [],
+      schedule: [],
+      notices: [],
+      photos: [],
+      familyPasswordSession: sessionStorage.getItem("cg2026_family_pass") || "",
+      adminPasswordSession: sessionStorage.getItem("cg2026_admin_pass") || "",
+      adminFamilyPassword: "GAMER2026",
+      selectedFilterDay: "all",
+      selectedFiles: [],
+      lightboxIndex: 0,
+      filteredPhotos: []
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function apiFetch(url, options = {}) {
+      const res = await fetch(url, options);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Erro na comunicação com o servidor.");
+      return data;
+    }
+
+    function switchMode(mode) {
+      const isAdmin = mode === "admin";
+      $("familyView").classList.toggle("hidden", isAdmin);
+      $("adminView").classList.toggle("hidden", !isAdmin);
+      $("btnModeFamily").classList.toggle("active", !isAdmin);
+      $("btnModeAdmin").classList.toggle("active", isAdmin);
+    }
+
+    $("btnModeFamily").addEventListener("click", () => {
+      switchMode("family");
+      loadPublicState();
+      if (state.familyPasswordSession) loadFamilyGallery();
+    });
+
+    $("btnModeAdmin").addEventListener("click", () => {
+      switchMode("admin");
+      if (state.adminPasswordSession) loadAdminState();
+    });
+
+    function renderPublicLogistics() {
+      const l = state.logistics || {};
+      const cleanWa = String(l.whatsappNumber || "").replace(/\D/g, "");
+      const waLink = cleanWa ? `https://wa.me/${cleanWa}?text=${encodeURIComponent("Olá Tio André! Sobre a Colônia Gamer 2026...")}` : "";
+      const mapsBtn = l.mapsUrl
+        ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(l.mapsUrl)}" target="_blank" rel="noopener">🗺️ Abrir Mapa</a>`
+        : "";
+      const waBtn = waLink
+        ? `<a class="btn btn-success btn-sm" href="${waLink}" target="_blank" rel="noopener">💬 Falar com Tio André</a>`
+        : "";
+
+      $("publicLogisticsBar").innerHTML = `
+        <div class="logistics-pill">
+          <span>⏰ Horário</span>
+          <strong>${escapeHtml(l.hours || "08h00 às 17h00")}</strong>
+        </div>
+        <div class="logistics-pill">
+          <span>📍 Local</span>
+          <strong>${escapeHtml(l.locationName || "Colônia Gamer 2026")}</strong>
+        </div>
+        ${(mapsBtn || waBtn) ? `<div class="inline-row">${mapsBtn}${waBtn}</div>` : ""}
+      `;
+    }
+
+    function renderPublicTeams() {
+      const box = $("publicTeamsList");
+      if (!state.teams.length) {
+        box.innerHTML = '<div class="empty-state">Equipes em definição.</div>';
+        return;
+      }
+      const sorted = [...state.teams].sort((a, b) => (b.points || 0) - (a.points || 0));
+      const maxPts = Math.max(100, ...sorted.map((t) => Number(t.points) || 0));
+      box.innerHTML = sorted
+        .map((t, idx) => {
+          const pct = Math.max(8, Math.round(((Number(t.points) || 0) / maxPts) * 100));
+          const medal = idx === 0 ? "👑 " : "";
+          return `
+            <div class="team-row">
+              <div class="team-top">
+                <span>${medal}${escapeHtml(t.emoji || "🎮")} ${escapeHtml(t.name)}</span>
+                <span style="color: ${escapeHtml(t.color || "#4f46e5")}">${Number(t.points) || 0} XP</span>
+              </div>
+              <div class="team-xp-track">
+                <div class="team-xp-fill" style="width: ${pct}%; background: ${escapeHtml(t.color || "#4f46e5")};"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderPublicNotices() {
+      const box = $("publicNoticesList");
+      if (!state.notices.length) {
+        box.innerHTML = '<div class="empty-state">Nenhum aviso publicado no momento.</div>';
+        return;
+      }
+      box.innerHTML = state.notices
+        .map(
+          (n) => `
+          <div class="notice-item">
+            <h3>${escapeHtml(n.title)}</h3>
+            <p>${escapeHtml(n.message)}</p>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function getCheckedItems() {
+      try {
+        return JSON.parse(localStorage.getItem("cg2026_bag_checks") || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function renderPublicSchedule() {
+      const grid = $("publicScheduleGrid");
+      if (!state.schedule.length) {
+        grid.innerHTML = '<div class="empty-state">Programação em atualização.</div>';
+        return;
+      }
+      const checkedMap = getCheckedItems();
+      grid.innerHTML = state.schedule
+        .map((day) => {
+          const items = Array.isArray(day.checklist) ? day.checklist : [];
+          const checklistHtml = items.length
+            ? `
+              <div class="checklist-box">
+                <div class="checklist-title">🎒 O que levar:</div>
+                ${items
+                  .map((item, i) => {
+                    const key = `${day.id}:${i}`;
+                    const checked = checkedMap[key] ? "checked" : "";
+                    return `
+                      <label class="check-item">
+                        <input type="checkbox" class="bag-check" data-key="${escapeHtml(key)}" ${checked} />
+                        <span>${escapeHtml(item)}</span>
+                      </label>
+                    `;
+                  })
+                  .join("")}
+              </div>
+            `
+            : "";
+          return `
+            <div class="schedule-card">
+              <span class="schedule-date">${escapeHtml(day.dateLabel)}</span>
+              <div class="schedule-theme">${escapeHtml(day.theme)}</div>
+              <div class="schedule-details">${escapeHtml(day.details)}</div>
+              ${checklistHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      grid.querySelectorAll(".bag-check").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          const map = getCheckedItems();
+          map[cb.dataset.key] = cb.checked;
+          localStorage.setItem("cg2026_bag_checks", JSON.stringify(map));
+        });
+      });
+    }
+
+    async function loadPublicState() {
+      try {
+        const data = await apiFetch("/api/state");
+        state.logistics = data.logistics || state.logistics;
+        state.teams = data.teams || [];
+        state.schedule = data.schedule || [];
+        state.notices = data.notices || [];
+        renderPublicLogistics();
+        renderPublicTeams();
+        renderPublicNotices();
+        renderPublicSchedule();
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    $("btnRefreshPublic").addEventListener("click", async () => {
+      await loadPublicState();
+      if (state.familyPasswordSession) await loadFamilyGallery();
+      showToast("Tudo atualizado!");
+    });
+
+    // ÁREA DAS FAMÍLIAS
+    async function unlockFamilyGallery(password) {
+      const data = await apiFetch("/api/verify-family", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password })
+      });
+      state.familyPasswordSession = password.trim().toUpperCase();
+      sessionStorage.setItem("cg2026_family_pass", state.familyPasswordSession);
+      state.photos = data.photos || [];
+      state.logistics = data.logistics || state.logistics;
+      state.teams = data.teams || state.teams;
+      state.schedule = data.schedule || state.schedule;
+      state.notices = data.notices || state.notices;
+      renderPublicLogistics();
+      renderPublicTeams();
+      renderPublicNotices();
+      renderPublicSchedule();
+      $("familyLoginBox").classList.add("hidden");
+      $("familyGalleryBox").classList.remove("hidden");
+      $("galleryHeaderActions").classList.remove("hidden");
+      renderFamilyGallery();
+    }
+
+    async function loadFamilyGallery() {
+      if (!state.familyPasswordSession) return;
+      try {
+        const data = await apiFetch("/api/photos", {
+          headers: { "X-Family-Password": state.familyPasswordSession }
+        });
+        state.photos = data.photos || [];
+        $("familyLoginBox").classList.add("hidden");
+        $("familyGalleryBox").classList.remove("hidden");
+        $("galleryHeaderActions").classList.remove("hidden");
+        renderFamilyGallery();
+      } catch {
+        sessionStorage.removeItem("cg2026_family_pass");
+        state.familyPasswordSession = "";
+        $("familyLoginBox").classList.remove("hidden");
+        $("familyGalleryBox").classList.add("hidden");
+        $("galleryHeaderActions").classList.add("hidden");
+      }
+    }
+
+    $("familyLoginBox").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = $("familyLoginError");
+      errEl.classList.add("hidden");
+      const pass = $("familyPasswordInput").value.trim();
+      if (!pass) return;
+      try {
+        $("btnFamilyLogin").disabled = true;
+        await unlockFamilyGallery(pass);
+        showToast("Galeria liberada!");
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove("hidden");
+      } finally {
+        $("btnFamilyLogin").disabled = false;
+      }
+    });
+
+    $("btnRefreshGallery").addEventListener("click", async () => {
+      await Promise.all([loadPublicState(), loadFamilyGallery()]);
+      showToast("Galeria atualizada!");
+    });
+
+    $("btnFamilyLogout").addEventListener("click", () => {
+      sessionStorage.removeItem("cg2026_family_pass");
+      state.familyPasswordSession = "";
+      $("familyPasswordInput").value = "";
+      $("familyLoginBox").classList.remove("hidden");
+      $("familyGalleryBox").classList.add("hidden");
+      $("galleryHeaderActions").classList.add("hidden");
+    });
+
+    function renderFamilyGallery() {
+      const filterBar = $("galleryFilterBar");
+      const grid = $("familyGalleryGrid");
+
+      const dayOptions = [{ id: "all", label: `Todas (${state.photos.length})` }];
+      const seen = new Set();
+      for (const p of state.photos) {
+        if (!seen.has(p.dayId)) {
+          seen.add(p.dayId);
+          dayOptions.push({ id: p.dayId, label: p.dayLabel });
+        }
+      }
+
+      filterBar.innerHTML = dayOptions
+        .map(
+          (opt) => `
+          <button
+            type="button"
+            class="filter-pill ${state.selectedFilterDay === opt.id ? "active" : ""}"
+            data-day="${escapeHtml(opt.id)}"
+          >${escapeHtml(opt.label)}</button>
+        `
+        )
+        .join("");
+
+      filterBar.querySelectorAll(".filter-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedFilterDay = btn.dataset.day;
+          renderFamilyGallery();
+        });
+      });
+
+      const list =
+        state.selectedFilterDay === "all"
+          ? state.photos
+          : state.photos.filter((p) => p.dayId === state.selectedFilterDay);
+
+      state.filteredPhotos = list;
+
+      if (!list.length) {
+        grid.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;">Nenhuma foto publicada ainda para este filtro.</div>';
+        return;
+      }
+
+      grid.innerHTML = list
+        .map((p, idx) => {
+          const viewUrl = `/api/photo-file?id=${encodeURIComponent(p.id)}`;
+          const dlUrl = `/api/photo-file?id=${encodeURIComponent(p.id)}&download=1`;
+          return `
+            <div class="photo-card">
+              <div class="photo-thumb-wrap" data-idx="${idx}">
+                <img src="${viewUrl}" alt="${escapeHtml(p.dayLabel)}" loading="lazy" />
+              </div>
+              <div class="photo-meta">
+                <div class="photo-day">${escapeHtml(p.dayLabel)}</div>
+                <div class="photo-actions">
+                  <button class="btn btn-outline btn-sm btn-view-photo" data-idx="${idx}" type="button">👁️ Ver</button>
+                  <a class="btn btn-primary btn-sm" href="${dlUrl}" download="${escapeHtml(p.filename || "foto.jpg")}">⬇ Baixar</a>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      grid.querySelectorAll(".photo-thumb-wrap, .btn-view-photo").forEach((el) => {
+        el.addEventListener("click", () => openLightbox(Number(el.dataset.idx)));
+      });
+    }
+
+    // LIGHTBOX
+    function openLightbox(idx) {
+      if (!state.filteredPhotos.length) return;
+      state.lightboxIndex = (idx + state.filteredPhotos.length) % state.filteredPhotos.length;
+      const p = state.filteredPhotos[state.lightboxIndex];
+      $("lightboxImg").src = `/api/photo-file?id=${encodeURIComponent(p.id)}`;
+      $("lightboxCaption").textContent = p.dayLabel;
+      $("btnLbDownload").href = `/api/photo-file?id=${encodeURIComponent(p.id)}&download=1`;
+      $("btnLbDownload").setAttribute("download", p.filename || "colonia-gamer.jpg");
+      $("lightbox").classList.add("open");
+    }
+
+    $("btnLbPrev").addEventListener("click", () => openLightbox(state.lightboxIndex - 1));
+    $("btnLbNext").addEventListener("click", () => openLightbox(state.lightboxIndex + 1));
+    $("btnLbClose").addEventListener("click", () => $("lightbox").classList.remove("open"));
+    $("lightbox").addEventListener("click", (e) => {
+      if (e.target === $("lightbox")) $("lightbox").classList.remove("open");
+    });
+
+    // PAINEL ADMINISTRATIVO
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".admin-tab-panel").forEach((p) => p.classList.add("hidden"));
+        btn.classList.add("active");
+        $(btn.dataset.tab).classList.remove("hidden");
+      });
+    });
+
+    async function loadAdminState(passwordOverride) {
+      const pass = passwordOverride || state.adminPasswordSession;
+      if (!pass) return;
+      const data = await apiFetch("/api/admin-config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "login", adminPassword: pass })
+      });
+      state.adminPasswordSession = pass.trim().toUpperCase();
+      sessionStorage.setItem("cg2026_admin_pass", state.adminPasswordSession);
+      state.adminFamilyPassword = data.familyPassword || "GAMER2026";
+      state.logistics = data.logistics || state.logistics;
+      state.teams = data.teams || [];
+      state.schedule = data.schedule || [];
+      state.notices = data.notices || [];
+      state.photos = data.photos || [];
+
+      $("adminLoginCard").classList.add("hidden");
+      $("adminDashboard").classList.remove("hidden");
+      syncAdminUI();
+    }
+
+    function syncAdminUI() {
+      $("quickFamilyPassInput").value = state.adminFamilyPassword;
+      $("settingsFamilyPassInput").value = state.adminFamilyPassword;
+
+      $("logHoursInput").value = state.logistics.hours || "";
+      $("logLocationInput").value = state.logistics.locationName || "";
+      $("logMapsInput").value = state.logistics.mapsUrl || "";
+      $("logWhatsappInput").value = state.logistics.whatsappNumber || "";
+
+      $("photoDaySelect").innerHTML = state.schedule
+        .map((d) => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.dateLabel)} — ${escapeHtml(d.theme)}</option>`)
+        .join("");
+
+      renderAdminPhotos();
+      renderAdminTeamsEditor();
+      renderAdminNotices();
+      renderAdminScheduleEditor();
+      renderPublicLogistics();
+      renderPublicTeams();
+      renderPublicNotices();
+      renderPublicSchedule();
+    }
+
+    $("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = $("adminLoginError");
+      errEl.classList.add("hidden");
+      try {
+        await loadAdminState($("adminPasswordInput").value);
+        showToast("Painel administrativo liberado!");
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove("hidden");
+      }
+    });
+
+    $("btnAdminLogout").addEventListener("click", () => {
+      sessionStorage.removeItem("cg2026_admin_pass");
+      state.adminPasswordSession = "";
+      $("adminPasswordInput").value = "";
+      $("adminLoginCard").classList.remove("hidden");
+      $("adminDashboard").classList.add("hidden");
+    });
+
+    async function updateFamilyPassword(newPass) {
+      const clean = newPass.trim().toUpperCase();
+      if (!clean) return showToast("Digite uma senha válida.");
+      const data = await apiFetch("/api/admin-config", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Admin-Password": state.adminPasswordSession
+        },
+        body: JSON.stringify({ familyPassword: clean })
+      });
+      state.adminFamilyPassword = data.familyPassword;
+      syncAdminUI();
+      showToast(`Senha das famílias atualizada para: ${state.adminFamilyPassword}`);
+    }
+
+    $("btnSaveQuickFamilyPass").addEventListener("click", () => updateFamilyPassword($("quickFamilyPassInput").value));
+    $("btnSaveSettingsFamilyPass").addEventListener("click", () => updateFamilyPassword($("settingsFamilyPassInput").value));
+
+    async function copyWhatsappInvite() {
+      const siteUrl = window.location.origin;
+      const msg =
+        `🎮 *Colônia Gamer 2026 — Tio André* 🎮\n\n` +
+        `As fotos, placar das equipes, checklist da mochila e avisos já estão no ar!\n\n` +
+        `🔗 Acesse: ${siteUrl}\n` +
+        `🔑 Senha da Galeria: *${state.adminFamilyPassword}*\n\n` +
+        `É só entrar na Área das Famílias e digitar a senha para ver e baixar todas as fotos! 😊`;
+
+      try {
+        await navigator.clipboard.writeText(msg);
+        showToast("Convite copiado para enviar no WhatsApp!");
+      } catch {
+        prompt("Copie a mensagem abaixo para o WhatsApp:", msg);
+      }
+    }
+
+    $("btnCopyWhatsappQuick").addEventListener("click", copyWhatsappInvite);
+    $("btnCopyWhatsappSettings").addEventListener("click", copyWhatsappInvite);
+
+    // COMPRESSÃO + UPLOAD
+    $("photoFilesInput").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      state.selectedFiles = files;
+      $("selectedCountText").textContent = files.length
+        ? `${files.length} foto(s) pronta(s) para publicar.`
+        : "Nenhuma foto selecionada.";
+
+      const strip = $("selectedPreviewStrip");
+      strip.innerHTML = "";
+      files.slice(0, 12).forEach((file) => {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(file);
+        img.onload = () => URL.revokeObjectURL(img.src);
+        strip.appendChild(img);
+      });
+    });
+
+    function compressImageInBrowser(file, maxDimension = 1400, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Falha ao ler imagem."));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Formato de imagem não suportado."));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDimension || height > maxDimension) {
+              if (width >= height) {
+                height = Math.round((height * maxDimension) / width);
+                width = maxDimension;
+              } else {
+                width = Math.round((width * maxDimension) / height);
+                height = maxDimension;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            resolve({
+              dataBase64: dataUrl,
+              mimeType: "image/jpeg",
+              filename: file.name.replace(/\.[^.]+$/, "") + ".jpg"
+            });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    $("btnPublishPhotos").addEventListener("click", async () => {
+      if (!state.selectedFiles.length) return showToast("Selecione pelo menos uma foto da galeria.");
+
+      const select = $("photoDaySelect");
+      const dayId = select.value;
+      const dayLabel = select.options[select.selectedIndex]?.textContent || "Colônia Gamer";
+
+      const progressBox = $("uploadProgressBox");
+      const progressLabel = $("uploadProgressLabel");
+      const progressPercent = $("uploadProgressPercent");
+      const progressFill = $("uploadProgressFill");
+
+      $("btnPublishPhotos").disabled = true;
+      progressBox.classList.add("visible");
+
+      const total = state.selectedFiles.length;
+      let uploaded = 0;
+
+      try {
+        for (let i = 0; i < total; i++) {
+          const file = state.selectedFiles[i];
+          const pctStart = Math.round((i / total) * 100);
+          progressLabel.textContent = `Otimizando e enviando foto ${i + 1} de ${total}...`;
+          progressPercent.textContent = `${pctStart}%`;
+          progressFill.style.width = `${pctStart}%`;
+
+          const compressed = await compressImageInBrowser(file);
+          const res = await apiFetch("/api/photos", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Admin-Password": state.adminPasswordSession
+            },
+            body: JSON.stringify({
+              dayId,
+              dayLabel,
+              dataBase64: compressed.dataBase64,
+              mimeType: compressed.mimeType,
+              filename: compressed.filename
+            })
+          });
+
+          if (res.photo) state.photos.unshift(res.photo);
+          uploaded++;
+          const pctDone = Math.round((uploaded / total) * 100);
+          progressPercent.textContent = `${pctDone}%`;
+          progressFill.style.width = `${pctDone}%`;
+        }
+
+        progressLabel.textContent = `${uploaded} foto(s) publicada(s) com sucesso!`;
+        state.selectedFiles = [];
+        $("photoFilesInput").value = "";
+        $("selectedCountText").textContent = "Nenhuma foto selecionada.";
+        $("selectedPreviewStrip").innerHTML = "";
+        renderAdminPhotos();
+        showToast("Fotos publicadas para todas as famílias!");
+      } catch (err) {
+        progressLabel.textContent = `Erro: ${err.message}`;
+        showToast(err.message);
+      } finally {
+        $("btnPublishPhotos").disabled = false;
+      }
+    });
+
+    function renderAdminPhotos() {
+      $("adminPhotoCount").textContent = `${state.photos.length} foto(s)`;
+      const grid = $("adminPhotosGrid");
+      if (!state.photos.length) {
+        grid.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;">Nenhuma foto publicada ainda.</div>';
+        return;
+      }
+      grid.innerHTML = state.photos
+        .map(
+          (p) => `
+          <div class="photo-card">
+            <div class="photo-thumb-wrap">
+              <img src="/api/photo-file?id=${encodeURIComponent(p.id)}" alt="${escapeHtml(p.dayLabel)}" loading="lazy" />
+            </div>
+            <div class="photo-meta">
+              <div class="photo-day">${escapeHtml(p.dayLabel)}</div>
+              <button class="btn btn-danger btn-sm btn-delete-photo" data-id="${escapeHtml(p.id)}" type="button">Excluir</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      grid.querySelectorAll(".btn-delete-photo").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (!confirm("Remover esta foto da galeria?")) return;
+          try {
+            await apiFetch(`/api/photos?id=${encodeURIComponent(btn.dataset.id)}`, {
+              method: "DELETE",
+              headers: { "X-Admin-Password": state.adminPasswordSession }
+            });
+            state.photos = state.photos.filter((item) => item.id !== btn.dataset.id);
+            renderAdminPhotos();
+            showToast("Foto removida.");
+          } catch (err) {
+            showToast(err.message);
+          }
+        });
+      });
+    }
+
+    // PLACAR ADMIN
+    function renderAdminTeamsEditor() {
+      const box = $("adminTeamsEditor");
+      box.innerHTML = state.teams
+        .map(
+          (t, idx) => `
+          <div class="team-row" data-idx="${idx}">
+            <div class="inline-row">
+              <strong style="min-width: 140px;">${escapeHtml(t.emoji || "🎮")} ${escapeHtml(t.name)}</strong>
+              <input class="team-pts-input" type="number" value="${Number(t.points) || 0}" style="max-width: 110px;" />
+              <button class="btn btn-outline btn-sm btn-add-pts" data-idx="${idx}" data-delta="10" type="button">+10 XP</button>
+              <button class="btn btn-outline btn-sm btn-add-pts" data-idx="${idx}" data-delta="-5" type="button">-5 XP</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      box.querySelectorAll(".btn-add-pts").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const row = btn.closest(".team-row");
+          const input = row.querySelector(".team-pts-input");
+          input.value = Math.max(0, Number(input.value || 0) + Number(btn.dataset.delta));
+        });
+      });
+    }
+
+    $("btnSaveTeams").addEventListener("click", async () => {
+      const rows = document.querySelectorAll("#adminTeamsEditor .team-row");
+      const updated = Array.from(rows).map((row, idx) => ({
+        ...state.teams[idx],
+        points: Math.max(0, Number(row.querySelector(".team-pts-input").value || 0))
+      }));
+      const data = await apiFetch("/api/admin-config", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Admin-Password": state.adminPasswordSession
+        },
+        body: JSON.stringify({ teams: updated })
+      });
+      state.teams = data.teams || [];
+      syncAdminUI();
+      showToast("Placar atualizado ao vivo!");
+    });
+
+    // AVISOS ADMIN
+    function renderAdminNotices() {
+      const box = $("adminNoticesList");
+      if (!state.notices.length) {
+        box.innerHTML = '<div class="empty-state">Nenhum aviso publicado.</div>';
+        return;
+      }
+      box.innerHTML = state.notices
+        .map(
+          (n) => `
+          <div class="notice-item" style="display: flex; justify-content: space-between; gap: 10px; align-items: start;">
+            <div>
+              <h3>${escapeHtml(n.title)}</h3>
+              <p>${escapeHtml(n.message)}</p>
+            </div>
+            <button class="btn btn-danger btn-sm btn-del-notice" data-id="${escapeHtml(n.id)}" type="button">Excluir</button>
+          </div>
+        `
+        )
+        .join("");
+
+      box.querySelectorAll(".btn-del-notice").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const updated = state.notices.filter((item) => item.id !== btn.dataset.id);
+          await saveNoticesToServer(updated);
+        });
+      });
+    }
+
+    async function saveNoticesToServer(notices) {
+      const data = await apiFetch("/api/admin-config", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Admin-Password": state.adminPasswordSession
+        },
+        body: JSON.stringify({ notices })
+      });
+      state.notices = data.notices || [];
+      renderAdminNotices();
+      renderPublicNotices();
+      showToast("Avisos atualizados!");
+    }
+
+    $("addNoticeForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const title = $("noticeTitleInput").value.trim();
+      const message = $("noticeMessageInput").value.trim();
+      if (!title || !message) return;
+      const newNotice = {
+        id: "aviso-" + Date.now(),
+        title,
+        message,
+        createdAt: new Date().toISOString()
+      };
+      await saveNoticesToServer([newNotice, ...state.notices]);
+      $("noticeTitleInput").value = "";
+      $("noticeMessageInput").value = "";
+    });
+
+    // PROGRAMAÇÃO + CHECKLIST ADMIN
+    function renderAdminScheduleEditor() {
+      const container = $("adminScheduleEditor");
+      container.innerHTML = state.schedule
+        .map(
+          (d, idx) => `
+          <div class="schedule-card" data-idx="${idx}">
+            <div class="field">
+              <label>Data / Dia</label>
+              <input class="sched-date" type="text" value="${escapeHtml(d.dateLabel)}" />
+            </div>
+            <div class="field">
+              <label>Tema do dia</label>
+              <input class="sched-theme" type="text" value="${escapeHtml(d.theme)}" />
+            </div>
+            <div class="field">
+              <label>Detalhes</label>
+              <input class="sched-details" type="text" value="${escapeHtml(d.details)}" />
+            </div>
+            <div class="field" style="margin-bottom: 8px;">
+              <label>O que levar (separe por vírgula)</label>
+              <input class="sched-checklist" type="text" value="${escapeHtml((d.checklist || []).join(", "))}" />
+            </div>
+            <button class="btn btn-danger btn-sm btn-remove-day" data-idx="${idx}" type="button">Remover dia</button>
+          </div>
+        `
+        )
+        .join("");
+
+      container.querySelectorAll(".btn-remove-day").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.schedule.splice(Number(btn.dataset.idx), 1);
+          renderAdminScheduleEditor();
+        });
+      });
+    }
+
+    $("btnAddScheduleDay").addEventListener("click", () => {
+      state.schedule.push({
+        id: "dia-" + Date.now(),
+        dateLabel: `Dia ${state.schedule.length + 1}`,
+        theme: "Novo Tema Gamer",
+        details: "Atividades recreativas com o Tio André.",
+        checklist: ["Garrafinha de água", "Protetor solar"]
+      });
+      renderAdminScheduleEditor();
+    });
+
+    $("btnSaveSchedule").addEventListener("click", async () => {
+      const cards = document.querySelectorAll("#adminScheduleEditor .schedule-card");
+      const updated = Array.from(cards).map((card, idx) => ({
+        id: state.schedule[idx]?.id || `dia-${idx + 1}`,
+        dateLabel: card.querySelector(".sched-date").value.trim(),
+        theme: card.querySelector(".sched-theme").value.trim(),
+        details: card.querySelector(".sched-details").value.trim(),
+        checklist: card
+          .querySelector(".sched-checklist")
+          .value.split(",")
+          .map((s) => s.trim())
+          .filter(Boolean)
+      }));
+
+      const data = await apiFetch("/api/admin-config", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Admin-Password": state.adminPasswordSession
+        },
+        body: JSON.stringify({ schedule: updated })
+      });
+      state.schedule = data.schedule || [];
+      syncAdminUI();
+      showToast("Programação salva na nuvem!");
+    });
+
+    $("btnSaveLogistics").addEventListener("click", async () => {
+      const logistics = {
+        hours: $("logHoursInput").value.trim(),
+        locationName: $("logLocationInput").value.trim(),
+        mapsUrl: $("logMapsInput").value.trim(),
+        whatsappNumber: $("logWhatsappInput").value.trim()
+      };
+      const data = await apiFetch("/api/admin-config", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Admin-Password": state.adminPasswordSession
+        },
+        body: JSON.stringify({ logistics })
+      });
+      state.logistics = data.logistics || logistics;
+      syncAdminUI();
+      showToast("Logística e contato atualizados!");
+    });
+
+    $("btnSaveAdminPass").addEventListener("click", async () => {
+      const nextPass = $("settingsNewAdminPassInput").value.trim();
+      if (nextPass.length < 4) return showToast("A senha deve ter pelo menos 4 caracteres.");
+      await apiFetch("/api/admin-config", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Admin-Password": state.adminPasswordSession
+        },
+        body: JSON.stringify({ newAdminPassword: nextPass })
+      });
+      state.adminPasswordSession = nextPass.toUpperCase();
+      sessionStorage.setItem("cg2026_admin_pass", state.adminPasswordSession);
+      $("settingsNewAdminPassInput").value = "";
+      showToast("Senha administrativa atualizada!");
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        loadPublicState();
+        if (state.familyPasswordSession) loadFamilyGallery();
+      }
+    });
+
+    loadPublicState();
+    if (state.familyPasswordSession) loadFamilyGallery();
+  </script>
+</body>
+</html>
