@@ -18,7 +18,7 @@ export default async (req) => {
     const allPhotos = await loadPhotosIndex();
     const condoPhotos = allPhotos.filter((p) => p.condoId === condo.id);
 
-    // Ocultar senhas e dados médicos/telefones privados das crianças na área pública das famílias
+    // Ocultar senhas, relatórios internos e dados médicos/telefones privados das crianças
     const safeCondo = {
       ...condo,
       children: (condo.children || []).map((ch) => ({
@@ -30,6 +30,9 @@ export default async (req) => {
     };
     delete safeCondo.familyPassword;
     delete safeCondo.teacherPassword;
+    delete safeCondo.dailyLogs;
+    delete safeCondo.finalReport;
+    delete safeCondo.parentNotes;
 
     return jsonResponse({
       ok: true,

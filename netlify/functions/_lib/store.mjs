@@ -1,7 +1,7 @@
 import { getStore } from "@netlify/blobs";
 
 const STORE_NAME = "colonia-ferias-2026-v2";
-const CONFIG_KEY = "app-config-v6";
+const CONFIG_KEY = "app-config-v7";
 const PHOTOS_INDEX_KEY = "photos-index-v2";
 
 const WORKSHOPS_DEFAULT = [
@@ -1969,6 +1969,8 @@ export async function loadConfig() {
     condos: saved.condos.map((c) => ({
       showChildrenToFamilies: true,
       parentNotes: [],
+      dailyLogs: {},
+      finalReport: {},
       children: [],
       attendance: {},
       ...c

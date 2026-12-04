@@ -24,18 +24,27 @@ export default async (req) => {
       return jsonResponse({ error: "Condomínio não encontrado." }, 401);
     }
 
+    const dateStr = new Date().toLocaleString("pt-BR", {
+      timeZone: "America/Campo_Grande",
+      day: "2-digit",
+      month: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+
     const note = {
       id: "rec-" + Date.now(),
       childName: childName || "Família",
       message,
       seen: false,
+      dateStr,
       createdAt: new Date().toISOString()
     };
 
     config.condos[idx].parentNotes = [note, ...(config.condos[idx].parentNotes || [])];
     await saveConfig(config);
 
-    return jsonResponse({ ok: true, note, parentNotes: config.condos[idx].parentNotes }, 201);
+    return jsonResponse({ ok: true, note, parentNotes: config.condos[idx].parentNotes });
   } catch (err) {
     console.error("Erro em /api/family-note:", err);
     return jsonResponse({ error: "Erro ao enviar recado para os professores." }, 500);

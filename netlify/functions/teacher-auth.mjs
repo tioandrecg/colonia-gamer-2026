@@ -55,11 +55,49 @@ export default async (req) => {
     }
 
     if (body?.action === "mark_note_seen" && body.noteId) {
+      const seenAt = new Date().toLocaleString("pt-BR", {
+        timeZone: "America/Campo_Grande",
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
       config.condos[idx].parentNotes = (config.condos[idx].parentNotes || []).map((n) =>
-        n.id === body.noteId ? { ...n, seen: true } : n
+        n.id === body.noteId ? { ...n, seen: true, seenAt } : n
       );
       await saveConfig(config);
       return jsonResponse({ ok: true, parentNotes: config.condos[idx].parentNotes });
+    }
+
+    if (body?.action === "save_daily_log" && body.dayId && body.log) {
+      config.condos[idx].dailyLogs = config.condos[idx].dailyLogs || {};
+      config.condos[idx].dailyLogs[body.dayId] = {
+        ...body.log,
+        updatedAt: new Date().toLocaleString("pt-BR", {
+          timeZone: "America/Campo_Grande",
+          day: "2-digit",
+          month: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit"
+        })
+      };
+      await saveConfig(config);
+      return jsonResponse({ ok: true, dailyLogs: config.condos[idx].dailyLogs });
+    }
+
+    if (body?.action === "save_final_report" && body.report) {
+      config.condos[idx].finalReport = {
+        ...body.report,
+        updatedAt: new Date().toLocaleString("pt-BR", {
+          timeZone: "America/Campo_Grande",
+          day: "2-digit",
+          month: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit"
+        })
+      };
+      await saveConfig(config);
+      return jsonResponse({ ok: true, finalReport: config.condos[idx].finalReport });
     }
 
     return jsonResponse({ error: "Ação inválida." }, 400);

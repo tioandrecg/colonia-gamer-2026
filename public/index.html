@@ -410,6 +410,12 @@
           </div>
         </div>
 
+        <!-- AVISOS DO CONDOMÍNIO -->
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">📢 Avisos dos Professores</h2></div>
+          <div id="fNoticesList" class="notices-list"></div>
+        </div>
+
         <!-- GALERIA LOGO NO TOPO PARA FACILITAR PARA AS MÃES -->
         <div class="card">
           <div class="card-header"><h2 class="card-title">📸 Galeria de Fotos</h2></div>
@@ -441,12 +447,6 @@
             </div>
             <button id="btnFSendNote" class="btn btn-success" type="submit">Enviar recado para os professores</button>
           </form>
-        </div>
-
-        <!-- AVISOS DO CONDOMÍNIO -->
-        <div class="card">
-          <div class="card-header"><h2 class="card-title">📢 Avisos dos Professores</h2></div>
-          <div id="fNoticesList" class="notices-list"></div>
         </div>
 
         <!-- CRONOGRAMA & O QUE LEVAR -->
@@ -491,6 +491,7 @@
             <button class="tab-btn active" data-tpanel="tPanelAttendance" type="button">📋 Chamada &amp; Recados</button>
             <button class="tab-btn" data-tpanel="tPanelPhotos" type="button">📸 Enviar Fotos</button>
             <button class="tab-btn" data-tpanel="tPanelNotices" type="button">📢 Avisos às Mães</button>
+            <button class="tab-btn" data-tpanel="tPanelHistory" type="button">📊 Diário &amp; Relatório</button>
           </div>
 
           <div id="tPanelAttendance" class="teacher-panel">
@@ -547,6 +548,34 @@
             </form>
             <div id="tNoticesList" class="notices-list"></div>
           </div>
+          <div id="tPanelHistory" class="teacher-panel hidden">
+            <h3 class="card-title" style="font-size: 1rem; margin-bottom: 8px;">📝 Diário do Dia (Coordenadores)</h3>
+            <div class="field"><label for="tLogDay">Escolha o dia</label><select id="tLogDay"></select></div>
+            <div class="info-pills" style="margin-top: 0;">
+              <div class="field"><label>Coordenador(a) Turma A / Única</label><input id="tLogCoordA" type="text" placeholder="Nome do coordenador" /></div>
+              <div class="field" id="tLogCoordBWrap"><label>Coordenador(a) Turma B</label><input id="tLogCoordB" type="text" placeholder="Nome do coordenador" /></div>
+            </div>
+            <div class="field"><label>Resumo / Mensagem do dia — Turma A / Única</label><textarea id="tLogMsgA" rows="2" placeholder="Como foi o dia, destaques, recados importantes..."></textarea></div>
+            <div class="field" id="tLogMsgBWrap"><label>Resumo / Mensagem do dia — Turma B</label><textarea id="tLogMsgB" rows="2" placeholder="Como foi o dia da Turma B..."></textarea></div>
+            <button id="btnTSaveDailyLog" class="btn btn-success" type="button" style="width: 100%; margin-bottom: 14px;">Salvar diário deste dia</button>
+            <div id="tDailyLogsHistory" style="margin-bottom: 18px;"></div>
+
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 18px 0;" />
+            <h3 class="card-title" style="font-size: 1rem; margin-bottom: 8px;">📋 Histórico das Chamadas (Todos os Dias)</h3>
+            <div id="tAttendanceHistoryBox" style="margin-bottom: 18px;"></div>
+
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 18px 0;" />
+            <h3 class="card-title" style="font-size: 1rem; margin-bottom: 8px;">📑 Relatório Final da Colônia (Coordenadores)</h3>
+            <div class="info-pills" style="margin-top: 0;">
+              <div class="field"><label>Coordenador(a) Turma A / Única</label><input id="tRepCoordA" type="text" /></div>
+              <div class="field" id="tRepCoordBWrap"><label>Coordenador(a) Turma B</label><input id="tRepCoordB" type="text" /></div>
+            </div>
+            <div class="field"><label>Avaliação final — Turma A / Única</label><textarea id="tRepSumA" rows="2" placeholder="Desempenho, adaptação das crianças, brincadeiras que mais funcionaram..."></textarea></div>
+            <div class="field" id="tRepSumBWrap"><label>Avaliação final — Turma B</label><textarea id="tRepSumB" rows="2" placeholder="Desempenho da Turma B..."></textarea></div>
+            <div class="field"><label>Pontos positivos / Destaques</label><textarea id="tRepHighlights" rows="2"></textarea></div>
+            <div class="field"><label>Ocorrências ou sugestões de melhoria</label><textarea id="tRepIssues" rows="2"></textarea></div>
+            <button id="btnTSaveFinalReport" class="btn btn-primary" type="button" style="width: 100%;">Salvar relatório final</button>
+          </div>
         </div>
       </div>
     </section>
@@ -585,6 +614,7 @@
             <button class="tab-btn" data-apanel="aPanelChildren" type="button">👶 Crianças, Pago &amp; Chamada</button>
             <button class="tab-btn" data-apanel="aPanelInfo" type="button">📝 Editar Tudo do Condomínio</button>
             <button class="tab-btn" data-apanel="aPanelNotices" type="button">📢 Avisos &amp; Recados</button>
+            <button class="tab-btn" data-apanel="aPanelHistory" type="button">📊 Histórico &amp; Relatórios</button>
           </div>
 
           <!-- ADMIN ABA 1: FOTOS, CAPAS & SENHAS -->
@@ -716,6 +746,17 @@
             </form>
             <div id="aNoticesList" class="notices-list"></div>
           </div>
+          <!-- ADMIN ABA 5: HISTÓRICO & RELATÓRIOS -->
+          <div id="aPanelHistory" class="admin-panel hidden">
+            <h3 class="card-title" style="font-size: 1rem; margin-bottom: 8px;">📋 Histórico das Chamadas (Todos os Dias)</h3>
+            <div id="aAttendanceHistoryBox" style="margin-bottom: 18px;"></div>
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 16px 0;" />
+            <h3 class="card-title" style="font-size: 1rem; margin-bottom: 8px;">📝 Diário dos Professores Coordenadores</h3>
+            <div id="aDailyLogsBox" style="margin-bottom: 18px;"></div>
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 16px 0;" />
+            <h3 class="card-title" style="font-size: 1rem; margin-bottom: 8px;">📑 Relatório Final dos Coordenadores</h3>
+            <div id="aFinalReportBox"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -815,7 +856,10 @@
       $("btnModeAdmin").classList.toggle("active", mode === "admin");
     }
 
-    $("btnModeFamily").addEventListener("click", () => switchMode("family"));
+    $("btnModeFamily").addEventListener("click", () => {
+      switchMode("family");
+      if (state.familyPass) loginFamily(state.familyPass).catch(() => {});
+    });
     $("btnModeTeacher").addEventListener("click", () => {
       switchMode("teacher");
       if (state.teacherPass) loginTeacher(state.teacherPass).catch(() => {});
@@ -1263,25 +1307,180 @@
       renderTeacherAttendance();
       renderTeacherPhotos();
       renderTeacherNotices();
+      renderTeacherHistoryAndReport();
     }
 
+    function buildAttendanceHistoryHtml(c) {
+      const children = c.children || [];
+      const sched = c.schedule || [];
+      if (!children.length || !sched.length) return '<div class="empty-state">Sem registros de chamada ainda.</div>';
+      const twoTurmas = sched.some((d) => d.t2Title) || /2 turmas/i.test(c.turmasInfo || "");
+      const isB = (ch) => {
+        const n = parseInt(String(ch.age || "").replace(/\D+/g, ""), 10);
+        return !isNaN(n) && n >= 7;
+      };
+      return sched.map((day) => {
+        const dayAtt = (c.attendance && c.attendance[day.id]) || {};
+        const present = children.filter((ch) => dayAtt[ch.id] && dayAtt[ch.id].arrived);
+        const absent = children.filter((ch) => !(dayAtt[ch.id] && dayAtt[ch.id].arrived));
+        const fmtGroup = (list) => {
+          if (!twoTurmas) {
+            return list.map((ch) => {
+              const st = dayAtt[ch.id] || {};
+              const time = st.arrived ? ` (${st.arrivedAt || "✓"}${st.left ? " → " + (st.leftAt || "saiu") : ""})` : "";
+              return escapeHtml(ch.name) + time;
+            }).join(", ") || "Nenhuma";
+          }
+          const a = list.filter((ch) => !isB(ch)).map((ch) => {
+            const st = dayAtt[ch.id] || {};
+            const time = st.arrived ? ` (${st.arrivedAt || "✓"}${st.left ? " → " + (st.leftAt || "saiu") : ""})` : "";
+            return escapeHtml(ch.name) + time;
+          }).join(", ") || "Nenhuma";
+          const b = list.filter((ch) => isB(ch)).map((ch) => {
+            const st = dayAtt[ch.id] || {};
+            const time = st.arrived ? ` (${st.arrivedAt || "✓"}${st.left ? " → " + (st.leftAt || "saiu") : ""})` : "";
+            return escapeHtml(ch.name) + time;
+          }).join(", ") || "Nenhuma";
+          return `<div><strong>Turma A (até 6):</strong> ${a}</div><div><strong>Turma B (7+):</strong> ${b}</div>`;
+        };
+        return `
+          <div class="schedule-card" style="margin-bottom: 8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong>${escapeHtml(day.dateLabel)}</strong>
+              <span class="badge badge-paid">${present.length} presentes • ${absent.length} faltas</span>
+            </div>
+            <div style="font-size:0.84rem; color:#047857; margin-bottom:4px;"><strong>✅ Presentes:</strong> ${fmtGroup(present)}</div>
+            <div style="font-size:0.84rem; color:#64748b;"><strong>⏳ Faltaram / Não registradas:</strong> ${fmtGroup(absent)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTeacherHistoryAndReport() {
+      const c = state.teacherCondo;
+      const twoTurmas = (c.schedule || []).some((d) => d.t2Title) || /2 turmas/i.test(c.turmasInfo || "");
+      $("tLogCoordBWrap").classList.toggle("hidden", !twoTurmas);
+      $("tLogMsgBWrap").classList.toggle("hidden", !twoTurmas);
+      $("tRepCoordBWrap").classList.toggle("hidden", !twoTurmas);
+      $("tRepSumBWrap").classList.toggle("hidden", !twoTurmas);
+
+      const sel = $("tLogDay");
+      const prev = sel.value;
+      sel.innerHTML = (c.schedule || []).map((d) => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.dateLabel)}</option>`).join("");
+      if (prev && (c.schedule || []).some((d) => d.id === prev)) sel.value = prev;
+
+      const fillSelectedLog = () => {
+        const log = (c.dailyLogs && c.dailyLogs[sel.value]) || {};
+        $("tLogCoordA").value = log.coordinatorA || "";
+        $("tLogCoordB").value = log.coordinatorB || "";
+        $("tLogMsgA").value = log.messageA || "";
+        $("tLogMsgB").value = log.messageB || "";
+      };
+      sel.onchange = fillSelectedLog;
+      fillSelectedLog();
+
+      const logs = c.dailyLogs || {};
+      const logEntries = (c.schedule || []).filter((d) => logs[d.id]).map((d) => {
+        const l = logs[d.id];
+        return `
+          <div class="notice-item" style="margin-bottom:8px;">
+            <h3>${escapeHtml(d.dateLabel)} ${l.updatedAt ? "(" + escapeHtml(l.updatedAt) + ")" : ""}</h3>
+            ${l.messageA ? `<p><strong>${twoTurmas ? "Turma A" : "Turma Única"}${l.coordinatorA ? " (" + escapeHtml(l.coordinatorA) + ")" : ""}:</strong> ${escapeHtml(l.messageA)}</p>` : ""}
+            ${twoTurmas && l.messageB ? `<p style="margin-top:4px;"><strong>Turma B${l.coordinatorB ? " (" + escapeHtml(l.coordinatorB) + ")" : ""}:</strong> ${escapeHtml(l.messageB)}</p>` : ""}
+          </div>
+        `;
+      });
+      $("tDailyLogsHistory").innerHTML = logEntries.length
+        ? logEntries.join("")
+        : '<div class="empty-state">Nenhuma mensagem diária registrada ainda.</div>';
+
+      $("tAttendanceHistoryBox").innerHTML = buildAttendanceHistoryHtml(c);
+
+      const rep = c.finalReport || {};
+      $("tRepCoordA").value = rep.coordinatorA || "";
+      $("tRepCoordB").value = rep.coordinatorB || "";
+      $("tRepSumA").value = rep.summaryA || "";
+      $("tRepSumB").value = rep.summaryB || "";
+      $("tRepHighlights").value = rep.highlights || "";
+      $("tRepIssues").value = rep.issues || "";
+    }
+
+    $("btnTSaveDailyLog").addEventListener("click", async () => {
+      const dayId = $("tLogDay").value;
+      const log = {
+        coordinatorA: $("tLogCoordA").value.trim(),
+        coordinatorB: $("tLogCoordB").value.trim(),
+        messageA: $("tLogMsgA").value.trim(),
+        messageB: $("tLogMsgB").value.trim()
+      };
+      const res = await apiFetch("/api/teacher-auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Teacher-Password": state.teacherPass },
+        body: JSON.stringify({ action: "save_daily_log", dayId, log })
+      });
+      state.teacherCondo.dailyLogs = res.dailyLogs || {};
+      renderTeacherHistoryAndReport();
+      showToast("Diário do dia salvo!");
+    });
+
+    $("btnTSaveFinalReport").addEventListener("click", async () => {
+      const report = {
+        coordinatorA: $("tRepCoordA").value.trim(),
+        coordinatorB: $("tRepCoordB").value.trim(),
+        summaryA: $("tRepSumA").value.trim(),
+        summaryB: $("tRepSumB").value.trim(),
+        highlights: $("tRepHighlights").value.trim(),
+        issues: $("tRepIssues").value.trim()
+      };
+      const res = await apiFetch("/api/teacher-auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Teacher-Password": state.teacherPass },
+        body: JSON.stringify({ action: "save_final_report", report })
+      });
+      state.teacherCondo.finalReport = res.finalReport || {};
+      showToast("Relatório final salvo!");
+    });
+
     function renderTeacherParentNotes() {
-      const notes = (state.teacherCondo.parentNotes || []).filter((n) => !n.seen);
+      const allNotes = state.teacherCondo.parentNotes || [];
+      const unseen = allNotes.filter((n) => !n.seen);
+      const seen = allNotes.filter((n) => n.seen);
       const box = $("tParentNotesBox");
-      if (!notes.length) {
+      if (!allNotes.length) {
         box.innerHTML = "";
         return;
       }
-      box.innerHTML = `<div style="font-weight: 800; font-size: 0.92rem; margin-bottom: 8px; color: var(--primary-dark);">✉️ Recados novos das mães:</div>` +
-        notes.map((n) => `
+      let out = "";
+      if (unseen.length) {
+        out += `<div style="font-weight: 800; font-size: 0.92rem; margin-bottom: 8px; color: var(--primary-dark);">✉️ Recados novos das mães (${unseen.length}):</div>`;
+        out += unseen.map((n) => `
           <div class="parent-note-card">
             <div>
               <strong>${escapeHtml(n.childName)}</strong>
+              ${n.dateStr ? `<span class="muted"> • ${escapeHtml(n.dateStr)}</span>` : ""}
               <p style="font-size: 0.88rem; margin-top: 2px;">${escapeHtml(n.message)}</p>
             </div>
             <button type="button" class="btn btn-success btn-sm t-mark-seen" data-nid="${escapeHtml(n.id)}">✓ Visto</button>
           </div>
         `).join("");
+      }
+      if (seen.length) {
+        out += `<details style="margin-top: 8px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;">
+          <summary style="cursor:pointer; font-weight:700; font-size:0.86rem; color:var(--muted);">📜 Histórico de recados já vistos (${seen.length})</summary>
+          <div style="margin-top: 8px;">` +
+          seen.map((n) => `
+            <div class="parent-note-card" style="background:#fff; border-color:#e2e8f0; margin-bottom:6px;">
+              <div>
+                <strong>${escapeHtml(n.childName)}</strong>
+                ${n.dateStr ? `<span class="muted"> • ${escapeHtml(n.dateStr)}</span>` : ""}
+                <p style="font-size: 0.85rem; margin-top: 2px;">${escapeHtml(n.message)}</p>
+              </div>
+              <span class="badge badge-paid">✓ Visto${n.seenAt ? " " + escapeHtml(n.seenAt) : ""}</span>
+            </div>
+          `).join("") +
+          `</div></details>`;
+      }
+      box.innerHTML = out;
 
       box.querySelectorAll(".t-mark-seen").forEach((b) => {
         b.addEventListener("click", async () => {
@@ -1632,6 +1831,40 @@
       renderAdminPhotos();
       renderAdminAttendance();
       renderAdminNotices();
+      renderAdminHistory();
+    }
+
+    function renderAdminHistory() {
+      const c = getAdminCondo();
+      if (!c) return;
+      $("aAttendanceHistoryBox").innerHTML = buildAttendanceHistoryHtml(c);
+
+      const twoTurmas = (c.schedule || []).some((d) => d.t2Title) || /2 turmas/i.test(c.turmasInfo || "");
+      const logs = c.dailyLogs || {};
+      const logEntries = (c.schedule || []).filter((d) => logs[d.id]).map((d) => {
+        const l = logs[d.id];
+        return `
+          <div class="notice-item" style="margin-bottom:8px;">
+            <h3>${escapeHtml(d.dateLabel)} ${l.updatedAt ? "(" + escapeHtml(l.updatedAt) + ")" : ""}</h3>
+            ${l.messageA ? `<p><strong>${twoTurmas ? "Turma A" : "Turma Única"}${l.coordinatorA ? " (" + escapeHtml(l.coordinatorA) + ")" : ""}:</strong> ${escapeHtml(l.messageA)}</p>` : ""}
+            ${twoTurmas && l.messageB ? `<p style="margin-top:4px;"><strong>Turma B${l.coordinatorB ? " (" + escapeHtml(l.coordinatorB) + ")" : ""}:</strong> ${escapeHtml(l.messageB)}</p>` : ""}
+          </div>
+        `;
+      });
+      $("aDailyLogsBox").innerHTML = logEntries.length
+        ? logEntries.join("")
+        : '<div class="empty-state">Nenhum diário registrado pelos coordenadores ainda.</div>';
+
+      const rep = c.finalReport || {};
+      $("aFinalReportBox").innerHTML = (rep.summaryA || rep.summaryB || rep.highlights || rep.issues)
+        ? `<div class="schedule-card">
+            ${rep.updatedAt ? `<div class="muted" style="margin-bottom:6px;">Atualizado em ${escapeHtml(rep.updatedAt)}</div>` : ""}
+            ${rep.summaryA ? `<p><strong>${twoTurmas ? "Turma A" : "Turma Única"}${rep.coordinatorA ? " (" + escapeHtml(rep.coordinatorA) + ")" : ""}:</strong> ${escapeHtml(rep.summaryA)}</p>` : ""}
+            ${twoTurmas && rep.summaryB ? `<p style="margin-top:6px;"><strong>Turma B${rep.coordinatorB ? " (" + escapeHtml(rep.coordinatorB) + ")" : ""}:</strong> ${escapeHtml(rep.summaryB)}</p>` : ""}
+            ${rep.highlights ? `<p style="margin-top:6px;"><strong>Pontos positivos:</strong> ${escapeHtml(rep.highlights)}</p>` : ""}
+            ${rep.issues ? `<p style="margin-top:6px;"><strong>Ocorrências / Melhorias:</strong> ${escapeHtml(rep.issues)}</p>` : ""}
+          </div>`
+        : '<div class="empty-state">Relatório final ainda não preenchido pelos coordenadores.</div>';
     }
 
     $("adminCondoSelect").addEventListener("change", (e) => {
