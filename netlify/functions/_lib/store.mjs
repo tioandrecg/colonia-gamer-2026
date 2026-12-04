@@ -1,7 +1,7 @@
 import { getStore } from "@netlify/blobs";
 
 const STORE_NAME = "colonia-ferias-2026-v2";
-const CONFIG_KEY = "app-config-v5";
+const CONFIG_KEY = "app-config-v6";
 const PHOTOS_INDEX_KEY = "photos-index-v2";
 
 const WORKSHOPS_DEFAULT = [
@@ -28,16 +28,83 @@ export const DEFAULT_CONFIG = {
       pricing: "Semana: R$ 180 • Diária: R$ 70",
       teachers: "Tio André e Equipe",
       artUrl: "/artes/square-07-11-dez.jpg",
-      familyPassword: "SQUARE07",
-      teacherPassword: "PROFSQUARE07",
+      familyPassword: "SQUARE26",
+      teacherPassword: "PROFSQUARE26",
       showChildrenToFamilies: true,
       workshops: WORKSHOPS_DEFAULT,
       schedule: [
-        { id: "dia-1", dateLabel: "Dia 1 • Seg 07/12", t1Title: "Tower of Hell", t1Desc: "Parkour e obstáculos", t2Title: "", t2Desc: "", checklist: ["Garrafinha de água identificada", "Tênis fechado confortável", "Lanche para compartilhar"] },
-        { id: "dia-2", dateLabel: "Dia 2 • Ter 08/12", t1Title: "Futebol de Sabão", t1Desc: "Desafios, jogos e competição", t2Title: "", t2Desc: "", checklist: ["Roupa de banho / troca extra", "Toalha", "Chinelo", "Protetor solar"] },
-        { id: "dia-3", dateLabel: "Dia 3 • Qua 09/12", t1Title: "Conquista do Território", t1Desc: "Bandeirinha, queimada e desafios", t2Title: "", t2Desc: "", checklist: ["Garrafinha de água", "Protetor solar", "Boné ou viseira"] },
-        { id: "dia-4", dateLabel: "Dia 4 • Qui 10/12", t1Title: "Copa dos Games", t1Desc: "Futebol, vôlei e minitorneios", t2Title: "", t2Desc: "", checklist: ["Tênis confortável", "Garrafinha de água", "Lanche coletivo"] },
-        { id: "dia-5", dateLabel: "Dia 5 • Sex 11/12", t1Title: "Brawl Stars", t1Desc: "Nerf aquática e minibrincadeiras com água", t2Title: "", t2Desc: "", checklist: ["Roupa que possa molhar", "Toalha e troca de roupa", "Chinelo", "Protetor solar"] }
+              {
+                      "id": "dia-1",
+                      "dateLabel": "Dia 1 • Seg 07/12",
+                      "t1Title": "Tower of Hell",
+                      "t1Desc": "Circuito radical de parkour, equilíbrio, saltos e travessia de obstáculos seguros em equipe",
+                      "t2Title": "",
+                      "t2Desc": "",
+                      "checklist": [
+                              "Garrafinha de água identificada",
+                              "Tênis fechado confortável",
+                              "Lanche para compartilhar"
+                      ],
+                      "workshop": "Escultura com jornal e cola"
+              },
+              {
+                      "id": "dia-2",
+                      "dateLabel": "Dia 2 • Ter 08/12",
+                      "t1Title": "Futebol de Sabão",
+                      "t1Desc": "Muita diversão no campo inflável com escorregador, chutes ao gol e brincadeiras com água",
+                      "t2Title": "",
+                      "t2Desc": "",
+                      "checklist": [
+                              "Roupa de banho / troca extra",
+                              "Toalha",
+                              "Chinelo",
+                              "Protetor solar"
+                      ],
+                      "workshop": "Pintura das esculturas"
+              },
+              {
+                      "id": "dia-3",
+                      "dateLabel": "Dia 3 • Qua 09/12",
+                      "t1Title": "Conquista do Território",
+                      "t1Desc": "Jogos estratégicos ao ar livre com bandeirinha, queimada e desafios em equipe",
+                      "t2Title": "",
+                      "t2Desc": "",
+                      "checklist": [
+                              "Garrafinha de água",
+                              "Protetor solar",
+                              "Boné ou viseira"
+                      ],
+                      "workshop": "Pulseirinhas"
+              },
+              {
+                      "id": "dia-4",
+                      "dateLabel": "Dia 4 • Qui 10/12",
+                      "t1Title": "Copa dos Games",
+                      "t1Desc": "Minitorneios animados de futebol, vôlei e desafios esportivos em equipe",
+                      "t2Title": "",
+                      "t2Desc": "",
+                      "checklist": [
+                              "Tênis confortável",
+                              "Garrafinha de água",
+                              "Lanche coletivo"
+                      ],
+                      "workshop": "Balangandã"
+              },
+              {
+                      "id": "dia-5",
+                      "dateLabel": "Dia 5 • Sex 11/12",
+                      "t1Title": "Brawl Stars",
+                      "t1Desc": "Batalha recreativa com Nerf aquática, alvos e minibrincadeiras refrescantes com água",
+                      "t2Title": "",
+                      "t2Desc": "",
+                      "checklist": [
+                              "Roupa que possa molhar",
+                              "Toalha e troca de roupa",
+                              "Chinelo",
+                              "Protetor solar"
+                      ],
+                      "workshop": "Massinha caseira"
+              }
       ],
       notices: [
               {
@@ -256,20 +323,86 @@ export const DEFAULT_CONFIG = {
       name: "Square (14 a 18/12)",
       dates: "14 a 18 de dezembro",
       hours: "13h30 às 17h30",
-      turmasInfo: "2 turmas: Turma 1 (4 a 6 anos) e Turma 2 (a partir de 7 anos)",
+      turmasInfo: "2 turmas: Turma A (até 6 anos) e Turma B (a partir de 7 anos)",
       pricing: "Semana: R$ 180 • Diária: R$ 70",
       teachers: "Tio André e Equipe",
       artUrl: "/artes/square-14-18-dez.jpg",
-      familyPassword: "SQUARE14",
-      teacherPassword: "PROFSQUARE14",
+      familyPassword: "SQUARE1426",
+      teacherPassword: "PROFSQUARE1426",
       showChildrenToFamilies: true,
       workshops: WORKSHOPS_DEFAULT,
       schedule: [
-        { id: "dia-1", dateLabel: "Dia 1 • Seg 14/12", t1Title: "Circuitos e Movimento", t1Desc: "Cones, bambolês, chão é lava, equilíbrio e pequenos obstáculos", t2Title: "Tower of Hell", t2Desc: "Parkour e obstáculos", checklist: ["Garrafinha de água", "Tênis confortável", "Lanche coletivo"] },
-        { id: "dia-2", dateLabel: "Dia 2 • Ter 15/12", t1Title: "Futebol de Sabão", t1Desc: "Escorrega, chutes ao gol, corridinhas e diversão com água", t2Title: "Futebol de Sabão", t2Desc: "Desafios, jogos e competição", checklist: ["Roupa de banho / troca extra", "Toalha", "Chinelo", "Protetor solar"] },
-        { id: "dia-3", dateLabel: "Dia 3 • Qua 16/12", t1Title: "Caça ao Tesouro", t1Desc: "Pistas coloridas, busca de objetos, bandeirinhas e minidesafios", t2Title: "Conquista do Território", t2Desc: "Bandeirinha, queimada e desafios", checklist: ["Garrafinha de água", "Protetor solar", "Boné"] },
-        { id: "dia-4", dateLabel: "Dia 4 • Qui 17/12", t1Title: "Mini Olimpíadas", t1Desc: "Corridas curtas, arremessos, circuito com bola e desafios em equipe", t2Title: "Copa dos Games", t2Desc: "Futebol, vôlei e minitorneios", checklist: ["Tênis fechado", "Garrafinha de água", "Lanche coletivo"] },
-        { id: "dia-5", dateLabel: "Dia 5 • Sex 18/12", t1Title: "Festival das Brincadeiras", t1Desc: "Dança, estátua, caça às cores e gincanas cooperativas", t2Title: "Brawl Stars", t2Desc: "Nerf aquática e minibrincadeiras com água", checklist: ["Troca de roupa e toalha", "Chinelo", "Protetor solar"] }
+              {
+                      "id": "dia-1",
+                      "dateLabel": "Dia 1 • Seg 14/12",
+                      "t1Title": "Circuitos e Movimento",
+                      "t1Desc": "Percursos lúdicos com cones, bambolês, chão é lava, equilíbrio e pequenos obstáculos",
+                      "t2Title": "Tower of Hell",
+                      "t2Desc": "Circuito radical de parkour, equilíbrio, saltos e travessia de obstáculos seguros em equipe",
+                      "checklist": [
+                              "Garrafinha de água",
+                              "Tênis confortável",
+                              "Lanche coletivo"
+                      ],
+                      "workshop": "Escultura com jornal e cola"
+              },
+              {
+                      "id": "dia-2",
+                      "dateLabel": "Dia 2 • Ter 15/12",
+                      "t1Title": "Futebol de Sabão",
+                      "t1Desc": "Muita diversão no campo inflável com escorregador, chutes ao gol e brincadeiras com água",
+                      "t2Title": "Futebol de Sabão",
+                      "t2Desc": "Muita diversão no campo inflável com escorregador, chutes ao gol e brincadeiras com água",
+                      "checklist": [
+                              "Roupa de banho / troca extra",
+                              "Toalha",
+                              "Chinelo",
+                              "Protetor solar"
+                      ],
+                      "workshop": "Pintura das esculturas"
+              },
+              {
+                      "id": "dia-3",
+                      "dateLabel": "Dia 3 • Qua 16/12",
+                      "t1Title": "Caça ao Tesouro",
+                      "t1Desc": "Exploração com pistas coloridas, busca de objetos escondidos, bandeirinhas e minidesafios",
+                      "t2Title": "Conquista do Território",
+                      "t2Desc": "Jogos estratégicos ao ar livre com bandeirinha, queimada e desafios em equipe",
+                      "checklist": [
+                              "Garrafinha de água",
+                              "Protetor solar",
+                              "Boné"
+                      ],
+                      "workshop": "Pulseirinhas"
+              },
+              {
+                      "id": "dia-4",
+                      "dateLabel": "Dia 4 • Qui 17/12",
+                      "t1Title": "Mini Olimpíadas",
+                      "t1Desc": "Corridas curtas, arremessos, circuito com bola e brincadeiras cooperativas em equipe",
+                      "t2Title": "Copa dos Games",
+                      "t2Desc": "Minitorneios animados de futebol, vôlei e desafios esportivos em equipe",
+                      "checklist": [
+                              "Tênis fechado",
+                              "Garrafinha de água",
+                              "Lanche coletivo"
+                      ],
+                      "workshop": "Balangandã"
+              },
+              {
+                      "id": "dia-5",
+                      "dateLabel": "Dia 5 • Sex 18/12",
+                      "t1Title": "Festival das Brincadeiras",
+                      "t1Desc": "Brincadeiras musicais, dança, estátua, caça às cores e gincanas cooperativas",
+                      "t2Title": "Brawl Stars",
+                      "t2Desc": "Batalha recreativa com Nerf aquática, alvos e minibrincadeiras refrescantes com água",
+                      "checklist": [
+                              "Troca de roupa e toalha",
+                              "Chinelo",
+                              "Protetor solar"
+                      ],
+                      "workshop": "Massinha caseira"
+              }
       ],
       notices: [
               {
@@ -410,20 +543,86 @@ export const DEFAULT_CONFIG = {
       name: "Terras do Golf (14 a 18/12)",
       dates: "14 a 18 de dezembro",
       hours: "13h30 às 17h30",
-      turmasInfo: "2 turmas: Turma 1 (4 a 6 anos) e Turma 2 (a partir de 7 anos)",
+      turmasInfo: "2 turmas: Turma A (até 6 anos) e Turma B (a partir de 7 anos)",
       pricing: "Semana: R$ 180 • Diária: R$ 70",
       teachers: "Tio André e Equipe",
       artUrl: "/artes/terras-do-golf-14-18-dez.jpg",
-      familyPassword: "GOLF14",
-      teacherPassword: "PROFGOLF",
+      familyPassword: "GOLF26",
+      teacherPassword: "PROFGOLF26",
       showChildrenToFamilies: true,
       workshops: WORKSHOPS_DEFAULT,
       schedule: [
-        { id: "dia-1", dateLabel: "Dia 1 • Seg 14/12", t1Title: "Futebol de Sabão", t1Desc: "Escorrega, chutes ao gol, corridinhas e diversão com água", t2Title: "Futebol de Sabão", t2Desc: "Desafios, jogos e competição", checklist: ["Roupa de banho / troca extra", "Toalha", "Chinelo", "Protetor solar"] },
-        { id: "dia-2", dateLabel: "Dia 2 • Ter 15/12", t1Title: "Circuitos e Movimento", t1Desc: "Cones, bambolês, chão é lava, equilíbrio e pequenos obstáculos", t2Title: "Tower of Hell", t2Desc: "Parkour e obstáculos", checklist: ["Tênis confortável", "Garrafinha de água", "Lanche coletivo"] },
-        { id: "dia-3", dateLabel: "Dia 3 • Qua 16/12", t1Title: "Caça ao Tesouro", t1Desc: "Pistas coloridas, busca de objetos, bandeirinhas e minidesafios", t2Title: "Conquista do Território", t2Desc: "Bandeirinha, queimada e desafios", checklist: ["Garrafinha de água", "Protetor solar", "Boné"] },
-        { id: "dia-4", dateLabel: "Dia 4 • Qui 17/12", t1Title: "Mini Olimpíadas", t1Desc: "Corridas curtas, arremessos, circuito com bola e desafios em equipe", t2Title: "Copa dos Games", t2Desc: "Futebol, vôlei e minitorneios", checklist: ["Tênis fechado", "Garrafinha de água", "Lanche coletivo"] },
-        { id: "dia-5", dateLabel: "Dia 5 • Sex 18/12", t1Title: "Festival das Brincadeiras", t1Desc: "Dança, estátua, caça às cores e gincanas cooperativas", t2Title: "Brawl Stars", t2Desc: "Nerf aquática e minibrincadeiras com água", checklist: ["Troca de roupa e toalha", "Chinelo", "Protetor solar"] }
+              {
+                      "id": "dia-1",
+                      "dateLabel": "Dia 1 • Seg 14/12",
+                      "t1Title": "Futebol de Sabão",
+                      "t1Desc": "Muita diversão no campo inflável com escorregador, chutes ao gol e brincadeiras com água",
+                      "t2Title": "Futebol de Sabão",
+                      "t2Desc": "Muita diversão no campo inflável com escorregador, chutes ao gol e brincadeiras com água",
+                      "checklist": [
+                              "Roupa de banho / troca extra",
+                              "Toalha",
+                              "Chinelo",
+                              "Protetor solar"
+                      ],
+                      "workshop": "Escultura com jornal e cola"
+              },
+              {
+                      "id": "dia-2",
+                      "dateLabel": "Dia 2 • Ter 15/12",
+                      "t1Title": "Circuitos e Movimento",
+                      "t1Desc": "Percursos lúdicos com cones, bambolês, chão é lava, equilíbrio e pequenos obstáculos",
+                      "t2Title": "Tower of Hell",
+                      "t2Desc": "Circuito radical de parkour, equilíbrio, saltos e travessia de obstáculos seguros em equipe",
+                      "checklist": [
+                              "Tênis confortável",
+                              "Garrafinha de água",
+                              "Lanche coletivo"
+                      ],
+                      "workshop": "Pintura das esculturas"
+              },
+              {
+                      "id": "dia-3",
+                      "dateLabel": "Dia 3 • Qua 16/12",
+                      "t1Title": "Caça ao Tesouro",
+                      "t1Desc": "Exploração com pistas coloridas, busca de objetos escondidos, bandeirinhas e minidesafios",
+                      "t2Title": "Conquista do Território",
+                      "t2Desc": "Jogos estratégicos ao ar livre com bandeirinha, queimada e desafios em equipe",
+                      "checklist": [
+                              "Garrafinha de água",
+                              "Protetor solar",
+                              "Boné"
+                      ],
+                      "workshop": "Pulseirinhas"
+              },
+              {
+                      "id": "dia-4",
+                      "dateLabel": "Dia 4 • Qui 17/12",
+                      "t1Title": "Mini Olimpíadas",
+                      "t1Desc": "Corridas curtas, arremessos, circuito com bola e brincadeiras cooperativas em equipe",
+                      "t2Title": "Copa dos Games",
+                      "t2Desc": "Minitorneios animados de futebol, vôlei e desafios esportivos em equipe",
+                      "checklist": [
+                              "Tênis fechado",
+                              "Garrafinha de água",
+                              "Lanche coletivo"
+                      ],
+                      "workshop": "Balangandã"
+              },
+              {
+                      "id": "dia-5",
+                      "dateLabel": "Dia 5 • Sex 18/12",
+                      "t1Title": "Festival das Brincadeiras",
+                      "t1Desc": "Brincadeiras musicais, dança, estátua, caça às cores e gincanas cooperativas",
+                      "t2Title": "Brawl Stars",
+                      "t2Desc": "Batalha recreativa com Nerf aquática, alvos e minibrincadeiras refrescantes com água",
+                      "checklist": [
+                              "Troca de roupa e toalha",
+                              "Chinelo",
+                              "Protetor solar"
+                      ],
+                      "workshop": "Massinha caseira"
+              }
       ],
       notices: [
               {
@@ -512,20 +711,86 @@ export const DEFAULT_CONFIG = {
       name: "Damha 3 (14 a 18/12)",
       dates: "14 a 18 de dezembro",
       hours: "13h30 às 17h30",
-      turmasInfo: "2 turmas: Turma 1 (4 a 6 anos) e Turma 2 (a partir de 7 anos)",
+      turmasInfo: "2 turmas: Turma A (até 6 anos) e Turma B (a partir de 7 anos)",
       pricing: "Semana: R$ 180 • Diária: R$ 70",
       teachers: "Tio André e Equipe",
       artUrl: "/artes/damha-3-14-18-dez.jpg",
-      familyPassword: "DAMHA3",
-      teacherPassword: "PROFDAMHA3",
+      familyPassword: "DAMHA326",
+      teacherPassword: "PROFDAMHA326",
       showChildrenToFamilies: true,
       workshops: WORKSHOPS_DEFAULT,
       schedule: [
-        { id: "dia-1", dateLabel: "Dia 1 • Seg 14/12", t1Title: "Circuitos e Movimento", t1Desc: "Cones, bambolês, chão é lava, equilíbrio e pequenos obstáculos", t2Title: "Tower of Hell", t2Desc: "Parkour e obstáculos", checklist: ["Garrafinha de água", "Tênis confortável", "Lanche coletivo"] },
-        { id: "dia-2", dateLabel: "Dia 2 • Ter 15/12", t1Title: "Caça ao Tesouro", t1Desc: "Pistas coloridas, busca de objetos, bandeirinhas e minidesafios", t2Title: "Conquista do Território", t2Desc: "Bandeirinha, queimada e desafios", checklist: ["Garrafinha de água", "Protetor solar", "Boné"] },
-        { id: "dia-3", dateLabel: "Dia 3 • Qua 16/12", t1Title: "Futebol de Sabão", t1Desc: "Escorrega, chutes ao gol, corridinhas e diversão com água", t2Title: "Futebol de Sabão", t2Desc: "Desafios, jogos e competição", checklist: ["Roupa de banho / troca extra", "Toalha", "Chinelo", "Protetor solar"] },
-        { id: "dia-4", dateLabel: "Dia 4 • Qui 17/12", t1Title: "Mini Olimpíadas", t1Desc: "Corridas curtas, arremessos, circuito com bola e desafios em equipe", t2Title: "Copa dos Games", t2Desc: "Futebol, vôlei e minitorneios", checklist: ["Tênis fechado", "Garrafinha de água", "Lanche coletivo"] },
-        { id: "dia-5", dateLabel: "Dia 5 • Sex 18/12", t1Title: "Festival das Brincadeiras", t1Desc: "Dança, estátua, caça às cores e gincanas cooperativas", t2Title: "Brawl Stars", t2Desc: "Nerf aquática e minibrincadeiras com água", checklist: ["Troca de roupa e toalha", "Chinelo", "Protetor solar"] }
+              {
+                      "id": "dia-1",
+                      "dateLabel": "Dia 1 • Seg 14/12",
+                      "t1Title": "Circuitos e Movimento",
+                      "t1Desc": "Percursos lúdicos com cones, bambolês, chão é lava, equilíbrio e pequenos obstáculos",
+                      "t2Title": "Tower of Hell",
+                      "t2Desc": "Circuito radical de parkour, equilíbrio, saltos e travessia de obstáculos seguros em equipe",
+                      "checklist": [
+                              "Garrafinha de água",
+                              "Tênis confortável",
+                              "Lanche coletivo"
+                      ],
+                      "workshop": "Escultura com jornal e cola"
+              },
+              {
+                      "id": "dia-2",
+                      "dateLabel": "Dia 2 • Ter 15/12",
+                      "t1Title": "Caça ao Tesouro",
+                      "t1Desc": "Exploração com pistas coloridas, busca de objetos escondidos, bandeirinhas e minidesafios",
+                      "t2Title": "Conquista do Território",
+                      "t2Desc": "Jogos estratégicos ao ar livre com bandeirinha, queimada e desafios em equipe",
+                      "checklist": [
+                              "Garrafinha de água",
+                              "Protetor solar",
+                              "Boné"
+                      ],
+                      "workshop": "Pintura das esculturas"
+              },
+              {
+                      "id": "dia-3",
+                      "dateLabel": "Dia 3 • Qua 16/12",
+                      "t1Title": "Futebol de Sabão",
+                      "t1Desc": "Muita diversão no campo inflável com escorregador, chutes ao gol e brincadeiras com água",
+                      "t2Title": "Futebol de Sabão",
+                      "t2Desc": "Muita diversão no campo inflável com escorregador, chutes ao gol e brincadeiras com água",
+                      "checklist": [
+                              "Roupa de banho / troca extra",
+                              "Toalha",
+                              "Chinelo",
+                              "Protetor solar"
+                      ],
+                      "workshop": "Pulseirinhas"
+              },
+              {
+                      "id": "dia-4",
+                      "dateLabel": "Dia 4 • Qui 17/12",
+                      "t1Title": "Mini Olimpíadas",
+                      "t1Desc": "Corridas curtas, arremessos, circuito com bola e brincadeiras cooperativas em equipe",
+                      "t2Title": "Copa dos Games",
+                      "t2Desc": "Minitorneios animados de futebol, vôlei e desafios esportivos em equipe",
+                      "checklist": [
+                              "Tênis fechado",
+                              "Garrafinha de água",
+                              "Lanche coletivo"
+                      ],
+                      "workshop": "Balangandã"
+              },
+              {
+                      "id": "dia-5",
+                      "dateLabel": "Dia 5 • Sex 18/12",
+                      "t1Title": "Festival das Brincadeiras",
+                      "t1Desc": "Brincadeiras musicais, dança, estátua, caça às cores e gincanas cooperativas",
+                      "t2Title": "Brawl Stars",
+                      "t2Desc": "Batalha recreativa com Nerf aquática, alvos e minibrincadeiras refrescantes com água",
+                      "checklist": [
+                              "Troca de roupa e toalha",
+                              "Chinelo",
+                              "Protetor solar"
+                      ],
+                      "workshop": "Massinha caseira"
+              }
       ],
       notices: [
               {
@@ -731,20 +996,86 @@ export const DEFAULT_CONFIG = {
       name: "Villas Damha (14 a 18/12)",
       dates: "14 a 18 de dezembro",
       hours: "13h30 às 17h30",
-      turmasInfo: "2 turmas: Turma 1 (4 a 6 anos) e Turma 2 (a partir de 7 anos)",
+      turmasInfo: "2 turmas: Turma A (até 6 anos) e Turma B (a partir de 7 anos)",
       pricing: "Semana: R$ 180 • Diária: R$ 70",
       teachers: "Tio André e Equipe",
       artUrl: "/artes/villas-damha-14-18-dez.jpg",
-      familyPassword: "VILLAS14",
-      teacherPassword: "PROFVILLAS",
+      familyPassword: "VILLAS26",
+      teacherPassword: "PROFVILLAS26",
       showChildrenToFamilies: true,
       workshops: WORKSHOPS_DEFAULT,
       schedule: [
-        { id: "dia-1", dateLabel: "Dia 1 • Seg 14/12", t1Title: "Circuitos e Movimento", t1Desc: "Cones, bambolês, chão é lava, equilíbrio e pequenos obstáculos", t2Title: "Tower of Hell", t2Desc: "Parkour e obstáculos", checklist: ["Garrafinha de água", "Tênis confortável", "Lanche coletivo"] },
-        { id: "dia-2", dateLabel: "Dia 2 • Ter 15/12", t1Title: "Caça ao Tesouro", t1Desc: "Pistas coloridas, busca de objetos, bandeirinhas e minidesafios", t2Title: "Conquista do Território", t2Desc: "Bandeirinha, queimada e desafios", checklist: ["Garrafinha de água", "Protetor solar", "Boné"] },
-        { id: "dia-3", dateLabel: "Dia 3 • Qua 16/12", t1Title: "Mini Olimpíadas", t1Desc: "Corridas curtas, arremessos, circuito com bola e desafios em equipe", t2Title: "Copa dos Games", t2Desc: "Futebol, vôlei e minitorneios", checklist: ["Tênis fechado", "Garrafinha de água", "Lanche coletivo"] },
-        { id: "dia-4", dateLabel: "Dia 4 • Qui 17/12", t1Title: "Futebol de Sabão", t1Desc: "Escorrega, chutes ao gol, corridinhas e diversão com água", t2Title: "Futebol de Sabão", t2Desc: "Desafios, jogos e competição", checklist: ["Roupa de banho / troca extra", "Toalha", "Chinelo", "Protetor solar"] },
-        { id: "dia-5", dateLabel: "Dia 5 • Sex 18/12", t1Title: "Festival das Brincadeiras", t1Desc: "Dança, estátua, caça às cores e gincanas cooperativas", t2Title: "Brawl Stars", t2Desc: "Nerf aquática e minibrincadeiras com água", checklist: ["Troca de roupa e toalha", "Chinelo", "Protetor solar"] }
+              {
+                      "id": "dia-1",
+                      "dateLabel": "Dia 1 • Seg 14/12",
+                      "t1Title": "Circuitos e Movimento",
+                      "t1Desc": "Percursos lúdicos com cones, bambolês, chão é lava, equilíbrio e pequenos obstáculos",
+                      "t2Title": "Tower of Hell",
+                      "t2Desc": "Circuito radical de parkour, equilíbrio, saltos e travessia de obstáculos seguros em equipe",
+                      "checklist": [
+                              "Garrafinha de água",
+                              "Tênis confortável",
+                              "Lanche coletivo"
+                      ],
+                      "workshop": "Escultura com jornal e cola"
+              },
+              {
+                      "id": "dia-2",
+                      "dateLabel": "Dia 2 • Ter 15/12",
+                      "t1Title": "Caça ao Tesouro",
+                      "t1Desc": "Exploração com pistas coloridas, busca de objetos escondidos, bandeirinhas e minidesafios",
+                      "t2Title": "Conquista do Território",
+                      "t2Desc": "Jogos estratégicos ao ar livre com bandeirinha, queimada e desafios em equipe",
+                      "checklist": [
+                              "Garrafinha de água",
+                              "Protetor solar",
+                              "Boné"
+                      ],
+                      "workshop": "Pintura das esculturas"
+              },
+              {
+                      "id": "dia-3",
+                      "dateLabel": "Dia 3 • Qua 16/12",
+                      "t1Title": "Mini Olimpíadas",
+                      "t1Desc": "Corridas curtas, arremessos, circuito com bola e brincadeiras cooperativas em equipe",
+                      "t2Title": "Copa dos Games",
+                      "t2Desc": "Minitorneios animados de futebol, vôlei e desafios esportivos em equipe",
+                      "checklist": [
+                              "Tênis fechado",
+                              "Garrafinha de água",
+                              "Lanche coletivo"
+                      ],
+                      "workshop": "Pulseirinhas"
+              },
+              {
+                      "id": "dia-4",
+                      "dateLabel": "Dia 4 • Qui 17/12",
+                      "t1Title": "Futebol de Sabão",
+                      "t1Desc": "Muita diversão no campo inflável com escorregador, chutes ao gol e brincadeiras com água",
+                      "t2Title": "Futebol de Sabão",
+                      "t2Desc": "Muita diversão no campo inflável com escorregador, chutes ao gol e brincadeiras com água",
+                      "checklist": [
+                              "Roupa de banho / troca extra",
+                              "Toalha",
+                              "Chinelo",
+                              "Protetor solar"
+                      ],
+                      "workshop": "Balangandã"
+              },
+              {
+                      "id": "dia-5",
+                      "dateLabel": "Dia 5 • Sex 18/12",
+                      "t1Title": "Festival das Brincadeiras",
+                      "t1Desc": "Brincadeiras musicais, dança, estátua, caça às cores e gincanas cooperativas",
+                      "t2Title": "Brawl Stars",
+                      "t2Desc": "Batalha recreativa com Nerf aquática, alvos e minibrincadeiras refrescantes com água",
+                      "checklist": [
+                              "Troca de roupa e toalha",
+                              "Chinelo",
+                              "Protetor solar"
+                      ],
+                      "workshop": "Massinha caseira"
+              }
       ],
       notices: [
               {
@@ -1106,20 +1437,86 @@ export const DEFAULT_CONFIG = {
       name: "Acqua Verano (14 a 18/12)",
       dates: "14 a 18 de dezembro",
       hours: "13h30 às 17h30",
-      turmasInfo: "2 turmas: Turma 1 (4 a 6 anos) e Turma 2 (a partir de 7 anos)",
+      turmasInfo: "2 turmas: Turma A (até 6 anos) e Turma B (a partir de 7 anos)",
       pricing: "Semana: R$ 180 • Diária: R$ 70",
       teachers: "Tio André e Equipe",
       artUrl: "/artes/aqua-verao-geral.jpg",
       familyPassword: "ACQUA26",
-      teacherPassword: "PROFACQUA",
+      teacherPassword: "PROFACQUA26",
       showChildrenToFamilies: true,
       workshops: WORKSHOPS_DEFAULT,
       schedule: [
-        { id: "dia-1", dateLabel: "Dia 1 • Seg 14/12", t1Title: "Circuitos e Movimento", t1Desc: "Cones, bambolês, chão é lava, equilíbrio e pequenos obstáculos", t2Title: "Tower of Hell", t2Desc: "Parkour e obstáculos", checklist: ["Garrafinha de água", "Tênis confortável", "Lanche coletivo"] },
-        { id: "dia-2", dateLabel: "Dia 2 • Ter 15/12", t1Title: "Caça ao Tesouro", t1Desc: "Pistas coloridas, busca de objetos, bandeirinhas e minidesafios", t2Title: "Conquista do Território", t2Desc: "Bandeirinha, queimada e desafios", checklist: ["Garrafinha de água", "Protetor solar", "Boné"] },
-        { id: "dia-3", dateLabel: "Dia 3 • Qua 16/12", t1Title: "Mini Olimpíadas", t1Desc: "Corridas curtas, arremessos, circuito com bola e desafios em equipe", t2Title: "Copa dos Games", t2Desc: "Futebol, vôlei e minitorneios", checklist: ["Tênis fechado", "Garrafinha de água", "Lanche coletivo"] },
-        { id: "dia-4", dateLabel: "Dia 4 • Qui 17/12", t1Title: "Futebol de Sabão", t1Desc: "Escorrega, chutes ao gol, corridinhas e diversão com água", t2Title: "Futebol de Sabão", t2Desc: "Desafios, jogos e competição", checklist: ["Roupa de banho / troca extra", "Toalha", "Chinelo", "Protetor solar"] },
-        { id: "dia-5", dateLabel: "Dia 5 • Sex 18/12", t1Title: "Festival das Brincadeiras", t1Desc: "Dança, estátua, caça às cores e gincanas cooperativas", t2Title: "Brawl Stars", t2Desc: "Nerf aquática e minibrincadeiras com água", checklist: ["Troca de roupa e toalha", "Chinelo", "Protetor solar"] }
+              {
+                      "id": "dia-1",
+                      "dateLabel": "Dia 1 • Seg 14/12",
+                      "t1Title": "Circuitos e Movimento",
+                      "t1Desc": "Percursos lúdicos com cones, bambolês, chão é lava, equilíbrio e pequenos obstáculos",
+                      "t2Title": "Tower of Hell",
+                      "t2Desc": "Circuito radical de parkour, equilíbrio, saltos e travessia de obstáculos seguros em equipe",
+                      "checklist": [
+                              "Garrafinha de água",
+                              "Tênis confortável",
+                              "Lanche coletivo"
+                      ],
+                      "workshop": "Escultura com jornal e cola"
+              },
+              {
+                      "id": "dia-2",
+                      "dateLabel": "Dia 2 • Ter 15/12",
+                      "t1Title": "Caça ao Tesouro",
+                      "t1Desc": "Exploração com pistas coloridas, busca de objetos escondidos, bandeirinhas e minidesafios",
+                      "t2Title": "Conquista do Território",
+                      "t2Desc": "Jogos estratégicos ao ar livre com bandeirinha, queimada e desafios em equipe",
+                      "checklist": [
+                              "Garrafinha de água",
+                              "Protetor solar",
+                              "Boné"
+                      ],
+                      "workshop": "Pintura das esculturas"
+              },
+              {
+                      "id": "dia-3",
+                      "dateLabel": "Dia 3 • Qua 16/12",
+                      "t1Title": "Mini Olimpíadas",
+                      "t1Desc": "Corridas curtas, arremessos, circuito com bola e brincadeiras cooperativas em equipe",
+                      "t2Title": "Copa dos Games",
+                      "t2Desc": "Minitorneios animados de futebol, vôlei e desafios esportivos em equipe",
+                      "checklist": [
+                              "Tênis fechado",
+                              "Garrafinha de água",
+                              "Lanche coletivo"
+                      ],
+                      "workshop": "Pulseirinhas"
+              },
+              {
+                      "id": "dia-4",
+                      "dateLabel": "Dia 4 • Qui 17/12",
+                      "t1Title": "Futebol de Sabão",
+                      "t1Desc": "Muita diversão no campo inflável com escorregador, chutes ao gol e brincadeiras com água",
+                      "t2Title": "Futebol de Sabão",
+                      "t2Desc": "Muita diversão no campo inflável com escorregador, chutes ao gol e brincadeiras com água",
+                      "checklist": [
+                              "Roupa de banho / troca extra",
+                              "Toalha",
+                              "Chinelo",
+                              "Protetor solar"
+                      ],
+                      "workshop": "Balangandã"
+              },
+              {
+                      "id": "dia-5",
+                      "dateLabel": "Dia 5 • Sex 18/12",
+                      "t1Title": "Festival das Brincadeiras",
+                      "t1Desc": "Brincadeiras musicais, dança, estátua, caça às cores e gincanas cooperativas",
+                      "t2Title": "Brawl Stars",
+                      "t2Desc": "Batalha recreativa com Nerf aquática, alvos e minibrincadeiras refrescantes com água",
+                      "checklist": [
+                              "Troca de roupa e toalha",
+                              "Chinelo",
+                              "Protetor solar"
+                      ],
+                      "workshop": "Massinha caseira"
+              }
       ],
       notices: [
               {
@@ -1429,20 +1826,86 @@ export const DEFAULT_CONFIG = {
       name: "Setvillage 2",
       dates: "A definir / Dezembro",
       hours: "13h30 às 17h30",
-      turmasInfo: "Turma única / Por faixa etária",
+      turmasInfo: "2 turmas: Turma A (até 6 anos) e Turma B (a partir de 7 anos)",
       pricing: "Semana: R$ 180 • Diária: R$ 70",
       teachers: "Tio André e Equipe",
       artUrl: "/artes/aqua-verao-geral.jpg",
-      familyPassword: "SET26",
-      teacherPassword: "PROFSET",
+      familyPassword: "SETVILLAGE26",
+      teacherPassword: "PROFSET26",
       showChildrenToFamilies: true,
       workshops: WORKSHOPS_DEFAULT,
       schedule: [
-        { id: "dia-1", dateLabel: "Dia 1 • Seg", t1Title: "Circuitos e Movimento", t1Desc: "Cones, bambolês, chão é lava, equilíbrio e obstáculos", t2Title: "Tower of Hell", t2Desc: "Parkour e obstáculos", checklist: ["Garrafinha de água", "Tênis confortável", "Lanche coletivo"] },
-        { id: "dia-2", dateLabel: "Dia 2 • Ter", t1Title: "Caça ao Tesouro", t1Desc: "Pistas coloridas e minidesafios", t2Title: "Conquista do Território", t2Desc: "Bandeirinha, queimada e desafios", checklist: ["Garrafinha de água", "Protetor solar", "Boné"] },
-        { id: "dia-3", dateLabel: "Dia 3 • Qua", t1Title: "Mini Olimpíadas", t1Desc: "Corridas, arremessos e desafios em equipe", t2Title: "Copa dos Games", t2Desc: "Futebol, vôlei e minitorneios", checklist: ["Tênis fechado", "Garrafinha de água", "Lanche coletivo"] },
-        { id: "dia-4", dateLabel: "Dia 4 • Qui", t1Title: "Futebol de Sabão", t1Desc: "Escorrega, chutes ao gol e diversão com água", t2Title: "Futebol de Sabão", t2Desc: "Desafios, jogos e competição", checklist: ["Roupa de banho / troca extra", "Toalha", "Chinelo", "Protetor solar"] },
-        { id: "dia-5", dateLabel: "Dia 5 • Sex", t1Title: "Festival das Brincadeiras", t1Desc: "Dança, estátua e gincanas cooperativas", t2Title: "Brawl Stars", t2Desc: "Nerf aquática e brincadeiras com água", checklist: ["Troca de roupa e toalha", "Chinelo", "Protetor solar"] }
+              {
+                      "id": "dia-1",
+                      "dateLabel": "Dia 1 • Seg",
+                      "t1Title": "Circuitos e Movimento",
+                      "t1Desc": "Percursos lúdicos com cones, bambolês, chão é lava, equilíbrio e pequenos obstáculos",
+                      "t2Title": "Tower of Hell",
+                      "t2Desc": "Circuito radical de parkour, equilíbrio, saltos e travessia de obstáculos seguros em equipe",
+                      "checklist": [
+                              "Garrafinha de água",
+                              "Tênis confortável",
+                              "Lanche coletivo"
+                      ],
+                      "workshop": "Escultura com jornal e cola"
+              },
+              {
+                      "id": "dia-2",
+                      "dateLabel": "Dia 2 • Ter",
+                      "t1Title": "Caça ao Tesouro",
+                      "t1Desc": "Exploração com pistas coloridas, busca de objetos escondidos, bandeirinhas e minidesafios",
+                      "t2Title": "Conquista do Território",
+                      "t2Desc": "Jogos estratégicos ao ar livre com bandeirinha, queimada e desafios em equipe",
+                      "checklist": [
+                              "Garrafinha de água",
+                              "Protetor solar",
+                              "Boné"
+                      ],
+                      "workshop": "Pintura das esculturas"
+              },
+              {
+                      "id": "dia-3",
+                      "dateLabel": "Dia 3 • Qua",
+                      "t1Title": "Mini Olimpíadas",
+                      "t1Desc": "Corridas curtas, arremessos, circuito com bola e brincadeiras cooperativas em equipe",
+                      "t2Title": "Copa dos Games",
+                      "t2Desc": "Minitorneios animados de futebol, vôlei e desafios esportivos em equipe",
+                      "checklist": [
+                              "Tênis fechado",
+                              "Garrafinha de água",
+                              "Lanche coletivo"
+                      ],
+                      "workshop": "Pulseirinhas"
+              },
+              {
+                      "id": "dia-4",
+                      "dateLabel": "Dia 4 • Qui",
+                      "t1Title": "Futebol de Sabão",
+                      "t1Desc": "Muita diversão no campo inflável com escorregador, chutes ao gol e brincadeiras com água",
+                      "t2Title": "Futebol de Sabão",
+                      "t2Desc": "Muita diversão no campo inflável com escorregador, chutes ao gol e brincadeiras com água",
+                      "checklist": [
+                              "Roupa de banho / troca extra",
+                              "Toalha",
+                              "Chinelo",
+                              "Protetor solar"
+                      ],
+                      "workshop": "Balangandã"
+              },
+              {
+                      "id": "dia-5",
+                      "dateLabel": "Dia 5 • Sex",
+                      "t1Title": "Festival das Brincadeiras",
+                      "t1Desc": "Brincadeiras musicais, dança, estátua, caça às cores e gincanas cooperativas",
+                      "t2Title": "Brawl Stars",
+                      "t2Desc": "Batalha recreativa com Nerf aquática, alvos e minibrincadeiras refrescantes com água",
+                      "checklist": [
+                              "Troca de roupa e toalha",
+                              "Chinelo",
+                              "Protetor solar"
+                      ],
+                      "workshop": "Massinha caseira"
+              }
       ],
       notices: [
               {

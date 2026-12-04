@@ -961,9 +961,13 @@
 
       const checks = JSON.parse(localStorage.getItem(`cf2026_checks_${c.id}`) || "{}");
       $("fScheduleGrid").innerHTML = (c.schedule || [])
-        .map((day) => {
+        .map((day, dayIdx) => {
           const t2Html = day.t2Title
-            ? `<div class="turma-box"><div class="turma-label">Turma 2 (7+ anos)</div><div class="turma-title">${escapeHtml(day.t2Title)}</div><div class="turma-desc">${escapeHtml(day.t2Desc)}</div></div>`
+            ? `<div class="turma-box"><div class="turma-label">Turma B (a partir de 7 anos)</div><div class="turma-title">${escapeHtml(day.t2Title)}</div><div class="turma-desc">${escapeHtml(day.t2Desc)}</div></div>`
+            : "";
+          const dayWorkshop = day.workshop || (c.workshops && c.workshops[dayIdx]) || "";
+          const workshopHtml = dayWorkshop
+            ? `<div class="turma-box" style="background: #fffbeb; border-color: #fde68a;"><div class="turma-label" style="color: #b45309;">🎨 Oficina do dia</div><div class="turma-desc" style="color: #78350f; font-weight: 600;">${escapeHtml(dayWorkshop)}</div></div>`
             : "";
           const list = (day.checklist || [])
             .map((item, idx) => {
@@ -975,11 +979,12 @@
             <div class="schedule-card">
               <span class="schedule-date">${escapeHtml(day.dateLabel)}</span>
               <div class="turma-box">
-                <div class="turma-label">${day.t2Title ? "Turma 1 (4 a 6 anos)" : "Turma Única"}</div>
+                <div class="turma-label">${day.t2Title ? "Turma A (até 6 anos)" : "Turma Única"}</div>
                 <div class="turma-title">${escapeHtml(day.t1Title)}</div>
                 <div class="turma-desc">${escapeHtml(day.t1Desc)}</div>
               </div>
               ${t2Html}
+              ${workshopHtml}
               <div class="checklist-box"><div class="checklist-title">🎒 O que levar:</div>${list}</div>
             </div>
           `;
@@ -1014,34 +1019,56 @@
         return;
       }
 
-      $("fChildrenList").innerHTML = children
-        .map((ch) => {
-          const st = getAttStatus(c, dayId, ch.id);
-          const paidBadge = ch.paid !== false
-            ? '<span class="badge badge-paid">Pago ✅</span>'
-            : '<span class="badge badge-pending">Pendente</span>';
+      function isTwoTurmasCondo(condo) {
+        return (condo.schedule || []).some((d) => d.t2Title) || /2 turmas/i.test(condo.turmasInfo || "");
+      }
+      function getChildTurma(ch) {
+        const n = parseInt(String(ch.age || "").replace(/\D+/g, ""), 10);
+        return (!isNaN(n) && n >= 7) ? "B" : "A";
+      }
+      const renderFamRow = (ch) => {
+        const st = getAttStatus(c, dayId, ch.id);
+        const paidBadge = ch.paid !== false
+          ? '<span class="badge badge-paid">Pago ✅</span>'
+          : '<span class="badge badge-pending">Pendente</span>';
 
-          let statusBadge = '<span class="badge badge-wait">Aguardando entrada</span>';
-          if (st.left) {
-            statusBadge = `<span class="badge badge-left">🏁 Saiu / Buscado${st.leftAt ? " às " + escapeHtml(st.leftAt) : ""}</span>`;
-          } else if (st.arrived) {
-            statusBadge = `<span class="badge badge-arrived">🟢 Presente${st.arrivedAt ? " desde " + escapeHtml(st.arrivedAt) : ""}</span>`;
-          }
+        let statusBadge = '<span class="badge badge-wait">Aguardando entrada</span>';
+        if (st.left) {
+          statusBadge = `<span class="badge badge-left">🏁 Saiu / Buscado${st.leftAt ? " às " + escapeHtml(st.leftAt) : ""}</span>`;
+        } else if (st.arrived) {
+          statusBadge = `<span class="badge badge-arrived">🟢 Presente${st.arrivedAt ? " desde " + escapeHtml(st.arrivedAt) : ""}</span>`;
+        }
 
-          return `
-            <div class="attendance-row">
-              <div>
-                <strong>${escapeHtml(ch.name)}</strong>
-                ${ch.age ? `<span class="muted"> • ${escapeHtml(ch.age)}</span>` : ""}
-              </div>
-              <div class="inline-row" style="gap: 6px;">
-                ${paidBadge}
-                ${statusBadge}
-              </div>
+        return `
+          <div class="attendance-row">
+            <div>
+              <strong>${escapeHtml(ch.name)}</strong>
+              ${ch.age ? `<span class="muted"> • ${escapeHtml(ch.age)}</span>` : ""}
             </div>
-          `;
-        })
-        .join("");
+            <div class="inline-row" style="gap: 6px;">
+              ${paidBadge}
+              ${statusBadge}
+            </div>
+          </div>
+        `;
+      };
+
+      if (isTwoTurmasCondo(c)) {
+        const turmaA = children.filter((ch) => getChildTurma(ch) === "A");
+        const turmaB = children.filter((ch) => getChildTurma(ch) === "B");
+        let out = "";
+        if (turmaA.length) {
+          out += `<div style="font-weight:800; color:#047857; margin:10px 0 6px;">🟢 Turma A — até 6 anos (${turmaA.length})</div>`;
+          out += turmaA.map(renderFamRow).join("");
+        }
+        if (turmaB.length) {
+          out += `<div style="font-weight:800; color:#1d4ed8; margin:14px 0 6px;">🔵 Turma B — a partir de 7 anos (${turmaB.length})</div>`;
+          out += turmaB.map(renderFamRow).join("");
+        }
+        $("fChildrenList").innerHTML = out;
+      } else {
+        $("fChildrenList").innerHTML = children.map(renderFamRow).join("");
+      }
     }
 
     $("fAttendanceDaySelect").addEventListener("change", renderFamilyChildrenList);
@@ -1277,30 +1304,44 @@
         $("tAttendanceList").innerHTML = '<div class="empty-state">Nenhuma criança cadastrada ainda. Use o campo acima para adicionar.</div>';
         return;
       }
-      $("tAttendanceList").innerHTML = children
-        .map((ch) => {
-          const st = getAttStatus(c, dayId, ch.id);
-          const hasAlert = hasMedicalAlert(ch);
-          return `
-            <div class="attendance-row">
-              <div>
-                <strong>${escapeHtml(ch.name)}</strong>
-                ${ch.age ? `<span class="muted"> • ${escapeHtml(ch.age)}</span>` : ""}
-                ${hasAlert ? '<span class="badge badge-pending" style="margin-left:6px;">⚠️ Alergia/Remédio</span>' : ""}
-              </div>
-              <div class="inline-row" style="gap: 6px;">
-                <button type="button" class="btn btn-outline btn-sm t-btn-ficha" data-cid="${escapeHtml(ch.id)}">📋 Ficha</button>
-                <button type="button" class="att-btn ${st.arrived ? "on-arrived" : ""} t-btn-arrived" data-cid="${escapeHtml(ch.id)}">
-                  ${st.arrived ? `✅ Chegou ${escapeHtml(st.arrivedAt)}` : "Chegou"}
-                </button>
-                <button type="button" class="att-btn ${st.left ? "on-left" : ""} t-btn-left" data-cid="${escapeHtml(ch.id)}">
-                  ${st.left ? `🏁 Saiu ${escapeHtml(st.leftAt)}` : "Saiu / Buscado"}
-                </button>
-              </div>
+      const twoTurmas = (c.schedule || []).some((d) => d.t2Title) || /2 turmas/i.test(c.turmasInfo || "");
+      const renderTRow = (ch) => {
+        const st = getAttStatus(c, dayId, ch.id);
+        const hasAlert = hasMedicalAlert(ch);
+        return `
+          <div class="attendance-row">
+            <div>
+              <strong>${escapeHtml(ch.name)}</strong>
+              ${ch.age ? `<span class="muted"> • ${escapeHtml(ch.age)}</span>` : ""}
+              ${hasAlert ? '<span class="badge badge-pending" style="margin-left:6px;">⚠️ Alergia/Remédio</span>' : ""}
             </div>
-          `;
-        })
-        .join("");
+            <div class="inline-row" style="gap: 6px;">
+              <button type="button" class="btn btn-outline btn-sm t-btn-ficha" data-cid="${escapeHtml(ch.id)}">📋 Ficha</button>
+              <button type="button" class="att-btn ${st.arrived ? "on-arrived" : ""} t-btn-arrived" data-cid="${escapeHtml(ch.id)}">
+                ${st.arrived ? `✅ Chegou ${escapeHtml(st.arrivedAt)}` : "Chegou"}
+              </button>
+              <button type="button" class="att-btn ${st.left ? "on-left" : ""} t-btn-left" data-cid="${escapeHtml(ch.id)}">
+                ${st.left ? `🏁 Saiu ${escapeHtml(st.leftAt)}` : "Saiu / Buscado"}
+              </button>
+            </div>
+          </div>
+        `;
+      };
+
+      if (twoTurmas) {
+        const isB = (ch) => {
+          const n = parseInt(String(ch.age || "").replace(/\D+/g, ""), 10);
+          return !isNaN(n) && n >= 7;
+        };
+        const tA = children.filter((ch) => !isB(ch));
+        const tB = children.filter((ch) => isB(ch));
+        let out = "";
+        if (tA.length) out += `<div style="font-weight:800; color:#047857; margin:10px 0 6px;">🟢 Turma A — até 6 anos (${tA.length})</div>` + tA.map(renderTRow).join("");
+        if (tB.length) out += `<div style="font-weight:800; color:#1d4ed8; margin:14px 0 6px;">🔵 Turma B — a partir de 7 anos (${tB.length})</div>` + tB.map(renderTRow).join("");
+        $("tAttendanceList").innerHTML = out;
+      } else {
+        $("tAttendanceList").innerHTML = children.map(renderTRow).join("");
+      }
 
       $("tAttendanceList").querySelectorAll(".t-btn-ficha").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1579,10 +1620,11 @@
         .map((d, idx) => `
           <div class="schedule-card" data-idx="${idx}">
             <div class="field"><label>Data</label><input class="as-date" type="text" value="${escapeHtml(d.dateLabel)}" /></div>
-            <div class="field"><label>Turma 1 / Única (Título)</label><input class="as-t1" type="text" value="${escapeHtml(d.t1Title)}" /></div>
-            <div class="field"><label>Turma 1 (Descrição)</label><input class="as-t1d" type="text" value="${escapeHtml(d.t1Desc)}" /></div>
-            <div class="field"><label>Turma 2 (deixe vazio se turma única)</label><input class="as-t2" type="text" value="${escapeHtml(d.t2Title || "")}" /></div>
-            <div class="field"><label>Turma 2 (Descrição)</label><input class="as-t2d" type="text" value="${escapeHtml(d.t2Desc || "")}" /></div>
+            <div class="field"><label>Turma A / Única (Título)</label><input class="as-t1" type="text" value="${escapeHtml(d.t1Title)}" /></div>
+            <div class="field"><label>Turma A / Única (Descrição)</label><input class="as-t1d" type="text" value="${escapeHtml(d.t1Desc)}" /></div>
+            <div class="field"><label>Turma B (deixe vazio se turma única)</label><input class="as-t2" type="text" value="${escapeHtml(d.t2Title || "")}" /></div>
+            <div class="field"><label>Turma B (Descrição)</label><input class="as-t2d" type="text" value="${escapeHtml(d.t2Desc || "")}" /></div>
+            <div class="field"><label>Oficina do dia</label><input class="as-workshop" type="text" value="${escapeHtml(d.workshop || (c.workshops && c.workshops[idx]) || "")}" /></div>
           </div>
         `)
         .join("");
@@ -1890,6 +1932,7 @@
         c.schedule[idx].t1Desc = card.querySelector(".as-t1d").value.trim();
         c.schedule[idx].t2Title = card.querySelector(".as-t2").value.trim();
         c.schedule[idx].t2Desc = card.querySelector(".as-t2d").value.trim();
+        c.schedule[idx].workshop = card.querySelector(".as-workshop").value.trim();
       });
       await saveAdminCondo(c);
       renderAdminUI();
