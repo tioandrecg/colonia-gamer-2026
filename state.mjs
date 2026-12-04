@@ -8,10 +8,16 @@ export default async (req) => {
   try {
     const config = await loadConfig();
     return jsonResponse({
-      logistics: config.logistics,
-      teams: config.teams,
-      schedule: config.schedule,
-      notices: config.notices
+      whatsappNumber: config.whatsappNumber,
+      whatsappDisplay: config.whatsappDisplay,
+      instagram: config.instagram,
+      generalArtUrl: config.generalArtUrl,
+      condosSummary: config.condos.map((c) => ({
+        id: c.id,
+        name: c.name,
+        dates: c.dates,
+        hours: c.hours
+      }))
     });
   } catch (err) {
     console.error("Erro em /api/state:", err);

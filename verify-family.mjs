@@ -9,20 +9,32 @@ export default async (req) => {
     const body = await req.json();
     const inputPass = normalizePass(body?.password);
     const config = await loadConfig();
-    const expectedPass = normalizePass(config.familyPassword);
 
-    if (!inputPass || inputPass !== expectedPass) {
-      return jsonResponse({ ok: false, error: "Senha incorreta. Tente novamente." }, 401);
+    const condo = config.condos.find((c) => normalizePass(c.familyPassword) === inputPass);
+    if (!inputPass || !condo) {
+      return jsonResponse({ ok: false, error: "Senha não encontrada. Confira com o Tio André no WhatsApp." }, 401);
     }
 
-    const photos = await loadPhotosIndex();
+    const allPhotos = await loadPhotosIndex();
+    const condoPhotos = allPhotos.filter((p) => p.condoId === condo.id);
+
+    // Ocultar senhas e dados médicos/telefones privados das crianças na área pública das famílias
+    const safeCondo = {
+      ...condo,
+      children: (condo.children || []).map((ch) => ({
+        id: ch.id,
+        name: ch.name,
+        age: ch.age,
+        paid: ch.paid
+      }))
+    };
+    delete safeCondo.familyPassword;
+    delete safeCondo.teacherPassword;
+
     return jsonResponse({
       ok: true,
-      photos,
-      logistics: config.logistics,
-      teams: config.teams,
-      schedule: config.schedule,
-      notices: config.notices
+      condo: safeCondo,
+      photos: condoPhotos
     });
   } catch (err) {
     console.error("Erro em /api/verify-family:", err);
