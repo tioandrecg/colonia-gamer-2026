@@ -3,24 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Colônia Gamer 2026 • Tio André – Atividades Infantis</title>
+  <title>Colônia Tio André • Atividades Infantis</title>
   <style>
     :root {
-      --bg: #f4f6fb;
+      --bg: #fffdf5;
       --surface: #ffffff;
-      --surface-soft: #eef2ff;
-      --ink: #141829;
-      --muted: #5a627a;
-      --border: #dfe4f2;
-      --primary: #4f46e5;
-      --primary-dark: #3730a3;
-      --accent: #06b6d4;
+      --surface-soft: #eef6ff;
+      --ink: #1e1b4b;
+      --muted: #5b5f7a;
+      --border: #e2e8f0;
+      --primary: #4338ca;
+      --primary-dark: #312e81;
+      --accent: #0284c7;
+      --yellow: #facc15;
       --success: #10b981;
       --danger: #ef4444;
       --warning: #f59e0b;
-      --header-bg: linear-gradient(135deg, #161b33 0%, #312e81 60%, #0e7490 100%);
+      --header-bg: linear-gradient(135deg, #312e81 0%, #4338ca 55%, #0284c7 100%);
       --radius: 16px;
-      --shadow: 0 8px 24px rgba(20, 24, 41, 0.08);
+      --shadow: 0 8px 24px rgba(30, 27, 75, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -36,36 +37,37 @@
     .topbar {
       background: var(--header-bg);
       color: #fff;
-      padding: 18px 16px 20px;
+      padding: 16px;
       box-shadow: 0 4px 18px rgba(15, 23, 42, 0.18);
     }
 
     .topbar-inner {
-      max-width: 980px;
+      max-width: 1000px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
     .brand { display: flex; align-items: center; gap: 12px; }
 
     .brand-badge {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--yellow);
+      color: var(--primary-dark);
       display: grid;
       place-items: center;
-      font-size: 24px;
+      font-size: 22px;
+      font-weight: 900;
       flex-shrink: 0;
     }
 
-    .brand h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
-    .brand p { font-size: 0.85rem; color: rgba(255, 255, 255, 0.85); }
+    .brand h1 { font-size: 1.15rem; font-weight: 800; line-height: 1.2; }
+    .brand p { font-size: 0.84rem; color: rgba(255, 255, 255, 0.88); }
 
     .mode-switch {
       display: flex;
@@ -73,27 +75,27 @@
       padding: 4px;
       border-radius: 12px;
       gap: 4px;
+      flex-wrap: wrap;
     }
 
     .mode-btn {
       border: 0;
       background: transparent;
-      color: rgba(255, 255, 255, 0.88);
-      font-weight: 600;
-      font-size: 0.86rem;
-      padding: 8px 14px;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 700;
+      font-size: 0.83rem;
+      padding: 8px 12px;
       border-radius: 9px;
       cursor: pointer;
-      transition: 0.2s ease;
     }
 
     .mode-btn.active {
       background: #ffffff;
       color: var(--primary-dark);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
     }
 
-    .container { max-width: 980px; margin: 20px auto 48px; padding: 0 14px; }
+    .container { max-width: 1000px; margin: 18px auto 48px; padding: 0 14px; }
 
     .card {
       background: var(--surface);
@@ -101,7 +103,7 @@
       border-radius: var(--radius);
       padding: 18px;
       box-shadow: var(--shadow);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .card-header {
@@ -120,267 +122,171 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       border: 0;
       border-radius: 12px;
-      padding: 11px 16px;
-      font-size: 0.94rem;
+      padding: 11px 15px;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.18s ease;
       text-decoration: none;
+      transition: 0.18s ease;
     }
 
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
     .btn-success { background: var(--success); color: #fff; }
-    .btn-success:hover:not(:disabled) { filter: brightness(0.94); }
     .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--border); }
-    .btn-outline:hover:not(:disabled) { background: var(--bg); }
     .btn-danger { background: #fee2e2; color: #b91c1c; }
-    .btn-sm { padding: 7px 12px; font-size: 0.82rem; border-radius: 9px; }
+    .btn-sm { padding: 7px 11px; font-size: 0.82rem; border-radius: 9px; }
 
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; }
 
-    input[type="text"], input[type="password"], input[type="number"], select, textarea {
+    input[type="text"], input[type="password"], select, textarea {
       width: 100%;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 11px 13px;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-family: inherit;
       background: #fff;
       color: var(--ink);
       outline: none;
-      transition: border-color 0.15s;
     }
 
     input:focus, select:focus, textarea:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+      box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.12);
     }
 
-    /* LOGÍSTICA */
-    .logistics-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      align-items: center;
-    }
+    .inline-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .inline-row > input, .inline-row > select { flex: 1; min-width: 150px; }
 
-    .logistics-pill {
-      background: #f8fafc;
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: center; }
+    @media (min-width: 720px) { .hero-grid { grid-template-columns: 1.15fr 0.85fr; } }
+
+    .art-preview {
+      width: 100%;
+      border-radius: 14px;
       border: 1px solid var(--border);
+      cursor: pointer;
+      display: block;
+      max-height: 380px;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .info-pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 12px; }
+    .info-pill { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    .info-pill span { display: block; font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .info-pill strong { font-size: 0.93rem; }
+
+    .schedule-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .schedule-card { background: var(--surface-soft); border: 1px solid #dbeafe; border-radius: 14px; padding: 13px; display: flex; flex-direction: column; gap: 7px; }
+    .schedule-date { align-self: flex-start; font-size: 0.77rem; font-weight: 800; color: var(--primary-dark); background: var(--yellow); padding: 3px 10px; border-radius: 999px; }
+
+    .turma-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 10px; }
+    .turma-label { font-size: 0.74rem; font-weight: 800; color: var(--accent); text-transform: uppercase; }
+    .turma-title { font-size: 0.94rem; font-weight: 800; }
+    .turma-desc { font-size: 0.83rem; color: var(--muted); }
+
+    .checklist-box { margin-top: 4px; padding-top: 7px; border-top: 1px dashed #cbd5e1; }
+    .checklist-title { font-size: 0.77rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 4px; }
+    .check-item { display: flex; align-items: center; gap: 7px; font-size: 0.82rem; margin-bottom: 3px; cursor: pointer; }
+    .check-item input:checked + span { text-decoration: line-through; color: var(--muted); }
+
+    .workshops-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .workshop-chip { background: #fef3c7; border: 1px solid #fde68a; color: #78350f; font-size: 0.83rem; font-weight: 700; padding: 6px 11px; border-radius: 999px; }
+
+    .notices-list { display: grid; gap: 10px; }
+    .notice-item { background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid var(--warning); border-radius: 12px; padding: 12px 14px; }
+    .notice-item h3 { font-size: 0.95rem; font-weight: 800; margin-bottom: 3px; }
+    .notice-item p { font-size: 0.88rem; color: #451a03; }
+
+    .parent-note-card {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--accent);
       border-radius: 12px;
-      padding: 11px 13px;
-    }
-
-    .logistics-pill span { display: block; font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
-    .logistics-pill strong { font-size: 0.96rem; color: var(--ink); }
-
-    /* PLACAR DAS EQUIPES */
-    .teams-list { display: grid; gap: 10px; }
-
-    .team-row {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 11px 13px;
-    }
-
-    .team-top {
+      padding: 12px 14px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 7px;
-      font-weight: 800;
-      font-size: 0.95rem;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .team-xp-track {
-      height: 10px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .team-xp-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
-    /* AVISOS */
-    .notices-list { display: grid; gap: 10px; }
-
-    .notice-item {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-left: 5px solid var(--warning);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-
-    .notice-item h3 { font-size: 0.96rem; font-weight: 800; margin-bottom: 4px; }
-    .notice-item p { font-size: 0.9rem; color: #451a03; }
-
-    /* PROGRAMAÇÃO + CHECKLIST */
-    .schedule-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 12px;
-    }
-
-    .schedule-card {
-      background: var(--surface-soft);
-      border: 1px solid #dbe2fe;
-      border-radius: 14px;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .schedule-date {
-      display: inline-block;
-      align-self: flex-start;
-      font-size: 0.76rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--primary-dark);
-      background: #fff;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .schedule-theme { font-size: 0.96rem; font-weight: 800; }
-    .schedule-details { font-size: 0.85rem; color: var(--muted); }
-
-    .checklist-box {
-      margin-top: 6px;
-      padding-top: 8px;
-      border-top: 1px dashed #c7d2fe;
-    }
-
-    .checklist-title {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-bottom: 5px;
-    }
-
-    .check-item {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.83rem;
-      margin-bottom: 4px;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .check-item input:checked + span {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    /* GALERIA */
     .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-
-    .filter-pill {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--ink);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.83rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
+    .filter-pill { border: 1px solid var(--border); background: #fff; color: var(--ink); padding: 7px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
     .filter-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    @media (min-width: 680px) {
-      .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    }
+    @media (min-width: 680px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
 
-    .photo-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .photo-thumb-wrap {
-      position: relative;
-      aspect-ratio: 4 / 3;
-      background: #e2e8f0;
-      cursor: pointer;
-      overflow: hidden;
-    }
-
-    .photo-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
-    .photo-thumb-wrap:hover img { transform: scale(1.03); }
-
+    .photo-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .photo-thumb-wrap { position: relative; aspect-ratio: 4 / 3; background: #e2e8f0; cursor: pointer; overflow: hidden; }
+    .photo-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .photo-meta { padding: 9px 10px; display: flex; flex-direction: column; gap: 8px; }
-    .photo-day { font-size: 0.78rem; font-weight: 700; color: var(--primary-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
+    .photo-day { font-size: 0.77rem; font-weight: 700; color: var(--primary-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .photo-actions { display: flex; gap: 6px; }
     .photo-actions .btn { flex: 1; padding: 7px 8px; font-size: 0.8rem; }
 
-    .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .attendance-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
 
-    .tab-btn {
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .badge-paid { background: #d1fae5; color: #065f46; }
+    .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-arrived { background: #dcfce7; color: #166534; }
+    .badge-left { background: #dbeafe; color: #1e40af; }
+    .badge-wait { background: #f1f5f9; color: #64748b; }
+
+    .att-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
       border: 1px solid var(--border);
       background: #fff;
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 0.86rem;
-      padding: 9px 13px;
-      border-radius: 11px;
       cursor: pointer;
     }
+    .att-btn.on-arrived { background: var(--success); color: #fff; border-color: var(--success); }
+    .att-btn.on-left { background: var(--accent); color: #fff; border-color: var(--accent); }
 
+    .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn { border: 1px solid var(--border); background: #fff; color: var(--muted); font-weight: 700; font-size: 0.84rem; padding: 9px 12px; border-radius: 11px; cursor: pointer; }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .upload-dropzone {
-      border: 2px dashed #a5b4fc;
-      background: #f8faff;
-      border-radius: 14px;
-      padding: 20px 14px;
-      text-align: center;
-      cursor: pointer;
-      transition: 0.2s ease;
-      display: block;
-    }
-
-    .upload-dropzone:hover { border-color: var(--primary); background: #eef2ff; }
+    .upload-dropzone { border: 2px dashed #a5b4fc; background: #f8faff; border-radius: 14px; padding: 18px 14px; text-align: center; cursor: pointer; display: block; }
     .upload-dropzone input[type="file"] { display: none; }
+    .preview-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .preview-strip img { width: 62px; height: 62px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
 
-    .preview-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .preview-strip img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
-
-    .progress-box { margin-top: 14px; background: #f1f5f9; border-radius: 12px; padding: 12px; display: none; }
+    .progress-box { margin-top: 12px; background: #f1f5f9; border-radius: 12px; padding: 12px; display: none; }
     .progress-box.visible { display: block; }
-    .progress-track { width: 100%; height: 12px; background: #cbd5e1; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-track { width: 100%; height: 11px; background: #cbd5e1; border-radius: 999px; overflow: hidden; margin-top: 7px; }
     .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.2s ease; }
 
-    .inline-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .inline-row > input { flex: 1; min-width: 160px; }
-
-    .quick-pass-box {
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 16px;
-    }
+    .quick-pass-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 14px; padding: 14px; margin-bottom: 16px; }
 
     .toast {
       position: fixed;
@@ -397,11 +303,9 @@
       pointer-events: none;
       transition: 0.25s ease;
       z-index: 9999;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
       max-width: 90vw;
       text-align: center;
     }
-
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .lightbox {
@@ -415,132 +319,246 @@
       z-index: 9990;
       padding: 16px;
     }
-
     .lightbox.open { display: flex; }
     .lightbox img { max-width: 100%; max-height: 76vh; border-radius: 12px; object-fit: contain; }
-
-    .lightbox-bar {
-      width: 100%;
-      max-width: 760px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 14px;
-      color: #fff;
-      flex-wrap: wrap;
-    }
+    .lightbox-bar { width: 100%; max-width: 760px; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; color: #fff; flex-wrap: wrap; }
 
     .hidden { display: none !important; }
-
-    .empty-state {
-      text-align: center;
-      padding: 28px 14px;
-      color: var(--muted);
-      background: #f8fafc;
-      border-radius: 12px;
-      border: 1px dashed var(--border);
-    }
+    .empty-state { text-align: center; padding: 22px 14px; color: var(--muted); background: #f8fafc; border-radius: 12px; border: 1px dashed var(--border); }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-badge">🎮</div>
+        <div class="brand-badge">☀️</div>
         <div>
-          <h1>Colônia Gamer 2026</h1>
-          <p>Tio André – Atividades Infantis</p>
+          <h1>Colônia Tio André</h1>
+          <p>Atividades Infantis em Condomínios</p>
         </div>
       </div>
       <nav class="mode-switch" aria-label="Alternar área">
         <button id="btnModeFamily" class="mode-btn active" type="button">Área das Famílias</button>
-        <button id="btnModeAdmin" class="mode-btn" type="button">Painel Admin</button>
+        <button id="btnModeTeacher" class="mode-btn" type="button">Professor</button>
+        <button id="btnModeAdmin" class="mode-btn" type="button">Admin</button>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- ÁREA DAS FAMÍLIAS -->
+    <!-- 1. ÁREA DAS FAMÍLIAS -->
     <section id="familyView">
-      <!-- LOGÍSTICA RÁPIDA -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">📍 Informações Rápidas</h2>
-          <button id="btnRefreshPublic" class="btn btn-outline btn-sm" type="button">Atualizar tudo</button>
+      <div id="familyGateCard" class="card">
+        <div class="hero-grid">
+          <div>
+            <h2 class="card-title" style="font-size: 1.25rem; margin-bottom: 8px;">🏖️ Portal do Seu Condomínio</h2>
+            <p class="muted" style="margin-bottom: 14px;">
+              Digite a senha exclusiva do seu condomínio para acessar o cronograma, horários, professores, chegada e saída das crianças e todas as fotos!
+            </p>
+            <form id="familyLoginForm">
+              <div class="inline-row">
+                <input id="familyPasswordInput" type="text" placeholder="Digite a senha do condomínio" autocomplete="off" autocapitalize="characters" required />
+                <button id="btnFamilyLogin" class="btn btn-primary" type="submit">Entrar</button>
+              </div>
+              <p id="familyLoginError" class="muted hidden" style="color: var(--danger); margin-top: 8px; font-weight: 700;"></p>
+            </form>
+            <div class="info-pills" style="margin-top: 16px;">
+              <div class="info-pill">
+                <span>💬 Dúvidas e Inscrições</span>
+                <strong><a href="https://wa.me/5567992693987" target="_blank" rel="noopener" style="color: var(--primary); text-decoration: none;">(67) 99269-3987</a></strong>
+              </div>
+              <div class="info-pill">
+                <span>📸 Instagram</span>
+                <strong>@tioandrecg</strong>
+              </div>
+            </div>
+          </div>
+          <div>
+            <img id="generalArtImg" class="art-preview" src="/artes/aqua-verao-geral.jpg" alt="Colônia Tio André" />
+          </div>
         </div>
-        <div id="publicLogisticsBar" class="logistics-bar"></div>
       </div>
 
-      <!-- PLACAR GAMER AO VIVO -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">🏆 Placar das Equipes (XP ao Vivo)</h2>
-        </div>
-        <div id="publicTeamsList" class="teams-list"></div>
-      </div>
+      <div id="familyCondoPortal" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 id="fCondoName" class="card-title" style="font-size: 1.2rem;"></h2>
+              <p id="fCondoDates" class="muted"></p>
+            </div>
+            <div class="inline-row">
+              <button id="btnRefreshFamily" class="btn btn-outline btn-sm" type="button">Atualizar</button>
+              <button id="btnFamilyLogout" class="btn btn-outline btn-sm" type="button">Trocar condomínio</button>
+            </div>
+          </div>
 
-      <!-- AVISOS -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">📢 Avisos do Tio André</h2>
-        </div>
-        <div id="publicNoticesList" class="notices-list"></div>
-      </div>
-
-      <!-- PROGRAMAÇÃO + CHECKLIST DA MOCHILA -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">📅 Programação &amp; 🎒 O que levar</h2>
-        </div>
-        <div id="publicScheduleGrid" class="schedule-grid"></div>
-      </div>
-
-      <!-- GALERIA DE FOTOS -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">📸 Galeria de Fotos</h2>
-          <div id="galleryHeaderActions" class="hidden inline-row">
-            <button id="btnRefreshGallery" class="btn btn-outline btn-sm" type="button">Atualizar fotos</button>
-            <button id="btnFamilyLogout" class="btn btn-outline btn-sm" type="button">Sair</button>
+          <div class="hero-grid">
+            <div>
+              <div class="info-pills">
+                <div class="info-pill"><span>⏰ Horário</span><strong id="fCondoHours"></strong></div>
+                <div class="info-pill"><span>👩‍🏫 Professores</span><strong id="fCondoTeachers"></strong></div>
+                <div class="info-pill"><span>👥 Turmas</span><strong id="fCondoTurmas"></strong></div>
+                <div class="info-pill"><span>🎟️ Valores</span><strong id="fCondoPricing"></strong></div>
+              </div>
+              <div style="margin-top: 12px;" class="inline-row">
+                <a class="btn btn-success btn-sm" href="https://wa.me/5567992693987" target="_blank" rel="noopener">💬 WhatsApp Tio André (67) 99269-3987</a>
+              </div>
+            </div>
+            <div>
+              <img id="fCondoArtImg" class="art-preview" src="" alt="Arte do Condomínio" />
+            </div>
           </div>
         </div>
 
-        <form id="familyLoginBox">
-          <p class="muted" style="margin-bottom: 12px;">
-            Digite a senha única das famílias (enviada no WhatsApp) para visualizar e baixar todas as fotos sem lotar a memória do celular.
+        <!-- GALERIA LOGO NO TOPO PARA FACILITAR PARA AS MÃES -->
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">📸 Galeria de Fotos</h2></div>
+          <div id="fGalleryFilterBar" class="filter-bar"></div>
+          <div id="fGalleryGrid" class="gallery-grid"></div>
+        </div>
+
+        <!-- CHEGADA / SAÍDA E INSCRITOS -->
+        <div id="fChildrenCard" class="card">
+          <div class="card-header">
+            <h2 class="card-title">👦👧 Crianças &amp; Chegada/Saída ao Vivo</h2>
+            <select id="fAttendanceDaySelect" style="max-width: 240px;"></select>
+          </div>
+          <div id="fChildrenList"></div>
+        </div>
+
+        <!-- RECADO RÁPIDO DA MÃE PARA OS PROFESSORES -->
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">✉️ Avisar aos Professores (Quem busca / Ausência)</h2></div>
+          <p class="muted" style="margin-bottom: 10px;">
+            Vai mandar outra pessoa buscar ou seu filho não vai hoje? Escreva aqui que aparece direto no celular dos professores!
           </p>
-          <div class="inline-row">
-            <input
-              id="familyPasswordInput"
-              type="text"
-              placeholder="Senha das famílias (padrão: GAMER2026)"
-              autocomplete="off"
-              autocapitalize="characters"
-              required
-            />
-            <button id="btnFamilyLogin" class="btn btn-primary" type="submit">Acessar Galeria</button>
-          </div>
-          <p id="familyLoginError" class="muted hidden" style="color: var(--danger); margin-top: 8px; font-weight: 700;"></p>
-        </form>
+          <form id="fSendNoteForm">
+            <div class="inline-row" style="margin-bottom: 10px;">
+              <input id="fNoteChildInput" type="text" placeholder="Nome da criança" required />
+            </div>
+            <div class="field">
+              <textarea id="fNoteMsgInput" rows="2" placeholder="Ex: Hoje quem busca é a avó Maria (67 99999-9999) / Hoje não vai participar." required></textarea>
+            </div>
+            <button id="btnFSendNote" class="btn btn-success" type="submit">Enviar recado para os professores</button>
+          </form>
+        </div>
 
-        <div id="familyGalleryBox" class="hidden">
-          <div id="galleryFilterBar" class="filter-bar"></div>
-          <div id="familyGalleryGrid" class="gallery-grid"></div>
+        <!-- AVISOS DO CONDOMÍNIO -->
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">📢 Avisos dos Professores</h2></div>
+          <div id="fNoticesList" class="notices-list"></div>
+        </div>
+
+        <!-- CRONOGRAMA & O QUE LEVAR -->
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">📅 Cronograma &amp; 🎒 O que levar</h2></div>
+          <div id="fScheduleGrid" class="schedule-grid"></div>
+          <div style="margin-top: 16px;">
+            <strong style="font-size: 0.92rem;">🎨 Oficinas da Semana:</strong>
+            <div id="fWorkshopsBar" class="workshops-bar"></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- PAINEL ADMINISTRATIVO -->
+    <!-- 2. ÁREA DO PROFESSOR -->
+    <section id="teacherView" class="hidden">
+      <div id="teacherLoginCard" class="card">
+        <div class="card-header"><h2 class="card-title">🧢 Acesso do Professor</h2></div>
+        <p class="muted" style="margin-bottom: 12px;">
+          Digite a senha de professor definida pelo Tio André para entrar direto no seu condomínio.
+        </p>
+        <form id="teacherLoginForm">
+          <div class="inline-row">
+            <input id="teacherPasswordInput" type="text" placeholder="Senha do professor" autocapitalize="characters" required />
+            <button id="btnTeacherLogin" class="btn btn-primary" type="submit">Entrar</button>
+          </div>
+          <p id="teacherLoginError" class="muted hidden" style="color: var(--danger); margin-top: 8px; font-weight: 700;"></p>
+        </form>
+      </div>
+
+      <div id="teacherDashboard" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 id="tCondoTitle" class="card-title"></h2>
+              <p id="tCondoSub" class="muted"></p>
+            </div>
+            <button id="btnTeacherLogout" class="btn btn-outline btn-sm" type="button">Sair</button>
+          </div>
+
+          <div class="admin-tabs">
+            <button class="tab-btn active" data-tpanel="tPanelAttendance" type="button">📋 Chamada &amp; Recados</button>
+            <button class="tab-btn" data-tpanel="tPanelPhotos" type="button">📸 Enviar Fotos</button>
+            <button class="tab-btn" data-tpanel="tPanelNotices" type="button">📢 Avisos às Mães</button>
+          </div>
+
+          <div id="tPanelAttendance" class="teacher-panel">
+            <div id="tParentNotesBox" style="margin-bottom: 16px;"></div>
+
+            <div class="field">
+              <label for="tAttendanceDay">Dia da chamada</label>
+              <select id="tAttendanceDay"></select>
+            </div>
+            <div class="inline-row" style="margin-bottom: 12px;">
+              <input id="tNewChildName" type="text" placeholder="Adicionar criança / diária" />
+              <input id="tNewChildAge" type="text" placeholder="Idade (ex: 6 anos)" style="max-width: 140px;" />
+              <button id="btnTAddChild" class="btn btn-outline btn-sm" type="button">+ Adicionar</button>
+            </div>
+            <div id="tAttendanceList"></div>
+            <button id="btnTSaveAttendance" class="btn btn-success" style="width: 100%; margin-top: 10px;" type="button">
+              Salvar chamada agora
+            </button>
+          </div>
+
+          <div id="tPanelPhotos" class="teacher-panel hidden">
+            <div class="field">
+              <label for="tPhotoDaySelect">Data e tema do dia</label>
+              <select id="tPhotoDaySelect"></select>
+            </div>
+            <div class="field">
+              <label>Fotos da galeria do celular</label>
+              <label class="upload-dropzone" for="tPhotoFilesInput">
+                <div style="font-size: 1.7rem;">📱📸</div>
+                <strong style="display: block;">Toque para selecionar várias fotos</strong>
+                <span class="muted">Compressão automática antes do envio</span>
+                <input id="tPhotoFilesInput" type="file" accept="image/*" multiple />
+              </label>
+              <div id="tSelectedCount" class="muted" style="margin-top: 7px;">Nenhuma foto selecionada.</div>
+              <div id="tPreviewStrip" class="preview-strip"></div>
+            </div>
+            <button id="btnTPublishPhotos" class="btn btn-primary" style="width: 100%;" type="button">Publicar fotos agora</button>
+            <div id="tProgressBox" class="progress-box">
+              <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700;">
+                <span id="tProgressLabel">Preparando...</span>
+                <span id="tProgressPct">0%</span>
+              </div>
+              <div class="progress-track"><div id="tProgressFill" class="progress-fill"></div></div>
+            </div>
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 18px 0;" />
+            <div id="tPhotosGrid" class="gallery-grid"></div>
+          </div>
+
+          <div id="tPanelNotices" class="teacher-panel hidden">
+            <form id="tNoticeForm" style="margin-bottom: 14px;">
+              <div class="field"><label>Título do aviso</label><input id="tNoticeTitle" type="text" required /></div>
+              <div class="field"><label>Mensagem para as famílias</label><textarea id="tNoticeMsg" rows="2" required></textarea></div>
+              <button class="btn btn-primary" type="submit">Publicar aviso</button>
+            </form>
+            <div id="tNoticesList" class="notices-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PAINEL ADMIN (TIO ANDRÉ) -->
     <section id="adminView" class="hidden">
       <div id="adminLoginCard" class="card">
-        <div class="card-header">
-          <h2 class="card-title">🔐 Acesso do Tio André (Admin)</h2>
-        </div>
+        <div class="card-header"><h2 class="card-title">🔐 Painel Geral • Tio André</h2></div>
         <form id="adminLoginForm">
           <div class="field">
             <label for="adminPasswordInput">Senha do Administrador</label>
-            <input id="adminPasswordInput" type="password" placeholder="Digite a senha do painel admin" required />
+            <input id="adminPasswordInput" type="password" placeholder="Digite a senha do Tio André" required />
           </div>
           <button class="btn btn-primary" type="submit">Entrar no Painel</button>
           <p id="adminLoginError" class="muted hidden" style="color: var(--danger); margin-top: 8px; font-weight: 700;"></p>
@@ -550,168 +568,180 @@
       <div id="adminDashboard" class="hidden">
         <div class="card">
           <div class="card-header">
-            <h2 class="card-title">🛠️ Painel Administrativo</h2>
-            <button id="btnAdminLogout" class="btn btn-outline btn-sm" type="button">Sair do Admin</button>
+            <h2 class="card-title">🛠️ Painel do Tio André</h2>
+            <button id="btnAdminLogout" class="btn btn-outline btn-sm" type="button">Sair</button>
+          </div>
+
+          <div class="field">
+            <label for="adminCondoSelect">Condomínio selecionado</label>
+            <div class="inline-row">
+              <select id="adminCondoSelect"></select>
+              <button id="btnAddCondo" class="btn btn-success btn-sm" type="button">+ Novo condomínio</button>
+            </div>
           </div>
 
           <div class="admin-tabs">
-            <button class="tab-btn active" data-tab="tabPhotos" type="button">Adicionar fotos</button>
-            <button class="tab-btn" data-tab="tabTeams" type="button">Placar</button>
-            <button class="tab-btn" data-tab="tabNotices" type="button">Avisos</button>
-            <button class="tab-btn" data-tab="tabSchedule" type="button">Programação</button>
-            <button class="tab-btn" data-tab="tabSettings" type="button">Configurações</button>
+            <button class="tab-btn active" data-apanel="aPanelPhotos" type="button">📸 Fotos, Capa &amp; Senhas</button>
+            <button class="tab-btn" data-apanel="aPanelChildren" type="button">👶 Crianças, Pago &amp; Chamada</button>
+            <button class="tab-btn" data-apanel="aPanelInfo" type="button">📝 Editar Tudo do Condomínio</button>
+            <button class="tab-btn" data-apanel="aPanelNotices" type="button">📢 Avisos &amp; Recados</button>
           </div>
 
-          <!-- ABA 1: ADICIONAR FOTOS (SIMPLIFICADA) -->
-          <div id="tabPhotos" class="admin-tab-panel">
+          <!-- ADMIN ABA 1: FOTOS, CAPAS & SENHAS -->
+          <div id="aPanelPhotos" class="admin-panel">
             <div class="quick-pass-box">
-              <div class="card-header" style="margin-bottom: 8px;">
-                <strong style="font-size: 0.92rem;">🔑 Senha única das famílias</strong>
-                <button id="btnCopyWhatsappQuick" class="btn btn-success btn-sm" type="button">
-                  Copiar convite para WhatsApp
-                </button>
+              <div class="card-header" style="margin-bottom: 10px;">
+                <strong style="font-size: 0.94rem;">🔑 Senhas deste condomínio</strong>
+                <button id="btnACopyWhatsapp" class="btn btn-success btn-sm" type="button">Copiar convite para WhatsApp</button>
               </div>
-              <div class="inline-row">
-                <input id="quickFamilyPassInput" type="text" autocapitalize="characters" />
-                <button id="btnSaveQuickFamilyPass" class="btn btn-outline btn-sm" type="button">Salvar senha</button>
+              <div class="info-pills" style="margin-top: 0; margin-bottom: 10px;">
+                <div>
+                  <label style="font-size: 0.8rem; font-weight: 700;">Senha das Famílias</label>
+                  <input id="aFamilyPassInput" type="text" autocapitalize="characters" />
+                </div>
+                <div>
+                  <label style="font-size: 0.8rem; font-weight: 700;">Senha do Professor (acesso direto)</label>
+                  <input id="aTeacherPassInput" type="text" autocapitalize="characters" />
+                </div>
+              </div>
+              <button id="btnASavePasses" class="btn btn-outline btn-sm" type="button">Salvar senhas</button>
+            </div>
+
+            <div class="info-pills" style="margin-bottom: 16px;">
+              <div class="info-pill">
+                <span>🖼️ Capa inicial do site (tela de senha)</span>
+                <label class="btn btn-outline btn-sm" style="margin-top: 6px; cursor: pointer;">
+                  Trocar capa inicial
+                  <input id="aUploadGeneralArt" type="file" accept="image/*" style="display: none;" />
+                </label>
+              </div>
+              <div class="info-pill">
+                <span>🎨 Arte deste condomínio</span>
+                <label class="btn btn-outline btn-sm" style="margin-top: 6px; cursor: pointer;">
+                  Trocar arte do condomínio
+                  <input id="aUploadCondoArt" type="file" accept="image/*" style="display: none;" />
+                </label>
               </div>
             </div>
 
             <div class="field">
-              <label for="photoDaySelect">Data e tema do dia</label>
-              <select id="photoDaySelect"></select>
+              <label for="aPhotoDaySelect">Data e tema do dia</label>
+              <select id="aPhotoDaySelect"></select>
             </div>
-
             <div class="field">
               <label>Fotos da galeria do celular</label>
-              <label class="upload-dropzone" for="photoFilesInput">
-                <div style="font-size: 1.8rem; margin-bottom: 4px;">📱📸</div>
+              <label class="upload-dropzone" for="aPhotoFilesInput">
+                <div style="font-size: 1.7rem;">📱📸</div>
                 <strong style="display: block;">Toque para selecionar várias fotos</strong>
-                <span class="muted">As imagens são comprimidas automaticamente antes do envio</span>
-                <input id="photoFilesInput" type="file" accept="image/*" multiple />
+                <span class="muted">Compressão automática antes do envio</span>
+                <input id="aPhotoFilesInput" type="file" accept="image/*" multiple />
               </label>
-              <div id="selectedCountText" class="muted" style="margin-top: 8px;">Nenhuma foto selecionada.</div>
-              <div id="selectedPreviewStrip" class="preview-strip"></div>
+              <div id="aSelectedCount" class="muted" style="margin-top: 7px;">Nenhuma foto selecionada.</div>
+              <div id="aPreviewStrip" class="preview-strip"></div>
             </div>
-
-            <button id="btnPublishPhotos" class="btn btn-primary" style="width: 100%;" type="button">
-              Publicar fotos agora
-            </button>
-
-            <div id="uploadProgressBox" class="progress-box">
-              <div style="display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 700;">
-                <span id="uploadProgressLabel">Preparando...</span>
-                <span id="uploadProgressPercent">0%</span>
+            <button id="btnAPublishPhotos" class="btn btn-primary" style="width: 100%;" type="button">Publicar fotos agora</button>
+            <div id="aProgressBox" class="progress-box">
+              <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700;">
+                <span id="aProgressLabel">Preparando...</span>
+                <span id="aProgressPct">0%</span>
               </div>
-              <div class="progress-track">
-                <div id="uploadProgressFill" class="progress-fill"></div>
-              </div>
+              <div class="progress-track"><div id="aProgressFill" class="progress-fill"></div></div>
             </div>
-
-            <hr style="border: 0; border-top: 1px solid var(--border); margin: 22px 0 16px;" />
-            <div class="card-header">
-              <h3 class="card-title" style="font-size: 1rem;">🖼️ Fotos publicadas</h3>
-              <span id="adminPhotoCount" class="muted">0 fotos</span>
-            </div>
-            <div id="adminPhotosGrid" class="gallery-grid"></div>
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 18px 0;" />
+            <div id="aPhotosGrid" class="gallery-grid"></div>
           </div>
 
-          <!-- ABA 2: PLACAR DAS EQUIPES -->
-          <div id="tabTeams" class="admin-tab-panel hidden">
-            <p class="muted" style="margin-bottom: 12px;">Ajuste os pontos (XP) de cada equipe e toque em salvar para atualizar ao vivo para as famílias.</p>
-            <div id="adminTeamsEditor" style="display: grid; gap: 10px; margin-bottom: 14px;"></div>
-            <button id="btnSaveTeams" class="btn btn-primary" type="button">Salvar placar</button>
+          <!-- ADMIN ABA 2: CRIANÇAS, PAGO & CHAMADA -->
+          <div id="aPanelChildren" class="admin-panel hidden">
+            <div class="inline-row" style="margin-bottom: 10px;">
+              <input id="aNewChildName" type="text" placeholder="Nome da criança" />
+              <input id="aNewChildAge" type="text" placeholder="Idade (ex: 6 anos)" style="max-width: 140px;" />
+              <select id="aNewChildPaid" style="max-width: 130px;">
+                <option value="true">Pago ✅</option>
+                <option value="false">Pendente</option>
+              </select>
+              <button id="btnAAddChild" class="btn btn-success btn-sm" type="button">+ Cadastrar</button>
+            </div>
+
+            <div class="field" style="background: #f8fafc; padding: 12px; border-radius: 12px; border: 1px solid var(--border);">
+              <label for="aBulkChildrenInput">Colar lista de crianças de uma vez (uma por linha: Nome, Idade, Pago)</label>
+              <textarea id="aBulkChildrenInput" rows="3" placeholder="Ex:&#10;Lucas Silva, 6 anos, Pago&#10;Maria Clara, 5 anos, Pendente"></textarea>
+              <button id="btnABulkImport" class="btn btn-outline btn-sm" style="margin-top: 8px;" type="button">Importar lista acima</button>
+            </div>
+
+
+            <div class="field" style="background: #eef6ff; padding: 14px; border-radius: 12px; border: 1px solid #bfdbfe; margin-top: 14px;">
+              <strong style="display:block; margin-bottom:4px;">🔄 Sincronização Automática (Google Forms → Site)</strong>
+              <p class="muted" style="font-size: 0.84rem; margin-bottom: 10px;">
+                Cole este script na sua planilha do Google (<strong>Extensões → Apps Script</strong>) e ative o acionador <em>Ao enviar formulário</em>. Toda nova inscrição cai automaticamente no condomínio certo!
+              </p>
+              <button id="btnCopyGasScript" class="btn btn-primary btn-sm" type="button">📋 Copiar Script para Google Planilhas</button>
+            </div>
+
+            <div class="field">
+              <label for="aAttendanceDay">Chamada do dia</label>
+              <select id="aAttendanceDay"></select>
+            </div>
+            <div id="aAttendanceList"></div>
+            <button id="btnASaveAttendance" class="btn btn-success" style="width: 100%; margin-top: 10px;" type="button">Salvar lista e chamada</button>
           </div>
 
-          <!-- ABA 3: AVISOS -->
-          <div id="tabNotices" class="admin-tab-panel hidden">
-            <form id="addNoticeForm" style="margin-bottom: 18px;">
-              <div class="field">
-                <label for="noticeTitleInput">Título do aviso</label>
-                <input id="noticeTitleInput" type="text" placeholder="Ex: Lembrete de sexta-feira" required />
-              </div>
-              <div class="field">
-                <label for="noticeMessageInput">Mensagem para as famílias</label>
-                <textarea id="noticeMessageInput" rows="3" placeholder="Escreva o aviso..." required></textarea>
-              </div>
+          <!-- ADMIN ABA 3: EDITAR DADOS & CRONOGRAMA -->
+          <div id="aPanelInfo" class="admin-panel hidden">
+            <div class="field"><label>Nome do Condomínio</label><input id="aCondoNameInput" type="text" /></div>
+            <div class="field"><label>Datas</label><input id="aCondoDatesInput" type="text" /></div>
+            <div class="field"><label>Horário</label><input id="aCondoHoursInput" type="text" /></div>
+            <div class="field"><label>Professores Responsáveis</label><input id="aCondoTeachersInput" type="text" /></div>
+            <div class="field"><label>Turmas</label><input id="aCondoTurmasInput" type="text" /></div>
+            <div class="field"><label>Valores</label><input id="aCondoPricingInput" type="text" /></div>
+            <div class="field">
+              <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input id="aShowChildrenCb" type="checkbox" style="width: auto;" />
+                Mostrar lista de crianças (idade, Pago e chegada/saída) na Área das Famílias
+              </label>
+            </div>
+            <div id="aScheduleEditor" style="display: grid; gap: 10px; margin: 14px 0;"></div>
+            <button id="btnASaveInfo" class="btn btn-success" type="button">Salvar todas as informações</button>
+          </div>
+
+          <!-- ADMIN ABA 4: AVISOS & RECADOS -->
+          <div id="aPanelNotices" class="admin-panel hidden">
+            <h3 class="card-title" style="font-size: 1rem; margin-bottom: 8px;">✉️ Recados enviados pelas mães</h3>
+            <div id="aParentNotesBox" style="margin-bottom: 18px;"></div>
+            <hr style="border: 0; border-top: 1px solid var(--border); margin-bottom: 16px;" />
+            <form id="aNoticeForm" style="margin-bottom: 14px;">
+              <div class="field"><label>Título do aviso</label><input id="aNoticeTitle" type="text" required /></div>
+              <div class="field"><label>Mensagem</label><textarea id="aNoticeMsg" rows="2" required></textarea></div>
               <button class="btn btn-primary" type="submit">Publicar aviso</button>
             </form>
-            <div id="adminNoticesList" class="notices-list"></div>
-          </div>
-
-          <!-- ABA 4: PROGRAMAÇÃO + CHECKLIST -->
-          <div id="tabSchedule" class="admin-tab-panel hidden">
-            <div id="adminScheduleEditor" style="display: grid; gap: 12px; margin-bottom: 14px;"></div>
-            <div class="inline-row">
-              <button id="btnAddScheduleDay" class="btn btn-outline" type="button">+ Adicionar dia</button>
-              <button id="btnSaveSchedule" class="btn btn-primary" type="button">Salvar programação</button>
-            </div>
-          </div>
-
-          <!-- ABA 5: CONFIGURAÇÕES & LOGÍSTICA -->
-          <div id="tabSettings" class="admin-tab-panel hidden">
-            <div class="field">
-              <label for="settingsFamilyPassInput">Senha padrão das famílias (Área das Famílias)</label>
-              <div class="inline-row">
-                <input id="settingsFamilyPassInput" type="text" autocapitalize="characters" />
-                <button id="btnSaveSettingsFamilyPass" class="btn btn-primary" type="button">Salvar senha</button>
-              </div>
-            </div>
-
-            <div class="field">
-              <label>Convite pronto para enviar no grupo dos pais</label>
-              <button id="btnCopyWhatsappSettings" class="btn btn-success" type="button">
-                Copiar convite para WhatsApp
-              </button>
-            </div>
-
-            <hr style="border: 0; border-top: 1px solid var(--border); margin: 18px 0;" />
-
-            <h3 class="card-title" style="font-size: 1rem; margin-bottom: 12px;">📍 Logística &amp; Contato Direto</h3>
-            <div class="field">
-              <label for="logHoursInput">Horário da Colônia</label>
-              <input id="logHoursInput" type="text" placeholder="Ex: 08h00 às 17h00" />
-            </div>
-            <div class="field">
-              <label for="logLocationInput">Nome / Endereço do Local</label>
-              <input id="logLocationInput" type="text" placeholder="Ex: Clube / Rua Exemplo, 123" />
-            </div>
-            <div class="field">
-              <label for="logMapsInput">Link do Google Maps ou Waze (opcional)</label>
-              <input id="logMapsInput" type="text" placeholder="https://maps.google.com/..." />
-            </div>
-            <div class="field">
-              <label for="logWhatsappInput">WhatsApp do Tio André (apenas números com DDD, ex: 5567999999999)</label>
-              <input id="logWhatsappInput" type="text" placeholder="5567999999999" />
-            </div>
-            <button id="btnSaveLogistics" class="btn btn-primary" type="button">Salvar informações de logística</button>
-
-            <hr style="border: 0; border-top: 1px solid var(--border); margin: 18px 0;" />
-
-            <div class="field">
-              <label for="settingsNewAdminPassInput">Alterar senha do Painel Administrativo (opcional)</label>
-              <div class="inline-row">
-                <input id="settingsNewAdminPassInput" type="password" placeholder="Nova senha admin (mín. 4 caracteres)" />
-                <button id="btnSaveAdminPass" class="btn btn-outline" type="button">Atualizar senha admin</button>
-              </div>
-            </div>
+            <div id="aNoticesList" class="notices-list"></div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- LIGHTBOX -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
-    <img id="lightboxImg" src="" alt="Foto da Colônia Gamer 2026" />
+    <img id="lightboxImg" src="" alt="Visualização" />
     <div class="lightbox-bar">
       <div id="lightboxCaption" style="font-size: 0.9rem; font-weight: 700;"></div>
       <div class="inline-row">
         <button id="btnLbPrev" class="btn btn-outline btn-sm" type="button">◀ Anterior</button>
         <button id="btnLbNext" class="btn btn-outline btn-sm" type="button">Próxima ▶</button>
-        <a id="btnLbDownload" class="btn btn-success btn-sm" href="#" download>⬇ Baixar foto</a>
+        <a id="btnLbDownload" class="btn btn-success btn-sm" href="#" download>⬇ Baixar</a>
         <button id="btnLbClose" class="btn btn-danger btn-sm" type="button">Fechar</button>
       </div>
+    </div>
+  </div>
+
+
+  <div id="childModal" class="lightbox" role="dialog" aria-modal="true">
+    <div class="card" style="max-width: 520px; width: 100%; max-height: 85vh; overflow-y: auto; margin: 0;">
+      <div class="card-header">
+        <h2 id="cmTitle" class="card-title">📋 Ficha da Criança</h2>
+        <button id="btnCmClose" class="btn btn-danger btn-sm" type="button">Fechar</button>
+      </div>
+      <div id="cmBody" style="display: grid; gap: 10px; font-size: 0.92rem;"></div>
     </div>
   </div>
 
@@ -719,18 +749,24 @@
 
   <script>
     const state = {
-      logistics: { hours: "08h00 às 17h00", locationName: "Espaço Colônia Gamer 2026", mapsUrl: "", whatsappNumber: "" },
-      teams: [],
-      schedule: [],
-      notices: [],
-      photos: [],
-      familyPasswordSession: sessionStorage.getItem("cg2026_family_pass") || "",
-      adminPasswordSession: sessionStorage.getItem("cg2026_admin_pass") || "",
-      adminFamilyPassword: "GAMER2026",
-      selectedFilterDay: "all",
-      selectedFiles: [],
-      lightboxIndex: 0,
-      filteredPhotos: []
+      familyPass: sessionStorage.getItem("cf2026_family_pass") || "",
+      familyCondo: null,
+      familyPhotos: [],
+      familyFilterDay: "all",
+
+      teacherPass: sessionStorage.getItem("cf2026_teacher_pass") || "",
+      teacherCondo: null,
+      teacherPhotos: [],
+      teacherSelectedFiles: [],
+
+      adminPass: sessionStorage.getItem("cf2026_admin_pass") || "",
+      adminConfig: null,
+      adminPhotos: [],
+      adminCondoId: "",
+      adminSelectedFiles: [],
+
+      lightboxItems: [],
+      lightboxIdx: 0
     };
 
     const $ = (id) => document.getElementById(id);
@@ -743,12 +779,24 @@
       showToast._t = setTimeout(() => el.classList.remove("show"), 3000);
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
+    function escapeHtml(s) {
+      return String(s || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function nowTimeStr() {
+      const d = new Date();
+      return d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function getAttStatus(condo, dayId, childId) {
+      const val = condo?.attendance?.[dayId]?.[childId];
+      if (!val) return { arrived: false, arrivedAt: "", left: false, leftAt: "" };
+      if (typeof val === "boolean") return { arrived: val, arrivedAt: "", left: false, leftAt: "" };
+      return { arrived: Boolean(val.arrived), arrivedAt: val.arrivedAt || "", left: Boolean(val.left), leftAt: val.leftAt || "" };
     }
 
     async function apiFetch(url, options = {}) {
@@ -759,305 +807,306 @@
     }
 
     function switchMode(mode) {
-      const isAdmin = mode === "admin";
-      $("familyView").classList.toggle("hidden", isAdmin);
-      $("adminView").classList.toggle("hidden", !isAdmin);
-      $("btnModeFamily").classList.toggle("active", !isAdmin);
-      $("btnModeAdmin").classList.toggle("active", isAdmin);
+      $("familyView").classList.toggle("hidden", mode !== "family");
+      $("teacherView").classList.toggle("hidden", mode !== "teacher");
+      $("adminView").classList.toggle("hidden", mode !== "admin");
+      $("btnModeFamily").classList.toggle("active", mode === "family");
+      $("btnModeTeacher").classList.toggle("active", mode === "teacher");
+      $("btnModeAdmin").classList.toggle("active", mode === "admin");
     }
 
-    $("btnModeFamily").addEventListener("click", () => {
-      switchMode("family");
-      loadPublicState();
-      if (state.familyPasswordSession) loadFamilyGallery();
+    $("btnModeFamily").addEventListener("click", () => switchMode("family"));
+    $("btnModeTeacher").addEventListener("click", () => {
+      switchMode("teacher");
+      if (state.teacherPass) loginTeacher(state.teacherPass).catch(() => {});
     });
-
     $("btnModeAdmin").addEventListener("click", () => {
       switchMode("admin");
-      if (state.adminPasswordSession) loadAdminState();
+      if (state.adminPass) loginAdmin(state.adminPass).catch(() => {});
     });
 
-    function renderPublicLogistics() {
-      const l = state.logistics || {};
-      const cleanWa = String(l.whatsappNumber || "").replace(/\D/g, "");
-      const waLink = cleanWa ? `https://wa.me/${cleanWa}?text=${encodeURIComponent("Olá Tio André! Sobre a Colônia Gamer 2026...")}` : "";
-      const mapsBtn = l.mapsUrl
-        ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(l.mapsUrl)}" target="_blank" rel="noopener">🗺️ Abrir Mapa</a>`
-        : "";
-      const waBtn = waLink
-        ? `<a class="btn btn-success btn-sm" href="${waLink}" target="_blank" rel="noopener">💬 Falar com Tio André</a>`
-        : "";
-
-      $("publicLogisticsBar").innerHTML = `
-        <div class="logistics-pill">
-          <span>⏰ Horário</span>
-          <strong>${escapeHtml(l.hours || "08h00 às 17h00")}</strong>
-        </div>
-        <div class="logistics-pill">
-          <span>📍 Local</span>
-          <strong>${escapeHtml(l.locationName || "Colônia Gamer 2026")}</strong>
-        </div>
-        ${(mapsBtn || waBtn) ? `<div class="inline-row">${mapsBtn}${waBtn}</div>` : ""}
-      `;
-    }
-
-    function renderPublicTeams() {
-      const box = $("publicTeamsList");
-      if (!state.teams.length) {
-        box.innerHTML = '<div class="empty-state">Equipes em definição.</div>';
-        return;
-      }
-      const sorted = [...state.teams].sort((a, b) => (b.points || 0) - (a.points || 0));
-      const maxPts = Math.max(100, ...sorted.map((t) => Number(t.points) || 0));
-      box.innerHTML = sorted
-        .map((t, idx) => {
-          const pct = Math.max(8, Math.round(((Number(t.points) || 0) / maxPts) * 100));
-          const medal = idx === 0 ? "👑 " : "";
-          return `
-            <div class="team-row">
-              <div class="team-top">
-                <span>${medal}${escapeHtml(t.emoji || "🎮")} ${escapeHtml(t.name)}</span>
-                <span style="color: ${escapeHtml(t.color || "#4f46e5")}">${Number(t.points) || 0} XP</span>
-              </div>
-              <div class="team-xp-track">
-                <div class="team-xp-fill" style="width: ${pct}%; background: ${escapeHtml(t.color || "#4f46e5")};"></div>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-    }
-
-    function renderPublicNotices() {
-      const box = $("publicNoticesList");
-      if (!state.notices.length) {
-        box.innerHTML = '<div class="empty-state">Nenhum aviso publicado no momento.</div>';
-        return;
-      }
-      box.innerHTML = state.notices
-        .map(
-          (n) => `
-          <div class="notice-item">
-            <h3>${escapeHtml(n.title)}</h3>
-            <p>${escapeHtml(n.message)}</p>
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    function getCheckedItems() {
-      try {
-        return JSON.parse(localStorage.getItem("cg2026_bag_checks") || "{}");
-      } catch {
-        return {};
-      }
-    }
-
-    function renderPublicSchedule() {
-      const grid = $("publicScheduleGrid");
-      if (!state.schedule.length) {
-        grid.innerHTML = '<div class="empty-state">Programação em atualização.</div>';
-        return;
-      }
-      const checkedMap = getCheckedItems();
-      grid.innerHTML = state.schedule
-        .map((day) => {
-          const items = Array.isArray(day.checklist) ? day.checklist : [];
-          const checklistHtml = items.length
-            ? `
-              <div class="checklist-box">
-                <div class="checklist-title">🎒 O que levar:</div>
-                ${items
-                  .map((item, i) => {
-                    const key = `${day.id}:${i}`;
-                    const checked = checkedMap[key] ? "checked" : "";
-                    return `
-                      <label class="check-item">
-                        <input type="checkbox" class="bag-check" data-key="${escapeHtml(key)}" ${checked} />
-                        <span>${escapeHtml(item)}</span>
-                      </label>
-                    `;
-                  })
-                  .join("")}
-              </div>
-            `
-            : "";
-          return `
-            <div class="schedule-card">
-              <span class="schedule-date">${escapeHtml(day.dateLabel)}</span>
-              <div class="schedule-theme">${escapeHtml(day.theme)}</div>
-              <div class="schedule-details">${escapeHtml(day.details)}</div>
-              ${checklistHtml}
-            </div>
-          `;
-        })
-        .join("");
-
-      grid.querySelectorAll(".bag-check").forEach((cb) => {
-        cb.addEventListener("change", () => {
-          const map = getCheckedItems();
-          map[cb.dataset.key] = cb.checked;
-          localStorage.setItem("cg2026_bag_checks", JSON.stringify(map));
-        });
-      });
-    }
-
-    async function loadPublicState() {
+    async function loadPublicOverview() {
       try {
         const data = await apiFetch("/api/state");
-        state.logistics = data.logistics || state.logistics;
-        state.teams = data.teams || [];
-        state.schedule = data.schedule || [];
-        state.notices = data.notices || [];
-        renderPublicLogistics();
-        renderPublicTeams();
-        renderPublicNotices();
-        renderPublicSchedule();
-      } catch (err) {
-        showToast(err.message);
-      }
+        if (data.generalArtUrl) $("generalArtImg").src = data.generalArtUrl;
+      } catch {}
     }
 
-    $("btnRefreshPublic").addEventListener("click", async () => {
-      await loadPublicState();
-      if (state.familyPasswordSession) await loadFamilyGallery();
-      showToast("Tudo atualizado!");
+
+    function hasMedicalAlert(ch) {
+      const vals = [ch.allergies, ch.medications, ch.restrictions].map((v) => String(v || "").trim().toLowerCase());
+      return vals.some((v) => v && !["não", "nao", "não.", "nao.", "nenhum", "nenhum.", "nenhuma", "nenhuma.", "nada", "não tem", "nao tem", "não possui", "nao possui", "sem alergia", "sem alergias", "-", "."].includes(v));
+    }
+
+    function openChildModal(ch) {
+      $("cmTitle").textContent = `📋 ${ch.name}` + (ch.age ? ` (${ch.age})` : "");
+      $("cmBody").innerHTML = `
+        <div class="info-pill"><span>👪 Responsável</span><strong>${escapeHtml(ch.responsible || "Não informado")}</strong></div>
+        <div class="info-pill"><span>📞 Telefones / Emergência</span><strong>${escapeHtml(ch.phone || "Não informado")}</strong></div>
+        <div class="info-pill"><span>🚗 Autorizados a buscar</span><strong>${escapeHtml(ch.authorizedPickup || "Não informado")}</strong></div>
+        <div class="info-pill"><span>💊 Medicamentos</span><strong>${escapeHtml(ch.medications || "Nenhum")}</strong></div>
+        <div class="info-pill"><span>⚠️ Alergias</span><strong>${escapeHtml(ch.allergies || "Nenhuma")}</strong></div>
+        <div class="info-pill"><span>🍽️ Restrições alimentares</span><strong>${escapeHtml(ch.restrictions || "Nenhuma")}</strong></div>
+        <div class="info-pill"><span>📝 Observações</span><strong>${escapeHtml(ch.notes || "Nenhuma")}</strong></div>
+      `;
+      $("childModal").classList.add("open");
+    }
+
+    $("btnCmClose").addEventListener("click", () => $("childModal").classList.remove("open"));
+    $("childModal").addEventListener("click", (e) => {
+      if (e.target === $("childModal")) $("childModal").classList.remove("open");
     });
 
-    // ÁREA DAS FAMÍLIAS
-    async function unlockFamilyGallery(password) {
+    $("btnCopyGasScript").addEventListener("click", async () => {
+      const endpoint = window.location.origin + "/api/sync-sheets";
+      const script = `function enviarParaColonia(e) {
+  var url = "${endpoint}";
+  var secret = "${state.adminPass || "TIOANDRE2026"}";
+  var nv = e.namedValues || {};
+  function pick(keys) {
+    for (var k in nv) {
+      var kl = k.toLowerCase();
+      for (var i = 0; i < keys.length; i++) {
+        if (kl.indexOf(keys[i]) !== -1 && nv[k] && nv[k][0]) return nv[k][0];
+      }
+    }
+    return "";
+  }
+  var wpp = pick(["whatsapp", "telefone do responsável"]);
+  var emerg = pick(["para quem podemos ligar", "emergência"]);
+  var authP = pick(["pessoa autorizada", "autorizada a buscar"]);
+  var saida = pick(["como a criança deve sair"]);
+  var ageVal = pick(["idade atual", "idade"]);
+  var weeksVal = pick(["quais semanas", "semanas"]);
+  var apoio = pick(["ajuda a criança", "observa"]);
+  var vinculo = pick(["mora neste condomínio", "convidada"]);
+  var part = pick(["como a criança vai participar", "diária"]);
+  var foto = pick(["fotografar", "autoriza"]);
+
+  var payload = {
+    secret: secret,
+    condoName: pick(["em qual condomínio", "condom", "unidade", "local"]),
+    weeks: weeksVal,
+    childName: pick(["nome completo da criança", "nome da criança", "criança"]),
+    age: ageVal && !isNaN(Number(ageVal)) ? (Number(ageVal) === 1 ? "1 ano" : ageVal + " anos") : ageVal,
+    responsible: pick(["nome completo do responsável", "responsável", "mãe", "pai"]),
+    phone: [wpp ? "WhatsApp: " + wpp : "", emerg ? "Emergência: " + emerg : ""].filter(Boolean).join(" | "),
+    authorizedPickup: [authP, saida ? "Saída: " + saida : ""].filter(Boolean).join(" | "),
+    medications: pick(["medicamento", "remédio"]),
+    allergies: pick(["alergia", "restrição alimentar"]),
+    restrictions: "",
+    notes: [
+      vinculo ? "Vínculo: " + vinculo : "",
+      part ? "Participação: " + part : "",
+      weeksVal ? "Semanas: " + weeksVal : "",
+      foto ? "Foto/Vídeo: " + foto : "",
+      apoio ? "Apoio/Obs: " + apoio : ""
+    ].filter(Boolean).join(" • ")
+  };
+  UrlFetchApp.fetch(url, {
+    method: "post",
+    contentType: "application/json",
+    payload: JSON.stringify(payload)
+  });
+}`;
+      try {
+        await navigator.clipboard.writeText(script);
+        showToast("Script copiado! Cole em Extensões → Apps Script na planilha.");
+      } catch {
+        prompt("Copie o script abaixo:", script);
+      }
+    });
+
+    // 1. ÁREA DAS FAMÍLIAS
+    async function loginFamily(password) {
       const data = await apiFetch("/api/verify-family", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ password })
       });
-      state.familyPasswordSession = password.trim().toUpperCase();
-      sessionStorage.setItem("cg2026_family_pass", state.familyPasswordSession);
-      state.photos = data.photos || [];
-      state.logistics = data.logistics || state.logistics;
-      state.teams = data.teams || state.teams;
-      state.schedule = data.schedule || state.schedule;
-      state.notices = data.notices || state.notices;
-      renderPublicLogistics();
-      renderPublicTeams();
-      renderPublicNotices();
-      renderPublicSchedule();
-      $("familyLoginBox").classList.add("hidden");
-      $("familyGalleryBox").classList.remove("hidden");
-      $("galleryHeaderActions").classList.remove("hidden");
+      state.familyPass = password.trim().toUpperCase();
+      sessionStorage.setItem("cf2026_family_pass", state.familyPass);
+      state.familyCondo = data.condo;
+      state.familyPhotos = data.photos || [];
+      $("familyGateCard").classList.add("hidden");
+      $("familyCondoPortal").classList.remove("hidden");
+      renderFamilyPortal();
+    }
+
+    function renderFamilyPortal() {
+      const c = state.familyCondo;
+      if (!c) return;
+      $("fCondoName").textContent = c.name;
+      $("fCondoDates").textContent = `📅 ${c.dates} • Lanche coletivo todos os dias`;
+      $("fCondoHours").textContent = c.hours;
+      $("fCondoTeachers").textContent = c.teachers || "Tio André e Equipe";
+      $("fCondoTurmas").textContent = c.turmasInfo || "";
+      $("fCondoPricing").textContent = c.pricing || "";
+      $("fCondoArtImg").src = c.artUrl || "/artes/aqua-verao-geral.jpg";
+      $("fCondoArtImg").onclick = () => {
+        state.lightboxItems = [{ src: $("fCondoArtImg").src, caption: c.name, download: $("fCondoArtImg").src }];
+        openLightbox(0);
+      };
+
+      // Seletor de dia para acompanhar chegada/saída
+      $("fAttendanceDaySelect").innerHTML = (c.schedule || [])
+        .map((d) => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.dateLabel)}</option>`)
+        .join("");
+      renderFamilyChildrenList();
+
+      const nBox = $("fNoticesList");
+      nBox.innerHTML = (c.notices || []).length
+        ? c.notices.map((n) => `<div class="notice-item"><h3>${escapeHtml(n.title)}</h3><p>${escapeHtml(n.message)}</p></div>`).join("")
+        : '<div class="empty-state">Nenhum aviso publicado no momento.</div>';
+
+      const checks = JSON.parse(localStorage.getItem(`cf2026_checks_${c.id}`) || "{}");
+      $("fScheduleGrid").innerHTML = (c.schedule || [])
+        .map((day) => {
+          const t2Html = day.t2Title
+            ? `<div class="turma-box"><div class="turma-label">Turma 2 (7+ anos)</div><div class="turma-title">${escapeHtml(day.t2Title)}</div><div class="turma-desc">${escapeHtml(day.t2Desc)}</div></div>`
+            : "";
+          const list = (day.checklist || [])
+            .map((item, idx) => {
+              const k = `${day.id}:${idx}`;
+              return `<label class="check-item"><input type="checkbox" class="f-bag-cb" data-k="${escapeHtml(k)}" ${checks[k] ? "checked" : ""} /><span>${escapeHtml(item)}</span></label>`;
+            })
+            .join("");
+          return `
+            <div class="schedule-card">
+              <span class="schedule-date">${escapeHtml(day.dateLabel)}</span>
+              <div class="turma-box">
+                <div class="turma-label">${day.t2Title ? "Turma 1 (4 a 6 anos)" : "Turma Única"}</div>
+                <div class="turma-title">${escapeHtml(day.t1Title)}</div>
+                <div class="turma-desc">${escapeHtml(day.t1Desc)}</div>
+              </div>
+              ${t2Html}
+              <div class="checklist-box"><div class="checklist-title">🎒 O que levar:</div>${list}</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      $("fScheduleGrid").querySelectorAll(".f-bag-cb").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          const map = JSON.parse(localStorage.getItem(`cf2026_checks_${c.id}`) || "{}");
+          map[cb.dataset.k] = cb.checked;
+          localStorage.setItem(`cf2026_checks_${c.id}`, JSON.stringify(map));
+        });
+      });
+
+      $("fWorkshopsBar").innerHTML = (c.workshops || [])
+        .map((w) => `<span class="workshop-chip">✨ ${escapeHtml(w)}</span>`)
+        .join("");
+
       renderFamilyGallery();
     }
 
-    async function loadFamilyGallery() {
-      if (!state.familyPasswordSession) return;
-      try {
-        const data = await apiFetch("/api/photos", {
-          headers: { "X-Family-Password": state.familyPasswordSession }
-        });
-        state.photos = data.photos || [];
-        $("familyLoginBox").classList.add("hidden");
-        $("familyGalleryBox").classList.remove("hidden");
-        $("galleryHeaderActions").classList.remove("hidden");
-        renderFamilyGallery();
-      } catch {
-        sessionStorage.removeItem("cg2026_family_pass");
-        state.familyPasswordSession = "";
-        $("familyLoginBox").classList.remove("hidden");
-        $("familyGalleryBox").classList.add("hidden");
-        $("galleryHeaderActions").classList.add("hidden");
+    function renderFamilyChildrenList() {
+      const c = state.familyCondo;
+      const show = c.showChildrenToFamilies !== false;
+      $("fChildrenCard").classList.toggle("hidden", !show);
+      if (!show) return;
+
+      const dayId = $("fAttendanceDaySelect").value;
+      const children = c.children || [];
+      if (!children.length) {
+        $("fChildrenList").innerHTML = '<div class="empty-state">Lista de crianças em atualização pelos professores.</div>';
+        return;
       }
+
+      $("fChildrenList").innerHTML = children
+        .map((ch) => {
+          const st = getAttStatus(c, dayId, ch.id);
+          const paidBadge = ch.paid !== false
+            ? '<span class="badge badge-paid">Pago ✅</span>'
+            : '<span class="badge badge-pending">Pendente</span>';
+
+          let statusBadge = '<span class="badge badge-wait">Aguardando entrada</span>';
+          if (st.left) {
+            statusBadge = `<span class="badge badge-left">🏁 Saiu / Buscado${st.leftAt ? " às " + escapeHtml(st.leftAt) : ""}</span>`;
+          } else if (st.arrived) {
+            statusBadge = `<span class="badge badge-arrived">🟢 Presente${st.arrivedAt ? " desde " + escapeHtml(st.arrivedAt) : ""}</span>`;
+          }
+
+          return `
+            <div class="attendance-row">
+              <div>
+                <strong>${escapeHtml(ch.name)}</strong>
+                ${ch.age ? `<span class="muted"> • ${escapeHtml(ch.age)}</span>` : ""}
+              </div>
+              <div class="inline-row" style="gap: 6px;">
+                ${paidBadge}
+                ${statusBadge}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
     }
 
-    $("familyLoginBox").addEventListener("submit", async (e) => {
+    $("fAttendanceDaySelect").addEventListener("change", renderFamilyChildrenList);
+
+    $("fSendNoteForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const errEl = $("familyLoginError");
-      errEl.classList.add("hidden");
-      const pass = $("familyPasswordInput").value.trim();
-      if (!pass) return;
+      $("btnFSendNote").disabled = true;
       try {
-        $("btnFamilyLogin").disabled = true;
-        await unlockFamilyGallery(pass);
-        showToast("Galeria liberada!");
+        await apiFetch("/api/family-note", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Family-Password": state.familyPass },
+          body: JSON.stringify({
+            childName: $("fNoteChildInput").value.trim(),
+            message: $("fNoteMsgInput").value.trim()
+          })
+        });
+        $("fNoteChildInput").value = "";
+        $("fNoteMsgInput").value = "";
+        showToast("Recado enviado para os professores!");
       } catch (err) {
-        errEl.textContent = err.message;
-        errEl.classList.remove("hidden");
+        showToast(err.message);
       } finally {
-        $("btnFamilyLogin").disabled = false;
+        $("btnFSendNote").disabled = false;
       }
-    });
-
-    $("btnRefreshGallery").addEventListener("click", async () => {
-      await Promise.all([loadPublicState(), loadFamilyGallery()]);
-      showToast("Galeria atualizada!");
-    });
-
-    $("btnFamilyLogout").addEventListener("click", () => {
-      sessionStorage.removeItem("cg2026_family_pass");
-      state.familyPasswordSession = "";
-      $("familyPasswordInput").value = "";
-      $("familyLoginBox").classList.remove("hidden");
-      $("familyGalleryBox").classList.add("hidden");
-      $("galleryHeaderActions").classList.add("hidden");
     });
 
     function renderFamilyGallery() {
-      const filterBar = $("galleryFilterBar");
-      const grid = $("familyGalleryGrid");
-
-      const dayOptions = [{ id: "all", label: `Todas (${state.photos.length})` }];
+      const photos = state.familyPhotos || [];
+      const opts = [{ id: "all", label: `Todas (${photos.length})` }];
       const seen = new Set();
-      for (const p of state.photos) {
+      photos.forEach((p) => {
         if (!seen.has(p.dayId)) {
           seen.add(p.dayId);
-          dayOptions.push({ id: p.dayId, label: p.dayLabel });
+          opts.push({ id: p.dayId, label: p.dayLabel });
         }
-      }
+      });
 
-      filterBar.innerHTML = dayOptions
-        .map(
-          (opt) => `
-          <button
-            type="button"
-            class="filter-pill ${state.selectedFilterDay === opt.id ? "active" : ""}"
-            data-day="${escapeHtml(opt.id)}"
-          >${escapeHtml(opt.label)}</button>
-        `
-        )
+      $("fGalleryFilterBar").innerHTML = opts
+        .map((o) => `<button type="button" class="filter-pill ${state.familyFilterDay === o.id ? "active" : ""}" data-day="${escapeHtml(o.id)}">${escapeHtml(o.label)}</button>`)
         .join("");
 
-      filterBar.querySelectorAll(".filter-pill").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.selectedFilterDay = btn.dataset.day;
+      $("fGalleryFilterBar").querySelectorAll(".filter-pill").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.familyFilterDay = b.dataset.day;
           renderFamilyGallery();
         });
       });
 
-      const list =
-        state.selectedFilterDay === "all"
-          ? state.photos
-          : state.photos.filter((p) => p.dayId === state.selectedFilterDay);
-
-      state.filteredPhotos = list;
-
+      const list = state.familyFilterDay === "all" ? photos : photos.filter((p) => p.dayId === state.familyFilterDay);
       if (!list.length) {
-        grid.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;">Nenhuma foto publicada ainda para este filtro.</div>';
+        $("fGalleryGrid").innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;">Nenhuma foto publicada ainda neste condomínio.</div>';
         return;
       }
 
-      grid.innerHTML = list
+      $("fGalleryGrid").innerHTML = list
         .map((p, idx) => {
           const viewUrl = `/api/photo-file?id=${encodeURIComponent(p.id)}`;
           const dlUrl = `/api/photo-file?id=${encodeURIComponent(p.id)}&download=1`;
           return `
             <div class="photo-card">
-              <div class="photo-thumb-wrap" data-idx="${idx}">
-                <img src="${viewUrl}" alt="${escapeHtml(p.dayLabel)}" loading="lazy" />
-              </div>
+              <div class="photo-thumb-wrap f-open-lb" data-idx="${idx}"><img src="${viewUrl}" alt="${escapeHtml(p.dayLabel)}" loading="lazy" /></div>
               <div class="photo-meta">
                 <div class="photo-day">${escapeHtml(p.dayLabel)}</div>
                 <div class="photo-actions">
-                  <button class="btn btn-outline btn-sm btn-view-photo" data-idx="${idx}" type="button">👁️ Ver</button>
+                  <button class="btn btn-outline btn-sm f-open-lb" data-idx="${idx}" type="button">👁️ Ver</button>
                   <a class="btn btn-primary btn-sm" href="${dlUrl}" download="${escapeHtml(p.filename || "foto.jpg")}">⬇ Baixar</a>
                 </div>
               </div>
@@ -1066,170 +1115,59 @@
         })
         .join("");
 
-      grid.querySelectorAll(".photo-thumb-wrap, .btn-view-photo").forEach((el) => {
-        el.addEventListener("click", () => openLightbox(Number(el.dataset.idx)));
+      $("fGalleryGrid").querySelectorAll(".f-open-lb").forEach((el) => {
+        el.addEventListener("click", () => {
+          state.lightboxItems = list.map((p) => ({
+            src: `/api/photo-file?id=${encodeURIComponent(p.id)}`,
+            caption: p.dayLabel,
+            download: `/api/photo-file?id=${encodeURIComponent(p.id)}&download=1`
+          }));
+          openLightbox(Number(el.dataset.idx));
+        });
       });
     }
 
-    // LIGHTBOX
-    function openLightbox(idx) {
-      if (!state.filteredPhotos.length) return;
-      state.lightboxIndex = (idx + state.filteredPhotos.length) % state.filteredPhotos.length;
-      const p = state.filteredPhotos[state.lightboxIndex];
-      $("lightboxImg").src = `/api/photo-file?id=${encodeURIComponent(p.id)}`;
-      $("lightboxCaption").textContent = p.dayLabel;
-      $("btnLbDownload").href = `/api/photo-file?id=${encodeURIComponent(p.id)}&download=1`;
-      $("btnLbDownload").setAttribute("download", p.filename || "colonia-gamer.jpg");
-      $("lightbox").classList.add("open");
-    }
-
-    $("btnLbPrev").addEventListener("click", () => openLightbox(state.lightboxIndex - 1));
-    $("btnLbNext").addEventListener("click", () => openLightbox(state.lightboxIndex + 1));
-    $("btnLbClose").addEventListener("click", () => $("lightbox").classList.remove("open"));
-    $("lightbox").addEventListener("click", (e) => {
-      if (e.target === $("lightbox")) $("lightbox").classList.remove("open");
-    });
-
-    // PAINEL ADMINISTRATIVO
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".admin-tab-panel").forEach((p) => p.classList.add("hidden"));
-        btn.classList.add("active");
-        $(btn.dataset.tab).classList.remove("hidden");
-      });
-    });
-
-    async function loadAdminState(passwordOverride) {
-      const pass = passwordOverride || state.adminPasswordSession;
-      if (!pass) return;
-      const data = await apiFetch("/api/admin-config", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "login", adminPassword: pass })
-      });
-      state.adminPasswordSession = pass.trim().toUpperCase();
-      sessionStorage.setItem("cg2026_admin_pass", state.adminPasswordSession);
-      state.adminFamilyPassword = data.familyPassword || "GAMER2026";
-      state.logistics = data.logistics || state.logistics;
-      state.teams = data.teams || [];
-      state.schedule = data.schedule || [];
-      state.notices = data.notices || [];
-      state.photos = data.photos || [];
-
-      $("adminLoginCard").classList.add("hidden");
-      $("adminDashboard").classList.remove("hidden");
-      syncAdminUI();
-    }
-
-    function syncAdminUI() {
-      $("quickFamilyPassInput").value = state.adminFamilyPassword;
-      $("settingsFamilyPassInput").value = state.adminFamilyPassword;
-
-      $("logHoursInput").value = state.logistics.hours || "";
-      $("logLocationInput").value = state.logistics.locationName || "";
-      $("logMapsInput").value = state.logistics.mapsUrl || "";
-      $("logWhatsappInput").value = state.logistics.whatsappNumber || "";
-
-      $("photoDaySelect").innerHTML = state.schedule
-        .map((d) => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.dateLabel)} — ${escapeHtml(d.theme)}</option>`)
-        .join("");
-
-      renderAdminPhotos();
-      renderAdminTeamsEditor();
-      renderAdminNotices();
-      renderAdminScheduleEditor();
-      renderPublicLogistics();
-      renderPublicTeams();
-      renderPublicNotices();
-      renderPublicSchedule();
-    }
-
-    $("adminLoginForm").addEventListener("submit", async (e) => {
+    $("familyLoginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const errEl = $("adminLoginError");
-      errEl.classList.add("hidden");
+      $("familyLoginError").classList.add("hidden");
       try {
-        await loadAdminState($("adminPasswordInput").value);
-        showToast("Painel administrativo liberado!");
+        await loginFamily($("familyPasswordInput").value);
+        showToast("Bem-vindos!");
       } catch (err) {
-        errEl.textContent = err.message;
-        errEl.classList.remove("hidden");
+        $("familyLoginError").textContent = err.message;
+        $("familyLoginError").classList.remove("hidden");
       }
     });
 
-    $("btnAdminLogout").addEventListener("click", () => {
-      sessionStorage.removeItem("cg2026_admin_pass");
-      state.adminPasswordSession = "";
-      $("adminPasswordInput").value = "";
-      $("adminLoginCard").classList.remove("hidden");
-      $("adminDashboard").classList.add("hidden");
+    $("btnRefreshFamily").addEventListener("click", async () => {
+      if (!state.familyPass) return;
+      await loginFamily(state.familyPass);
+      showToast("Atualizado!");
     });
 
-    async function updateFamilyPassword(newPass) {
-      const clean = newPass.trim().toUpperCase();
-      if (!clean) return showToast("Digite uma senha válida.");
-      const data = await apiFetch("/api/admin-config", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Admin-Password": state.adminPasswordSession
-        },
-        body: JSON.stringify({ familyPassword: clean })
-      });
-      state.adminFamilyPassword = data.familyPassword;
-      syncAdminUI();
-      showToast(`Senha das famílias atualizada para: ${state.adminFamilyPassword}`);
-    }
-
-    $("btnSaveQuickFamilyPass").addEventListener("click", () => updateFamilyPassword($("quickFamilyPassInput").value));
-    $("btnSaveSettingsFamilyPass").addEventListener("click", () => updateFamilyPassword($("settingsFamilyPassInput").value));
-
-    async function copyWhatsappInvite() {
-      const siteUrl = window.location.origin;
-      const msg =
-        `🎮 *Colônia Gamer 2026 — Tio André* 🎮\n\n` +
-        `As fotos, placar das equipes, checklist da mochila e avisos já estão no ar!\n\n` +
-        `🔗 Acesse: ${siteUrl}\n` +
-        `🔑 Senha da Galeria: *${state.adminFamilyPassword}*\n\n` +
-        `É só entrar na Área das Famílias e digitar a senha para ver e baixar todas as fotos! 😊`;
-
-      try {
-        await navigator.clipboard.writeText(msg);
-        showToast("Convite copiado para enviar no WhatsApp!");
-      } catch {
-        prompt("Copie a mensagem abaixo para o WhatsApp:", msg);
-      }
-    }
-
-    $("btnCopyWhatsappQuick").addEventListener("click", copyWhatsappInvite);
-    $("btnCopyWhatsappSettings").addEventListener("click", copyWhatsappInvite);
-
-    // COMPRESSÃO + UPLOAD
-    $("photoFilesInput").addEventListener("change", (e) => {
-      const files = Array.from(e.target.files || []);
-      state.selectedFiles = files;
-      $("selectedCountText").textContent = files.length
-        ? `${files.length} foto(s) pronta(s) para publicar.`
-        : "Nenhuma foto selecionada.";
-
-      const strip = $("selectedPreviewStrip");
-      strip.innerHTML = "";
-      files.slice(0, 12).forEach((file) => {
-        const img = document.createElement("img");
-        img.src = URL.createObjectURL(file);
-        img.onload = () => URL.revokeObjectURL(img.src);
-        strip.appendChild(img);
-      });
+    $("btnFamilyLogout").addEventListener("click", () => {
+      sessionStorage.removeItem("cf2026_family_pass");
+      state.familyPass = "";
+      state.familyCondo = null;
+      $("familyPasswordInput").value = "";
+      $("familyGateCard").classList.remove("hidden");
+      $("familyCondoPortal").classList.add("hidden");
     });
 
+    $("generalArtImg").addEventListener("click", () => {
+      const src = $("generalArtImg").src;
+      state.lightboxItems = [{ src, caption: "Colônia Tio André", download: src }];
+      openLightbox(0);
+    });
+
+    // COMPRESSÃO DE IMAGEM
     function compressImageInBrowser(file, maxDimension = 1400, quality = 0.78) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onerror = () => reject(new Error("Falha ao ler imagem."));
+        reader.onerror = () => reject(new Error("Erro ao ler arquivo."));
         reader.onload = () => {
           const img = new Image();
-          img.onerror = () => reject(new Error("Formato de imagem não suportado."));
+          img.onerror = () => reject(new Error("Imagem inválida."));
           img.onload = () => {
             let { width, height } = img;
             if (width > maxDimension || height > maxDimension) {
@@ -1244,11 +1182,9 @@
             const canvas = document.createElement("canvas");
             canvas.width = width;
             canvas.height = height;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, width, height);
-            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            canvas.getContext("2d").drawImage(img, 0, 0, width, height);
             resolve({
-              dataBase64: dataUrl,
+              dataBase64: canvas.toDataURL("image/jpeg", quality),
               mimeType: "image/jpeg",
               filename: file.name.replace(/\.[^.]+$/, "") + ".jpg"
             });
@@ -1259,338 +1195,804 @@
       });
     }
 
-    $("btnPublishPhotos").addEventListener("click", async () => {
-      if (!state.selectedFiles.length) return showToast("Selecione pelo menos uma foto da galeria.");
+    // 2. ÁREA DO PROFESSOR
+    document.querySelectorAll("[data-tpanel]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-tpanel]").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".teacher-panel").forEach((p) => p.classList.add("hidden"));
+        btn.classList.add("active");
+        $(btn.dataset.tpanel).classList.remove("hidden");
+      });
+    });
 
-      const select = $("photoDaySelect");
-      const dayId = select.value;
-      const dayLabel = select.options[select.selectedIndex]?.textContent || "Colônia Gamer";
+    async function loginTeacher(password) {
+      const data = await apiFetch("/api/teacher-auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "login", password })
+      });
+      state.teacherPass = password.trim().toUpperCase();
+      sessionStorage.setItem("cf2026_teacher_pass", state.teacherPass);
+      state.teacherCondo = data.condo;
+      state.teacherPhotos = data.photos || [];
+      $("teacherLoginCard").classList.add("hidden");
+      $("teacherDashboard").classList.remove("hidden");
+      renderTeacherUI();
+    }
 
-      const progressBox = $("uploadProgressBox");
-      const progressLabel = $("uploadProgressLabel");
-      const progressPercent = $("uploadProgressPercent");
-      const progressFill = $("uploadProgressFill");
+    function renderTeacherUI() {
+      const c = state.teacherCondo;
+      if (!c) return;
+      $("tCondoTitle").textContent = `🧢 ${c.name}`;
+      $("tCondoSub").textContent = `${c.dates} • ${c.hours}`;
 
-      $("btnPublishPhotos").disabled = true;
-      progressBox.classList.add("visible");
+      const dayOpts = (c.schedule || [])
+        .map((d) => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.dateLabel)} — ${escapeHtml(d.t1Title)}</option>`)
+        .join("");
+      $("tAttendanceDay").innerHTML = dayOpts;
+      $("tPhotoDaySelect").innerHTML = dayOpts;
 
-      const total = state.selectedFiles.length;
-      let uploaded = 0;
+      renderTeacherParentNotes();
+      renderTeacherAttendance();
+      renderTeacherPhotos();
+      renderTeacherNotices();
+    }
 
+    function renderTeacherParentNotes() {
+      const notes = (state.teacherCondo.parentNotes || []).filter((n) => !n.seen);
+      const box = $("tParentNotesBox");
+      if (!notes.length) {
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = `<div style="font-weight: 800; font-size: 0.92rem; margin-bottom: 8px; color: var(--primary-dark);">✉️ Recados novos das mães:</div>` +
+        notes.map((n) => `
+          <div class="parent-note-card">
+            <div>
+              <strong>${escapeHtml(n.childName)}</strong>
+              <p style="font-size: 0.88rem; margin-top: 2px;">${escapeHtml(n.message)}</p>
+            </div>
+            <button type="button" class="btn btn-success btn-sm t-mark-seen" data-nid="${escapeHtml(n.id)}">✓ Visto</button>
+          </div>
+        `).join("");
+
+      box.querySelectorAll(".t-mark-seen").forEach((b) => {
+        b.addEventListener("click", async () => {
+          const res = await apiFetch("/api/teacher-auth", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-Teacher-Password": state.teacherPass },
+            body: JSON.stringify({ action: "mark_note_seen", noteId: b.dataset.nid })
+          });
+          state.teacherCondo.parentNotes = res.parentNotes || [];
+          renderTeacherParentNotes();
+        });
+      });
+    }
+
+    function renderTeacherAttendance() {
+      const c = state.teacherCondo;
+      const dayId = $("tAttendanceDay").value;
+      const children = c.children || [];
+      if (!children.length) {
+        $("tAttendanceList").innerHTML = '<div class="empty-state">Nenhuma criança cadastrada ainda. Use o campo acima para adicionar.</div>';
+        return;
+      }
+      $("tAttendanceList").innerHTML = children
+        .map((ch) => {
+          const st = getAttStatus(c, dayId, ch.id);
+          const hasAlert = hasMedicalAlert(ch);
+          return `
+            <div class="attendance-row">
+              <div>
+                <strong>${escapeHtml(ch.name)}</strong>
+                ${ch.age ? `<span class="muted"> • ${escapeHtml(ch.age)}</span>` : ""}
+                ${hasAlert ? '<span class="badge badge-pending" style="margin-left:6px;">⚠️ Alergia/Remédio</span>' : ""}
+              </div>
+              <div class="inline-row" style="gap: 6px;">
+                <button type="button" class="btn btn-outline btn-sm t-btn-ficha" data-cid="${escapeHtml(ch.id)}">📋 Ficha</button>
+                <button type="button" class="att-btn ${st.arrived ? "on-arrived" : ""} t-btn-arrived" data-cid="${escapeHtml(ch.id)}">
+                  ${st.arrived ? `✅ Chegou ${escapeHtml(st.arrivedAt)}` : "Chegou"}
+                </button>
+                <button type="button" class="att-btn ${st.left ? "on-left" : ""} t-btn-left" data-cid="${escapeHtml(ch.id)}">
+                  ${st.left ? `🏁 Saiu ${escapeHtml(st.leftAt)}` : "Saiu / Buscado"}
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      $("tAttendanceList").querySelectorAll(".t-btn-ficha").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ch = children.find((x) => x.id === btn.dataset.cid);
+          if (ch) openChildModal(ch);
+        });
+      });
+
+      $("tAttendanceList").querySelectorAll(".t-btn-arrived").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          c.attendance = c.attendance || {};
+          c.attendance[dayId] = c.attendance[dayId] || {};
+          const cur = getAttStatus(c, dayId, btn.dataset.cid);
+          const next = !cur.arrived;
+          c.attendance[dayId][btn.dataset.cid] = {
+            ...cur,
+            arrived: next,
+            arrivedAt: next ? (cur.arrivedAt || nowTimeStr()) : ""
+          };
+          renderTeacherAttendance();
+        });
+      });
+
+      $("tAttendanceList").querySelectorAll(".t-btn-left").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          c.attendance = c.attendance || {};
+          c.attendance[dayId] = c.attendance[dayId] || {};
+          const cur = getAttStatus(c, dayId, btn.dataset.cid);
+          const next = !cur.left;
+          c.attendance[dayId][btn.dataset.cid] = {
+            ...cur,
+            arrived: next ? true : cur.arrived,
+            arrivedAt: next && !cur.arrivedAt ? nowTimeStr() : cur.arrivedAt,
+            left: next,
+            leftAt: next ? (cur.leftAt || nowTimeStr()) : ""
+          };
+          renderTeacherAttendance();
+        });
+      });
+    }
+
+    $("tAttendanceDay").addEventListener("change", renderTeacherAttendance);
+
+    $("btnTAddChild").addEventListener("click", () => {
+      const name = $("tNewChildName").value.trim();
+      if (!name) return;
+      state.teacherCondo.children = state.teacherCondo.children || [];
+      state.teacherCondo.children.push({
+        id: "cri-" + Date.now(),
+        name,
+        age: $("tNewChildAge").value.trim(),
+        paid: true
+      });
+      $("tNewChildName").value = "";
+      $("tNewChildAge").value = "";
+      renderTeacherAttendance();
+    });
+
+    $("btnTSaveAttendance").addEventListener("click", async () => {
+      await apiFetch("/api/teacher-auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Teacher-Password": state.teacherPass },
+        body: JSON.stringify({
+          action: "save_attendance",
+          children: state.teacherCondo.children,
+          attendance: state.teacherCondo.attendance
+        })
+      });
+      showToast("Chamada salva! As mães já conseguem ver.");
+    });
+
+    $("tPhotoFilesInput").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      state.teacherSelectedFiles = files;
+      $("tSelectedCount").textContent = files.length ? `${files.length} foto(s) selecionada(s).` : "Nenhuma foto selecionada.";
+      $("tPreviewStrip").innerHTML = "";
+      files.slice(0, 10).forEach((f) => {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(f);
+        $("tPreviewStrip").appendChild(img);
+      });
+    });
+
+    $("btnTPublishPhotos").addEventListener("click", async () => {
+      if (!state.teacherSelectedFiles.length) return showToast("Selecione pelo menos uma foto.");
+      const sel = $("tPhotoDaySelect");
+      const dayId = sel.value;
+      const dayLabel = sel.options[sel.selectedIndex]?.textContent || "Colônia";
+      $("btnTPublishPhotos").disabled = true;
+      $("tProgressBox").classList.add("visible");
+      const total = state.teacherSelectedFiles.length;
       try {
         for (let i = 0; i < total; i++) {
-          const file = state.selectedFiles[i];
-          const pctStart = Math.round((i / total) * 100);
-          progressLabel.textContent = `Otimizando e enviando foto ${i + 1} de ${total}...`;
-          progressPercent.textContent = `${pctStart}%`;
-          progressFill.style.width = `${pctStart}%`;
-
-          const compressed = await compressImageInBrowser(file);
+          $("tProgressLabel").textContent = `Enviando foto ${i + 1} de ${total}...`;
+          $("tProgressPct").textContent = `${Math.round((i / total) * 100)}%`;
+          $("tProgressFill").style.width = `${Math.round((i / total) * 100)}%`;
+          const comp = await compressImageInBrowser(state.teacherSelectedFiles[i]);
           const res = await apiFetch("/api/photos", {
             method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "X-Admin-Password": state.adminPasswordSession
-            },
-            body: JSON.stringify({
-              dayId,
-              dayLabel,
-              dataBase64: compressed.dataBase64,
-              mimeType: compressed.mimeType,
-              filename: compressed.filename
-            })
+            headers: { "Content-Type": "application/json", "X-Teacher-Password": state.teacherPass },
+            body: JSON.stringify({ condoId: state.teacherCondo.id, dayId, dayLabel, ...comp })
           });
-
-          if (res.photo) state.photos.unshift(res.photo);
-          uploaded++;
-          const pctDone = Math.round((uploaded / total) * 100);
-          progressPercent.textContent = `${pctDone}%`;
-          progressFill.style.width = `${pctDone}%`;
+          if (res.photo) state.teacherPhotos.unshift(res.photo);
         }
-
-        progressLabel.textContent = `${uploaded} foto(s) publicada(s) com sucesso!`;
-        state.selectedFiles = [];
-        $("photoFilesInput").value = "";
-        $("selectedCountText").textContent = "Nenhuma foto selecionada.";
-        $("selectedPreviewStrip").innerHTML = "";
-        renderAdminPhotos();
-        showToast("Fotos publicadas para todas as famílias!");
+        $("tProgressLabel").textContent = "Fotos publicadas!";
+        $("tProgressPct").textContent = "100%";
+        $("tProgressFill").style.width = "100%";
+        state.teacherSelectedFiles = [];
+        $("tPhotoFilesInput").value = "";
+        $("tSelectedCount").textContent = "Nenhuma foto selecionada.";
+        $("tPreviewStrip").innerHTML = "";
+        renderTeacherPhotos();
+        showToast("Fotos publicadas!");
       } catch (err) {
-        progressLabel.textContent = `Erro: ${err.message}`;
         showToast(err.message);
       } finally {
-        $("btnPublishPhotos").disabled = false;
+        $("btnTPublishPhotos").disabled = false;
+      }
+    });
+
+    function renderTeacherPhotos() {
+      const grid = $("tPhotosGrid");
+      grid.innerHTML = (state.teacherPhotos || []).length
+        ? state.teacherPhotos
+            .map((p) => `
+              <div class="photo-card">
+                <div class="photo-thumb-wrap"><img src="/api/photo-file?id=${encodeURIComponent(p.id)}" loading="lazy" /></div>
+                <div class="photo-meta">
+                  <div class="photo-day">${escapeHtml(p.dayLabel)}</div>
+                  <button class="btn btn-danger btn-sm t-del-photo" data-id="${escapeHtml(p.id)}" type="button">Excluir</button>
+                </div>
+              </div>
+            `)
+            .join("")
+        : '<div class="empty-state" style="grid-column: 1 / -1;">Nenhuma foto enviada ainda.</div>';
+
+      grid.querySelectorAll(".t-del-photo").forEach((b) => {
+        b.addEventListener("click", async () => {
+          await apiFetch(`/api/photos?id=${encodeURIComponent(b.dataset.id)}`, {
+            method: "DELETE",
+            headers: { "X-Teacher-Password": state.teacherPass }
+          });
+          state.teacherPhotos = state.teacherPhotos.filter((x) => x.id !== b.dataset.id);
+          renderTeacherPhotos();
+          showToast("Foto removida.");
+        });
+      });
+    }
+
+    function renderTeacherNotices() {
+      const box = $("tNoticesList");
+      const notices = state.teacherCondo.notices || [];
+      box.innerHTML = notices.length
+        ? notices
+            .map((n) => `
+              <div class="notice-item" style="display:flex; justify-content:space-between; gap:10px;">
+                <div><h3>${escapeHtml(n.title)}</h3><p>${escapeHtml(n.message)}</p></div>
+                <button class="btn btn-danger btn-sm t-del-notice" data-id="${escapeHtml(n.id)}" type="button">Excluir</button>
+              </div>
+            `)
+            .join("")
+        : '<div class="empty-state">Nenhum aviso publicado.</div>';
+
+      box.querySelectorAll(".t-del-notice").forEach((b) => {
+        b.addEventListener("click", async () => {
+          const updated = notices.filter((n) => n.id !== b.dataset.id);
+          await apiFetch("/api/teacher-auth", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-Teacher-Password": state.teacherPass },
+            body: JSON.stringify({ action: "save_notices", notices: updated })
+          });
+          state.teacherCondo.notices = updated;
+          renderTeacherNotices();
+        });
+      });
+    }
+
+    $("tNoticeForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const updated = [
+        { id: "av-" + Date.now(), title: $("tNoticeTitle").value.trim(), message: $("tNoticeMsg").value.trim(), createdAt: new Date().toISOString() },
+        ...(state.teacherCondo.notices || [])
+      ];
+      await apiFetch("/api/teacher-auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Teacher-Password": state.teacherPass },
+        body: JSON.stringify({ action: "save_notices", notices: updated })
+      });
+      state.teacherCondo.notices = updated;
+      $("tNoticeTitle").value = "";
+      $("tNoticeMsg").value = "";
+      renderTeacherNotices();
+      showToast("Aviso publicado!");
+    });
+
+    $("teacherLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("teacherLoginError").classList.add("hidden");
+      try {
+        await loginTeacher($("teacherPasswordInput").value);
+        showToast("Acesso de professor liberado!");
+      } catch (err) {
+        $("teacherLoginError").textContent = err.message;
+        $("teacherLoginError").classList.remove("hidden");
+      }
+    });
+
+    $("btnTeacherLogout").addEventListener("click", () => {
+      sessionStorage.removeItem("cf2026_teacher_pass");
+      state.teacherPass = "";
+      $("teacherPasswordInput").value = "";
+      $("teacherLoginCard").classList.remove("hidden");
+      $("teacherDashboard").classList.add("hidden");
+    });
+
+    // 3. PAINEL ADMIN
+    document.querySelectorAll("[data-apanel]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-apanel]").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".admin-panel").forEach((p) => p.classList.add("hidden"));
+        btn.classList.add("active");
+        $(btn.dataset.apanel).classList.remove("hidden");
+      });
+    });
+
+    function getAdminCondo() {
+      return state.adminConfig?.condos.find((c) => c.id === state.adminCondoId) || state.adminConfig?.condos[0];
+    }
+
+    async function loginAdmin(password) {
+      const data = await apiFetch("/api/admin-config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "login", adminPassword: password })
+      });
+      state.adminPass = password.trim().toUpperCase();
+      sessionStorage.setItem("cf2026_admin_pass", state.adminPass);
+      state.adminConfig = data.config;
+      state.adminPhotos = data.photos || [];
+      if (!state.adminCondoId && state.adminConfig.condos.length) {
+        state.adminCondoId = state.adminConfig.condos[0].id;
+      }
+      $("adminLoginCard").classList.add("hidden");
+      $("adminDashboard").classList.remove("hidden");
+      renderAdminUI();
+    }
+
+    function renderAdminUI() {
+      const condos = state.adminConfig?.condos || [];
+      $("adminCondoSelect").innerHTML = condos
+        .map((c) => `<option value="${escapeHtml(c.id)}" ${c.id === state.adminCondoId ? "selected" : ""}>${escapeHtml(c.name)}</option>`)
+        .join("");
+
+      const c = getAdminCondo();
+      if (!c) return;
+      state.adminCondoId = c.id;
+
+      $("aFamilyPassInput").value = c.familyPassword || "";
+      $("aTeacherPassInput").value = c.teacherPassword || "";
+
+      const dayOpts = (c.schedule || [])
+        .map((d) => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.dateLabel)} — ${escapeHtml(d.t1Title)}</option>`)
+        .join("");
+      $("aPhotoDaySelect").innerHTML = dayOpts;
+      $("aAttendanceDay").innerHTML = dayOpts;
+
+      $("aCondoNameInput").value = c.name || "";
+      $("aCondoDatesInput").value = c.dates || "";
+      $("aCondoHoursInput").value = c.hours || "";
+      $("aCondoTeachersInput").value = c.teachers || "";
+      $("aCondoTurmasInput").value = c.turmasInfo || "";
+      $("aCondoPricingInput").value = c.pricing || "";
+      $("aShowChildrenCb").checked = c.showChildrenToFamilies !== false;
+
+      $("aScheduleEditor").innerHTML = (c.schedule || [])
+        .map((d, idx) => `
+          <div class="schedule-card" data-idx="${idx}">
+            <div class="field"><label>Data</label><input class="as-date" type="text" value="${escapeHtml(d.dateLabel)}" /></div>
+            <div class="field"><label>Turma 1 / Única (Título)</label><input class="as-t1" type="text" value="${escapeHtml(d.t1Title)}" /></div>
+            <div class="field"><label>Turma 1 (Descrição)</label><input class="as-t1d" type="text" value="${escapeHtml(d.t1Desc)}" /></div>
+            <div class="field"><label>Turma 2 (deixe vazio se turma única)</label><input class="as-t2" type="text" value="${escapeHtml(d.t2Title || "")}" /></div>
+            <div class="field"><label>Turma 2 (Descrição)</label><input class="as-t2d" type="text" value="${escapeHtml(d.t2Desc || "")}" /></div>
+          </div>
+        `)
+        .join("");
+
+      renderAdminPhotos();
+      renderAdminAttendance();
+      renderAdminNotices();
+    }
+
+    $("adminCondoSelect").addEventListener("change", (e) => {
+      state.adminCondoId = e.target.value;
+      renderAdminUI();
+    });
+
+    $("btnAddCondo").addEventListener("click", async () => {
+      const name = prompt("Nome do novo condomínio (ex: Damha 4):");
+      if (!name || !name.trim()) return;
+      const slug = name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      const base = structuredClone(getAdminCondo());
+      base.id = slug + "-" + Date.now().toString().slice(-4);
+      base.name = name.trim();
+      base.familyPassword = slug.toUpperCase().replace(/-/g, "").slice(0, 8) + "26";
+      base.teacherPassword = "PROF" + slug.toUpperCase().replace(/-/g, "").slice(0, 6);
+      base.artUrl = state.adminConfig.generalArtUrl || "/artes/aqua-verao-geral.jpg";
+      base.children = [];
+      base.attendance = {};
+      base.parentNotes = [];
+      const res = await apiFetch("/api/admin-config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Admin-Password": state.adminPass },
+        body: JSON.stringify({ action: "save_condo", condo: base })
+      });
+      state.adminConfig = res.config;
+      state.adminCondoId = base.id;
+      renderAdminUI();
+      showToast("Condomínio criado!");
+    });
+
+    async function saveAdminCondo(condo) {
+      const res = await apiFetch("/api/admin-config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Admin-Password": state.adminPass },
+        body: JSON.stringify({ action: "save_condo", condo })
+      });
+      state.adminConfig = res.config;
+    }
+
+    $("btnASavePasses").addEventListener("click", async () => {
+      const c = getAdminCondo();
+      c.familyPassword = $("aFamilyPassInput").value.trim().toUpperCase();
+      c.teacherPassword = $("aTeacherPassInput").value.trim().toUpperCase();
+      await saveAdminCondo(c);
+      showToast("Senhas salvas!");
+    });
+
+    $("btnACopyWhatsapp").addEventListener("click", async () => {
+      const c = getAdminCondo();
+      const msg =
+        `☀️ *Colônia Tio André — ${c.name}* ☀️\n\n` +
+        `📅 ${c.dates} | ⏰ ${c.hours}\n` +
+        `Confira as fotos, cronograma, chegada/saída e avisos do seu filho:\n\n` +
+        `🔗 Acesse: ${window.location.origin}\n` +
+        `🔑 Senha do condomínio: *${c.familyPassword}*`;
+      try {
+        await navigator.clipboard.writeText(msg);
+        showToast("Convite copiado para o WhatsApp!");
+      } catch {
+        prompt("Copie a mensagem para o WhatsApp:", msg);
+      }
+    });
+
+    async function uploadArtImage(file, target, condoId) {
+      if (!file) return;
+      showToast("Enviando imagem...");
+      const comp = await compressImageInBrowser(file, 1200, 0.85);
+      const res = await apiFetch("/api/admin-config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Admin-Password": state.adminPass },
+        body: JSON.stringify({ action: "upload_art", target, condoId, dataBase64: comp.dataBase64 })
+      });
+      state.adminConfig = res.config;
+      if (target === "general" && res.url) $("generalArtImg").src = res.url;
+      showToast("Imagem atualizada na hora!");
+    }
+
+    $("aUploadGeneralArt").addEventListener("change", (e) => uploadArtImage(e.target.files?.[0], "general", null));
+    $("aUploadCondoArt").addEventListener("change", (e) => uploadArtImage(e.target.files?.[0], "condo", state.adminCondoId));
+
+    $("aPhotoFilesInput").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      state.adminSelectedFiles = files;
+      $("aSelectedCount").textContent = files.length ? `${files.length} foto(s) selecionada(s).` : "Nenhuma foto selecionada.";
+      $("aPreviewStrip").innerHTML = "";
+      files.slice(0, 10).forEach((f) => {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(f);
+        $("aPreviewStrip").appendChild(img);
+      });
+    });
+
+    $("btnAPublishPhotos").addEventListener("click", async () => {
+      if (!state.adminSelectedFiles.length) return showToast("Selecione pelo menos uma foto.");
+      const c = getAdminCondo();
+      const sel = $("aPhotoDaySelect");
+      const dayId = sel.value;
+      const dayLabel = sel.options[sel.selectedIndex]?.textContent || "Colônia";
+      $("btnAPublishPhotos").disabled = true;
+      $("aProgressBox").classList.add("visible");
+      const total = state.adminSelectedFiles.length;
+      try {
+        for (let i = 0; i < total; i++) {
+          $("aProgressLabel").textContent = `Enviando foto ${i + 1} de ${total}...`;
+          $("aProgressPct").textContent = `${Math.round((i / total) * 100)}%`;
+          $("aProgressFill").style.width = `${Math.round((i / total) * 100)}%`;
+          const comp = await compressImageInBrowser(state.adminSelectedFiles[i]);
+          const res = await apiFetch("/api/photos", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-Admin-Password": state.adminPass },
+            body: JSON.stringify({ condoId: c.id, dayId, dayLabel, ...comp })
+          });
+          if (res.photo) state.adminPhotos.unshift(res.photo);
+        }
+        $("aProgressLabel").textContent = "Fotos publicadas!";
+        $("aProgressPct").textContent = "100%";
+        $("aProgressFill").style.width = "100%";
+        state.adminSelectedFiles = [];
+        $("aPhotoFilesInput").value = "";
+        $("aSelectedCount").textContent = "Nenhuma foto selecionada.";
+        $("aPreviewStrip").innerHTML = "";
+        renderAdminPhotos();
+        showToast("Fotos publicadas!");
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        $("btnAPublishPhotos").disabled = false;
       }
     });
 
     function renderAdminPhotos() {
-      $("adminPhotoCount").textContent = `${state.photos.length} foto(s)`;
-      const grid = $("adminPhotosGrid");
-      if (!state.photos.length) {
-        grid.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;">Nenhuma foto publicada ainda.</div>';
-        return;
-      }
-      grid.innerHTML = state.photos
-        .map(
-          (p) => `
-          <div class="photo-card">
-            <div class="photo-thumb-wrap">
-              <img src="/api/photo-file?id=${encodeURIComponent(p.id)}" alt="${escapeHtml(p.dayLabel)}" loading="lazy" />
-            </div>
-            <div class="photo-meta">
-              <div class="photo-day">${escapeHtml(p.dayLabel)}</div>
-              <button class="btn btn-danger btn-sm btn-delete-photo" data-id="${escapeHtml(p.id)}" type="button">Excluir</button>
-            </div>
-          </div>
-        `
-        )
-        .join("");
+      const c = getAdminCondo();
+      const list = (state.adminPhotos || []).filter((p) => p.condoId === c.id);
+      $("aPhotosGrid").innerHTML = list.length
+        ? list
+            .map((p) => `
+              <div class="photo-card">
+                <div class="photo-thumb-wrap"><img src="/api/photo-file?id=${encodeURIComponent(p.id)}" loading="lazy" /></div>
+                <div class="photo-meta">
+                  <div class="photo-day">${escapeHtml(p.dayLabel)}</div>
+                  <button class="btn btn-danger btn-sm a-del-photo" data-id="${escapeHtml(p.id)}" type="button">Excluir</button>
+                </div>
+              </div>
+            `)
+            .join("")
+        : '<div class="empty-state" style="grid-column: 1 / -1;">Nenhuma foto publicada neste condomínio.</div>';
 
-      grid.querySelectorAll(".btn-delete-photo").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          if (!confirm("Remover esta foto da galeria?")) return;
-          try {
-            await apiFetch(`/api/photos?id=${encodeURIComponent(btn.dataset.id)}`, {
-              method: "DELETE",
-              headers: { "X-Admin-Password": state.adminPasswordSession }
-            });
-            state.photos = state.photos.filter((item) => item.id !== btn.dataset.id);
-            renderAdminPhotos();
-            showToast("Foto removida.");
-          } catch (err) {
-            showToast(err.message);
-          }
+      $("aPhotosGrid").querySelectorAll(".a-del-photo").forEach((b) => {
+        b.addEventListener("click", async () => {
+          await apiFetch(`/api/photos?id=${encodeURIComponent(b.dataset.id)}`, {
+            method: "DELETE",
+            headers: { "X-Admin-Password": state.adminPass }
+          });
+          state.adminPhotos = state.adminPhotos.filter((x) => x.id !== b.dataset.id);
+          renderAdminPhotos();
+          showToast("Foto removida.");
         });
       });
     }
 
-    // PLACAR ADMIN
-    function renderAdminTeamsEditor() {
-      const box = $("adminTeamsEditor");
-      box.innerHTML = state.teams
-        .map(
-          (t, idx) => `
-          <div class="team-row" data-idx="${idx}">
-            <div class="inline-row">
-              <strong style="min-width: 140px;">${escapeHtml(t.emoji || "🎮")} ${escapeHtml(t.name)}</strong>
-              <input class="team-pts-input" type="number" value="${Number(t.points) || 0}" style="max-width: 110px;" />
-              <button class="btn btn-outline btn-sm btn-add-pts" data-idx="${idx}" data-delta="10" type="button">+10 XP</button>
-              <button class="btn btn-outline btn-sm btn-add-pts" data-idx="${idx}" data-delta="-5" type="button">-5 XP</button>
-            </div>
-          </div>
-        `
-        )
-        .join("");
+    function renderAdminAttendance() {
+      const c = getAdminCondo();
+      const dayId = $("aAttendanceDay").value;
+      const children = c.children || [];
+      $("aAttendanceList").innerHTML = children.length
+        ? children
+            .map((ch) => {
+              const st = getAttStatus(c, dayId, ch.id);
+              const isPaid = ch.paid !== false;
+              return `
+                <div class="attendance-row">
+                  <div>
+                    <strong>${escapeHtml(ch.name)}</strong>
+                    ${ch.age ? `<span class="muted"> • ${escapeHtml(ch.age)}</span>` : ""}
+                  </div>
+                  <div class="inline-row" style="gap: 6px;">
+                    <button type="button" class="btn btn-outline btn-sm a-btn-ficha" data-cid="${escapeHtml(ch.id)}">📋 Ficha</button>
+                    <button type="button" class="badge ${isPaid ? "badge-paid" : "badge-pending"} a-toggle-paid" data-cid="${escapeHtml(ch.id)}" style="border:0; cursor:pointer;">
+                      ${isPaid ? "Pago ✅" : "Pendente"}
+                    </button>
+                    <button type="button" class="att-btn ${st.arrived ? "on-arrived" : ""} a-btn-arrived" data-cid="${escapeHtml(ch.id)}">
+                      ${st.arrived ? `✅ Chegou ${escapeHtml(st.arrivedAt)}` : "Chegou"}
+                    </button>
+                    <button type="button" class="att-btn ${st.left ? "on-left" : ""} a-btn-left" data-cid="${escapeHtml(ch.id)}">
+                      ${st.left ? `🏁 Saiu ${escapeHtml(st.leftAt)}` : "Saiu"}
+                    </button>
+                    <button type="button" class="btn btn-danger btn-sm a-del-child" data-cid="${escapeHtml(ch.id)}">✕</button>
+                  </div>
+                </div>
+              `;
+            })
+            .join("")
+        : '<div class="empty-state">Nenhuma criança cadastrada neste condomínio.</div>';
 
-      box.querySelectorAll(".btn-add-pts").forEach((btn) => {
+      $("aAttendanceList").querySelectorAll(".a-btn-ficha").forEach((btn) => { btn.addEventListener("click", () => { const ch = children.find((x) => x.id === btn.dataset.cid); if (ch) openChildModal(ch); }); });
+      $("aAttendanceList").querySelectorAll(".a-toggle-paid").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const row = btn.closest(".team-row");
-          const input = row.querySelector(".team-pts-input");
-          input.value = Math.max(0, Number(input.value || 0) + Number(btn.dataset.delta));
+          const item = c.children.find((x) => x.id === btn.dataset.cid);
+          if (item) item.paid = !(item.paid !== false);
+          renderAdminAttendance();
+        });
+      });
+
+      $("aAttendanceList").querySelectorAll(".a-btn-arrived").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          c.attendance = c.attendance || {};
+          c.attendance[dayId] = c.attendance[dayId] || {};
+          const cur = getAttStatus(c, dayId, btn.dataset.cid);
+          const next = !cur.arrived;
+          c.attendance[dayId][btn.dataset.cid] = { ...cur, arrived: next, arrivedAt: next ? (cur.arrivedAt || nowTimeStr()) : "" };
+          renderAdminAttendance();
+        });
+      });
+
+      $("aAttendanceList").querySelectorAll(".a-btn-left").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          c.attendance = c.attendance || {};
+          c.attendance[dayId] = c.attendance[dayId] || {};
+          const cur = getAttStatus(c, dayId, btn.dataset.cid);
+          const next = !cur.left;
+          c.attendance[dayId][btn.dataset.cid] = {
+            ...cur,
+            arrived: next ? true : cur.arrived,
+            arrivedAt: next && !cur.arrivedAt ? nowTimeStr() : cur.arrivedAt,
+            left: next,
+            leftAt: next ? (cur.leftAt || nowTimeStr()) : ""
+          };
+          renderAdminAttendance();
+        });
+      });
+
+      $("aAttendanceList").querySelectorAll(".a-del-child").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          c.children = c.children.filter((x) => x.id !== btn.dataset.cid);
+          renderAdminAttendance();
         });
       });
     }
 
-    $("btnSaveTeams").addEventListener("click", async () => {
-      const rows = document.querySelectorAll("#adminTeamsEditor .team-row");
-      const updated = Array.from(rows).map((row, idx) => ({
-        ...state.teams[idx],
-        points: Math.max(0, Number(row.querySelector(".team-pts-input").value || 0))
-      }));
-      const data = await apiFetch("/api/admin-config", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Admin-Password": state.adminPasswordSession
-        },
-        body: JSON.stringify({ teams: updated })
+    $("aAttendanceDay").addEventListener("change", renderAdminAttendance);
+
+    $("btnAAddChild").addEventListener("click", () => {
+      const name = $("aNewChildName").value.trim();
+      if (!name) return;
+      const c = getAdminCondo();
+      c.children = c.children || [];
+      c.children.push({
+        id: "cri-" + Date.now(),
+        name,
+        age: $("aNewChildAge").value.trim(),
+        paid: $("aNewChildPaid").value === "true"
       });
-      state.teams = data.teams || [];
-      syncAdminUI();
-      showToast("Placar atualizado ao vivo!");
+      $("aNewChildName").value = "";
+      $("aNewChildAge").value = "";
+      renderAdminAttendance();
     });
 
-    // AVISOS ADMIN
+    $("btnABulkImport").addEventListener("click", () => {
+      const raw = $("aBulkChildrenInput").value.trim();
+      if (!raw) return;
+      const c = getAdminCondo();
+      c.children = c.children || [];
+      let added = 0;
+      raw.split(/\n+/).forEach((line, idx) => {
+        const parts = line.split(",").map((p) => p.trim()).filter(Boolean);
+        if (!parts.length) return;
+        const name = parts[0];
+        const age = parts[1] || "";
+        const paidTxt = (parts[2] || "pago").toLowerCase();
+        const paid = !paidTxt.includes("pend") && !paidTxt.includes("nao") && !paidTxt.includes("não");
+        c.children.push({ id: `cri-${Date.now()}-${idx}`, name, age, paid });
+        added++;
+      });
+      $("aBulkChildrenInput").value = "";
+      renderAdminAttendance();
+      showToast(`${added} criança(s) adicionada(s)! Clique em Salvar lista.`);
+    });
+
+    $("btnASaveAttendance").addEventListener("click", async () => {
+      await saveAdminCondo(getAdminCondo());
+      showToast("Lista de crianças e chamada salvas!");
+    });
+
+    $("btnASaveInfo").addEventListener("click", async () => {
+      const c = getAdminCondo();
+      c.name = $("aCondoNameInput").value.trim();
+      c.dates = $("aCondoDatesInput").value.trim();
+      c.hours = $("aCondoHoursInput").value.trim();
+      c.teachers = $("aCondoTeachersInput").value.trim();
+      c.turmasInfo = $("aCondoTurmasInput").value.trim();
+      c.pricing = $("aCondoPricingInput").value.trim();
+      c.showChildrenToFamilies = $("aShowChildrenCb").checked;
+      document.querySelectorAll("#aScheduleEditor .schedule-card").forEach((card, idx) => {
+        if (!c.schedule[idx]) return;
+        c.schedule[idx].dateLabel = card.querySelector(".as-date").value.trim();
+        c.schedule[idx].t1Title = card.querySelector(".as-t1").value.trim();
+        c.schedule[idx].t1Desc = card.querySelector(".as-t1d").value.trim();
+        c.schedule[idx].t2Title = card.querySelector(".as-t2").value.trim();
+        c.schedule[idx].t2Desc = card.querySelector(".as-t2d").value.trim();
+      });
+      await saveAdminCondo(c);
+      renderAdminUI();
+      showToast("Dados atualizados!");
+    });
+
     function renderAdminNotices() {
-      const box = $("adminNoticesList");
-      if (!state.notices.length) {
-        box.innerHTML = '<div class="empty-state">Nenhum aviso publicado.</div>';
-        return;
-      }
-      box.innerHTML = state.notices
-        .map(
-          (n) => `
-          <div class="notice-item" style="display: flex; justify-content: space-between; gap: 10px; align-items: start;">
-            <div>
-              <h3>${escapeHtml(n.title)}</h3>
-              <p>${escapeHtml(n.message)}</p>
+      const c = getAdminCondo();
+      const notes = c.parentNotes || [];
+      $("aParentNotesBox").innerHTML = notes.length
+        ? notes.map((n) => `
+            <div class="parent-note-card">
+              <div><strong>${escapeHtml(n.childName)}</strong><p style="font-size:0.86rem;">${escapeHtml(n.message)}</p></div>
+              <button type="button" class="btn btn-danger btn-sm a-del-pnote" data-nid="${escapeHtml(n.id)}">Remover</button>
             </div>
-            <button class="btn btn-danger btn-sm btn-del-notice" data-id="${escapeHtml(n.id)}" type="button">Excluir</button>
-          </div>
-        `
-        )
-        .join("");
+          `).join("")
+        : '<div class="empty-state">Nenhum recado enviado pelas mães ainda.</div>';
 
-      box.querySelectorAll(".btn-del-notice").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const updated = state.notices.filter((item) => item.id !== btn.dataset.id);
-          await saveNoticesToServer(updated);
+      $("aParentNotesBox").querySelectorAll(".a-del-pnote").forEach((b) => {
+        b.addEventListener("click", async () => {
+          c.parentNotes = c.parentNotes.filter((n) => n.id !== b.dataset.nid);
+          await saveAdminCondo(c);
+          renderAdminNotices();
+        });
+      });
+
+      const box = $("aNoticesList");
+      box.innerHTML = (c.notices || []).length
+        ? c.notices
+            .map((n) => `
+              <div class="notice-item" style="display:flex; justify-content:space-between; gap:10px;">
+                <div><h3>${escapeHtml(n.title)}</h3><p>${escapeHtml(n.message)}</p></div>
+                <button class="btn btn-danger btn-sm a-del-notice" data-id="${escapeHtml(n.id)}" type="button">Excluir</button>
+              </div>
+            `)
+            .join("")
+        : '<div class="empty-state">Nenhum aviso publicado.</div>';
+
+      box.querySelectorAll(".a-del-notice").forEach((b) => {
+        b.addEventListener("click", async () => {
+          c.notices = c.notices.filter((n) => n.id !== b.dataset.id);
+          await saveAdminCondo(c);
+          renderAdminNotices();
         });
       });
     }
 
-    async function saveNoticesToServer(notices) {
-      const data = await apiFetch("/api/admin-config", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Admin-Password": state.adminPasswordSession
-        },
-        body: JSON.stringify({ notices })
-      });
-      state.notices = data.notices || [];
-      renderAdminNotices();
-      renderPublicNotices();
-      showToast("Avisos atualizados!");
-    }
-
-    $("addNoticeForm").addEventListener("submit", async (e) => {
+    $("aNoticeForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const title = $("noticeTitleInput").value.trim();
-      const message = $("noticeMessageInput").value.trim();
-      if (!title || !message) return;
-      const newNotice = {
-        id: "aviso-" + Date.now(),
-        title,
-        message,
-        createdAt: new Date().toISOString()
-      };
-      await saveNoticesToServer([newNotice, ...state.notices]);
-      $("noticeTitleInput").value = "";
-      $("noticeMessageInput").value = "";
+      const c = getAdminCondo();
+      c.notices = [
+        { id: "av-" + Date.now(), title: $("aNoticeTitle").value.trim(), message: $("aNoticeMsg").value.trim(), createdAt: new Date().toISOString() },
+        ...(c.notices || [])
+      ];
+      await saveAdminCondo(c);
+      $("aNoticeTitle").value = "";
+      $("aNoticeMsg").value = "";
+      renderAdminNotices();
+      showToast("Aviso publicado!");
     });
 
-    // PROGRAMAÇÃO + CHECKLIST ADMIN
-    function renderAdminScheduleEditor() {
-      const container = $("adminScheduleEditor");
-      container.innerHTML = state.schedule
-        .map(
-          (d, idx) => `
-          <div class="schedule-card" data-idx="${idx}">
-            <div class="field">
-              <label>Data / Dia</label>
-              <input class="sched-date" type="text" value="${escapeHtml(d.dateLabel)}" />
-            </div>
-            <div class="field">
-              <label>Tema do dia</label>
-              <input class="sched-theme" type="text" value="${escapeHtml(d.theme)}" />
-            </div>
-            <div class="field">
-              <label>Detalhes</label>
-              <input class="sched-details" type="text" value="${escapeHtml(d.details)}" />
-            </div>
-            <div class="field" style="margin-bottom: 8px;">
-              <label>O que levar (separe por vírgula)</label>
-              <input class="sched-checklist" type="text" value="${escapeHtml((d.checklist || []).join(", "))}" />
-            </div>
-            <button class="btn btn-danger btn-sm btn-remove-day" data-idx="${idx}" type="button">Remover dia</button>
-          </div>
-        `
-        )
-        .join("");
-
-      container.querySelectorAll(".btn-remove-day").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.schedule.splice(Number(btn.dataset.idx), 1);
-          renderAdminScheduleEditor();
-        });
-      });
-    }
-
-    $("btnAddScheduleDay").addEventListener("click", () => {
-      state.schedule.push({
-        id: "dia-" + Date.now(),
-        dateLabel: `Dia ${state.schedule.length + 1}`,
-        theme: "Novo Tema Gamer",
-        details: "Atividades recreativas com o Tio André.",
-        checklist: ["Garrafinha de água", "Protetor solar"]
-      });
-      renderAdminScheduleEditor();
-    });
-
-    $("btnSaveSchedule").addEventListener("click", async () => {
-      const cards = document.querySelectorAll("#adminScheduleEditor .schedule-card");
-      const updated = Array.from(cards).map((card, idx) => ({
-        id: state.schedule[idx]?.id || `dia-${idx + 1}`,
-        dateLabel: card.querySelector(".sched-date").value.trim(),
-        theme: card.querySelector(".sched-theme").value.trim(),
-        details: card.querySelector(".sched-details").value.trim(),
-        checklist: card
-          .querySelector(".sched-checklist")
-          .value.split(",")
-          .map((s) => s.trim())
-          .filter(Boolean)
-      }));
-
-      const data = await apiFetch("/api/admin-config", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Admin-Password": state.adminPasswordSession
-        },
-        body: JSON.stringify({ schedule: updated })
-      });
-      state.schedule = data.schedule || [];
-      syncAdminUI();
-      showToast("Programação salva na nuvem!");
-    });
-
-    $("btnSaveLogistics").addEventListener("click", async () => {
-      const logistics = {
-        hours: $("logHoursInput").value.trim(),
-        locationName: $("logLocationInput").value.trim(),
-        mapsUrl: $("logMapsInput").value.trim(),
-        whatsappNumber: $("logWhatsappInput").value.trim()
-      };
-      const data = await apiFetch("/api/admin-config", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Admin-Password": state.adminPasswordSession
-        },
-        body: JSON.stringify({ logistics })
-      });
-      state.logistics = data.logistics || logistics;
-      syncAdminUI();
-      showToast("Logística e contato atualizados!");
-    });
-
-    $("btnSaveAdminPass").addEventListener("click", async () => {
-      const nextPass = $("settingsNewAdminPassInput").value.trim();
-      if (nextPass.length < 4) return showToast("A senha deve ter pelo menos 4 caracteres.");
-      await apiFetch("/api/admin-config", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Admin-Password": state.adminPasswordSession
-        },
-        body: JSON.stringify({ newAdminPassword: nextPass })
-      });
-      state.adminPasswordSession = nextPass.toUpperCase();
-      sessionStorage.setItem("cg2026_admin_pass", state.adminPasswordSession);
-      $("settingsNewAdminPassInput").value = "";
-      showToast("Senha administrativa atualizada!");
-    });
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") {
-        loadPublicState();
-        if (state.familyPasswordSession) loadFamilyGallery();
+    $("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("adminLoginError").classList.add("hidden");
+      try {
+        await loginAdmin($("adminPasswordInput").value);
+        showToast("Painel Admin liberado!");
+      } catch (err) {
+        $("adminLoginError").textContent = err.message;
+        $("adminLoginError").classList.remove("hidden");
       }
     });
 
-    loadPublicState();
-    if (state.familyPasswordSession) loadFamilyGallery();
+    $("btnAdminLogout").addEventListener("click", () => {
+      sessionStorage.removeItem("cf2026_admin_pass");
+      state.adminPass = "";
+      $("adminPasswordInput").value = "";
+      $("adminLoginCard").classList.remove("hidden");
+      $("adminDashboard").classList.add("hidden");
+    });
+
+    // LIGHTBOX
+    function openLightbox(idx) {
+      if (!state.lightboxItems.length) return;
+      state.lightboxIdx = (idx + state.lightboxItems.length) % state.lightboxItems.length;
+      const item = state.lightboxItems[state.lightboxIdx];
+      $("lightboxImg").src = item.src;
+      $("lightboxCaption").textContent = item.caption || "";
+      $("btnLbDownload").href = item.download || item.src;
+      $("lightbox").classList.add("open");
+    }
+
+    $("btnLbPrev").addEventListener("click", () => openLightbox(state.lightboxIdx - 1));
+    $("btnLbNext").addEventListener("click", () => openLightbox(state.lightboxIdx + 1));
+    $("btnLbClose").addEventListener("click", () => $("lightbox").classList.remove("open"));
+    $("lightbox").addEventListener("click", (e) => {
+      if (e.target === $("lightbox")) $("lightbox").classList.remove("open");
+    });
+
+    loadPublicOverview();
+    if (state.familyPass) {
+      loginFamily(state.familyPass).catch(() => sessionStorage.removeItem("cf2026_family_pass"));
+    }
   </script>
 </body>
 </html>
