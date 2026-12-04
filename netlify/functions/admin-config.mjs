@@ -1,4 +1,6 @@
+import crypto from "node:crypto";
 import {
+  getAppStore,
   jsonResponse,
   loadConfig,
   loadPhotosIndex,
@@ -41,6 +43,29 @@ export default async (req) => {
       config.condos = config.condos.filter((c) => c.id !== body.condoId);
       await saveConfig(config);
       return jsonResponse({ ok: true, config });
+    }
+
+    if (body?.action === "upload_art" && body.dataBase64) {
+      const cleanBase64 = String(body.dataBase64).replace(/^data:[^;]+;base64,/, "");
+      const buffer = Buffer.from(cleanBase64, "base64");
+      if (!buffer.length) {
+        return jsonResponse({ error: "Imagem inválida." }, 400);
+      }
+      const id = "art-" + crypto.randomUUID();
+      const store = getAppStore();
+      await store.set(`photo-data:${id}`, buffer, {
+        metadata: { mimeType: "image/jpeg", filename: `${id}.jpg` }
+      });
+      const url = `/api/photo-file?id=${encodeURIComponent(id)}`;
+
+      if (body.target === "general") {
+        config.generalArtUrl = url;
+      } else if (body.condoId) {
+        const idx = config.condos.findIndex((c) => c.id === body.condoId);
+        if (idx >= 0) config.condos[idx].artUrl = url;
+      }
+      await saveConfig(config);
+      return jsonResponse({ ok: true, url, config });
     }
 
     if (typeof body?.newAdminPassword === "string" && body.newAdminPassword.trim().length >= 4) {

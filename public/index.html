@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Colônia de Férias • Tio André – Atividades Infantis</title>
+  <title>Colônia Tio André • Atividades Infantis</title>
   <style>
     :root {
       --bg: #fffdf5;
@@ -162,18 +162,10 @@
     }
 
     .inline-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .inline-row > input, .inline-row > select { flex: 1; min-width: 160px; }
+    .inline-row > input, .inline-row > select { flex: 1; min-width: 150px; }
 
-    /* CAPA / ARTE */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      align-items: center;
-    }
-    @media (min-width: 720px) {
-      .hero-grid { grid-template-columns: 1.15fr 0.85fr; }
-    }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: center; }
+    @media (min-width: 720px) { .hero-grid { grid-template-columns: 1.15fr 0.85fr; } }
 
     .art-preview {
       width: 100%;
@@ -183,60 +175,19 @@
       display: block;
       max-height: 380px;
       object-fit: cover;
-      object-position: top;
+      object-position: center;
     }
 
-    .info-pills {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .info-pill {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-
+    .info-pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 12px; }
+    .info-pill { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
     .info-pill span { display: block; font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
     .info-pill strong { font-size: 0.93rem; }
 
-    /* CRONOGRAMA */
-    .schedule-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 12px;
-    }
+    .schedule-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .schedule-card { background: var(--surface-soft); border: 1px solid #dbeafe; border-radius: 14px; padding: 13px; display: flex; flex-direction: column; gap: 7px; }
+    .schedule-date { align-self: flex-start; font-size: 0.77rem; font-weight: 800; color: var(--primary-dark); background: var(--yellow); padding: 3px 10px; border-radius: 999px; }
 
-    .schedule-card {
-      background: var(--surface-soft);
-      border: 1px solid #dbeafe;
-      border-radius: 14px;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .schedule-date {
-      align-self: flex-start;
-      font-size: 0.77rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-      background: var(--yellow);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .turma-box {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 8px 10px;
-    }
-
+    .turma-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 10px; }
     .turma-label { font-size: 0.74rem; font-weight: 800; color: var(--accent); text-transform: uppercase; }
     .turma-title { font-size: 0.94rem; font-weight: 800; }
     .turma-desc { font-size: 0.83rem; color: var(--muted); }
@@ -246,60 +197,36 @@
     .check-item { display: flex; align-items: center; gap: 7px; font-size: 0.82rem; margin-bottom: 3px; cursor: pointer; }
     .check-item input:checked + span { text-decoration: line-through; color: var(--muted); }
 
-    .workshops-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
+    .workshops-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .workshop-chip { background: #fef3c7; border: 1px solid #fde68a; color: #78350f; font-size: 0.83rem; font-weight: 700; padding: 6px 11px; border-radius: 999px; }
 
-    .workshop-chip {
-      background: #fef3c7;
-      border: 1px solid #fde68a;
-      color: #78350f;
-      font-size: 0.83rem;
-      font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 999px;
-    }
-
-    /* AVISOS */
     .notices-list { display: grid; gap: 10px; }
-    .notice-item {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-left: 5px solid var(--warning);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
+    .notice-item { background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid var(--warning); border-radius: 12px; padding: 12px 14px; }
     .notice-item h3 { font-size: 0.95rem; font-weight: 800; margin-bottom: 3px; }
     .notice-item p { font-size: 0.88rem; color: #451a03; }
 
-    /* GALERIA */
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .filter-pill {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--ink);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
+    .parent-note-card {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .filter-pill { border: 1px solid var(--border); background: #fff; color: var(--ink); padding: 7px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
     .filter-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     @media (min-width: 680px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
 
-    .photo-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
+    .photo-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
     .photo-thumb-wrap { position: relative; aspect-ratio: 4 / 3; background: #e2e8f0; cursor: pointer; overflow: hidden; }
     .photo-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .photo-meta { padding: 9px 10px; display: flex; flex-direction: column; gap: 8px; }
@@ -307,13 +234,12 @@
     .photo-actions { display: flex; gap: 6px; }
     .photo-actions .btn { flex: 1; padding: 7px 8px; font-size: 0.8rem; }
 
-    /* CHAMADA / PRESENÇA */
     .attendance-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 12px;
+      padding: 11px 13px;
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -321,40 +247,36 @@
       flex-wrap: wrap;
     }
 
-    .att-toggle {
-      padding: 7px 13px;
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
       border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .badge-paid { background: #d1fae5; color: #065f46; }
+    .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-arrived { background: #dcfce7; color: #166534; }
+    .badge-left { background: #dbeafe; color: #1e40af; }
+    .badge-wait { background: #f1f5f9; color: #64748b; }
+
+    .att-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
       font-size: 0.82rem;
       font-weight: 800;
-      border: 0;
-      cursor: pointer;
-    }
-    .att-present { background: #d1fae5; color: #065f46; }
-    .att-absent { background: #fee2e2; color: #991b1b; }
-
-    /* TABS & UPLOAD */
-    .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .tab-btn {
       border: 1px solid var(--border);
       background: #fff;
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 9px 13px;
-      border-radius: 11px;
       cursor: pointer;
     }
+    .att-btn.on-arrived { background: var(--success); color: #fff; border-color: var(--success); }
+    .att-btn.on-left { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn { border: 1px solid var(--border); background: #fff; color: var(--muted); font-weight: 700; font-size: 0.84rem; padding: 9px 12px; border-radius: 11px; cursor: pointer; }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .upload-dropzone {
-      border: 2px dashed #a5b4fc;
-      background: #f8faff;
-      border-radius: 14px;
-      padding: 18px 14px;
-      text-align: center;
-      cursor: pointer;
-      display: block;
-    }
+    .upload-dropzone { border: 2px dashed #a5b4fc; background: #f8faff; border-radius: 14px; padding: 18px 14px; text-align: center; cursor: pointer; display: block; }
     .upload-dropzone input[type="file"] { display: none; }
     .preview-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .preview-strip img { width: 62px; height: 62px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
@@ -364,13 +286,7 @@
     .progress-track { width: 100%; height: 11px; background: #cbd5e1; border-radius: 999px; overflow: hidden; margin-top: 7px; }
     .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.2s ease; }
 
-    .quick-pass-box {
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 16px;
-    }
+    .quick-pass-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 14px; padding: 14px; margin-bottom: 16px; }
 
     .toast {
       position: fixed;
@@ -405,27 +321,10 @@
     }
     .lightbox.open { display: flex; }
     .lightbox img { max-width: 100%; max-height: 76vh; border-radius: 12px; object-fit: contain; }
-    .lightbox-bar {
-      width: 100%;
-      max-width: 760px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 14px;
-      color: #fff;
-      flex-wrap: wrap;
-    }
+    .lightbox-bar { width: 100%; max-width: 760px; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; color: #fff; flex-wrap: wrap; }
 
     .hidden { display: none !important; }
-    .empty-state {
-      text-align: center;
-      padding: 24px 14px;
-      color: var(--muted);
-      background: #f8fafc;
-      border-radius: 12px;
-      border: 1px dashed var(--border);
-    }
+    .empty-state { text-align: center; padding: 22px 14px; color: var(--muted); background: #f8fafc; border-radius: 12px; border: 1px dashed var(--border); }
   </style>
 </head>
 <body>
@@ -434,7 +333,7 @@
       <div class="brand">
         <div class="brand-badge">☀️</div>
         <div>
-          <h1>Colônia de Férias • Tio André</h1>
+          <h1>Colônia Tio André</h1>
           <p>Atividades Infantis em Condomínios</p>
         </div>
       </div>
@@ -449,24 +348,16 @@
   <main class="container">
     <!-- 1. ÁREA DAS FAMÍLIAS -->
     <section id="familyView">
-      <!-- Tela de entrada com senha do condomínio -->
       <div id="familyGateCard" class="card">
         <div class="hero-grid">
           <div>
             <h2 class="card-title" style="font-size: 1.25rem; margin-bottom: 8px;">🏖️ Portal do Seu Condomínio</h2>
             <p class="muted" style="margin-bottom: 14px;">
-              Digite a senha exclusiva do seu condomínio para acessar o cronograma completo, horários, professores responsáveis, o que levar em cada dia e todas as fotos!
+              Digite a senha exclusiva do seu condomínio para acessar o cronograma, horários, professores, chegada e saída das crianças e todas as fotos!
             </p>
             <form id="familyLoginForm">
               <div class="inline-row">
-                <input
-                  id="familyPasswordInput"
-                  type="text"
-                  placeholder="Digite a senha do condomínio"
-                  autocomplete="off"
-                  autocapitalize="characters"
-                  required
-                />
+                <input id="familyPasswordInput" type="text" placeholder="Digite a senha do condomínio" autocomplete="off" autocapitalize="characters" required />
                 <button id="btnFamilyLogin" class="btn btn-primary" type="submit">Entrar</button>
               </div>
               <p id="familyLoginError" class="muted hidden" style="color: var(--danger); margin-top: 8px; font-weight: 700;"></p>
@@ -483,12 +374,11 @@
             </div>
           </div>
           <div>
-            <img id="generalArtImg" class="art-preview" src="/artes/aqua-verao-geral.jpg" alt="Colônia de Férias Aqua Verão - Tio André" />
+            <img id="generalArtImg" class="art-preview" src="/artes/aqua-verao-geral.jpg" alt="Colônia Tio André" />
           </div>
         </div>
       </div>
 
-      <!-- Conteúdo exclusivo do condomínio da mãe -->
       <div id="familyCondoPortal" class="hidden">
         <div class="card">
           <div class="card-header">
@@ -520,11 +410,46 @@
           </div>
         </div>
 
+        <!-- GALERIA LOGO NO TOPO PARA FACILITAR PARA AS MÃES -->
         <div class="card">
-          <div class="card-header"><h2 class="card-title">📢 Avisos do Condomínio</h2></div>
+          <div class="card-header"><h2 class="card-title">📸 Galeria de Fotos</h2></div>
+          <div id="fGalleryFilterBar" class="filter-bar"></div>
+          <div id="fGalleryGrid" class="gallery-grid"></div>
+        </div>
+
+        <!-- CHEGADA / SAÍDA E INSCRITOS -->
+        <div id="fChildrenCard" class="card">
+          <div class="card-header">
+            <h2 class="card-title">👦👧 Crianças &amp; Chegada/Saída ao Vivo</h2>
+            <select id="fAttendanceDaySelect" style="max-width: 240px;"></select>
+          </div>
+          <div id="fChildrenList"></div>
+        </div>
+
+        <!-- RECADO RÁPIDO DA MÃE PARA OS PROFESSORES -->
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">✉️ Avisar aos Professores (Quem busca / Ausência)</h2></div>
+          <p class="muted" style="margin-bottom: 10px;">
+            Vai mandar outra pessoa buscar ou seu filho não vai hoje? Escreva aqui que aparece direto no celular dos professores!
+          </p>
+          <form id="fSendNoteForm">
+            <div class="inline-row" style="margin-bottom: 10px;">
+              <input id="fNoteChildInput" type="text" placeholder="Nome da criança" required />
+            </div>
+            <div class="field">
+              <textarea id="fNoteMsgInput" rows="2" placeholder="Ex: Hoje quem busca é a avó Maria (67 99999-9999) / Hoje não vai participar." required></textarea>
+            </div>
+            <button id="btnFSendNote" class="btn btn-success" type="submit">Enviar recado para os professores</button>
+          </form>
+        </div>
+
+        <!-- AVISOS DO CONDOMÍNIO -->
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">📢 Avisos dos Professores</h2></div>
           <div id="fNoticesList" class="notices-list"></div>
         </div>
 
+        <!-- CRONOGRAMA & O QUE LEVAR -->
         <div class="card">
           <div class="card-header"><h2 class="card-title">📅 Cronograma &amp; 🎒 O que levar</h2></div>
           <div id="fScheduleGrid" class="schedule-grid"></div>
@@ -533,27 +458,19 @@
             <div id="fWorkshopsBar" class="workshops-bar"></div>
           </div>
         </div>
-
-        <div class="card">
-          <div class="card-header"><h2 class="card-title">📸 Galeria de Fotos</h2></div>
-          <div id="fGalleryFilterBar" class="filter-bar"></div>
-          <div id="fGalleryGrid" class="gallery-grid"></div>
-        </div>
       </div>
     </section>
 
-    <!-- 2. ÁREA DO PROFESSOR (ACESSO DIRETO AO CONDOMÍNIO VINCULADO) -->
+    <!-- 2. ÁREA DO PROFESSOR -->
     <section id="teacherView" class="hidden">
       <div id="teacherLoginCard" class="card">
-        <div class="card-header">
-          <h2 class="card-title">🧢 Acesso do Professor</h2>
-        </div>
+        <div class="card-header"><h2 class="card-title">🧢 Acesso do Professor</h2></div>
         <p class="muted" style="margin-bottom: 12px;">
-          Digite a senha de professor definida pelo Tio André para entrar direto no seu condomínio, fazer a chamada e enviar as fotos do dia.
+          Digite a senha de professor definida pelo Tio André para entrar direto no seu condomínio.
         </p>
         <form id="teacherLoginForm">
           <div class="inline-row">
-            <input id="teacherPasswordInput" type="text" placeholder="Digite sua senha de professor" autocapitalize="characters" required />
+            <input id="teacherPasswordInput" type="text" placeholder="Senha do professor" autocapitalize="characters" required />
             <button id="btnTeacherLogin" class="btn btn-primary" type="submit">Entrar</button>
           </div>
           <p id="teacherLoginError" class="muted hidden" style="color: var(--danger); margin-top: 8px; font-weight: 700;"></p>
@@ -571,33 +488,29 @@
           </div>
 
           <div class="admin-tabs">
-            <button class="tab-btn active" data-tpanel="tPanelAttendance" type="button">📋 Lista de Presença</button>
+            <button class="tab-btn active" data-tpanel="tPanelAttendance" type="button">📋 Chamada &amp; Recados</button>
             <button class="tab-btn" data-tpanel="tPanelPhotos" type="button">📸 Enviar Fotos</button>
-            <button class="tab-btn" data-tpanel="tPanelNotices" type="button">📢 Avisos</button>
+            <button class="tab-btn" data-tpanel="tPanelNotices" type="button">📢 Avisos às Mães</button>
           </div>
 
-          <!-- CHAMADA DO PROFESSOR -->
           <div id="tPanelAttendance" class="teacher-panel">
+            <div id="tParentNotesBox" style="margin-bottom: 16px;"></div>
+
             <div class="field">
-              <label for="tAttendanceDay">Selecione o dia da chamada</label>
+              <label for="tAttendanceDay">Dia da chamada</label>
               <select id="tAttendanceDay"></select>
             </div>
             <div class="inline-row" style="margin-bottom: 12px;">
-              <input id="tNewChildName" type="text" placeholder="Adicionar criança / diária (nome)" />
-              <select id="tNewChildGroup" style="max-width: 170px;">
-                <option value="Turma 1 (4 a 6 anos)">Turma 1 (4 a 6 anos)</option>
-                <option value="Turma 2 (7+ anos)">Turma 2 (7+ anos)</option>
-                <option value="Turma única">Turma única</option>
-              </select>
+              <input id="tNewChildName" type="text" placeholder="Adicionar criança / diária" />
+              <input id="tNewChildAge" type="text" placeholder="Idade (ex: 6 anos)" style="max-width: 140px;" />
               <button id="btnTAddChild" class="btn btn-outline btn-sm" type="button">+ Adicionar</button>
             </div>
             <div id="tAttendanceList"></div>
-            <button id="btnTSaveAttendance" class="btn btn-primary" style="width: 100%; margin-top: 10px;" type="button">
-              Salvar chamada na nuvem
+            <button id="btnTSaveAttendance" class="btn btn-success" style="width: 100%; margin-top: 10px;" type="button">
+              Salvar chamada agora
             </button>
           </div>
 
-          <!-- FOTOS DO PROFESSOR -->
           <div id="tPanelPhotos" class="teacher-panel hidden">
             <div class="field">
               <label for="tPhotoDaySelect">Data e tema do dia</label>
@@ -614,9 +527,7 @@
               <div id="tSelectedCount" class="muted" style="margin-top: 7px;">Nenhuma foto selecionada.</div>
               <div id="tPreviewStrip" class="preview-strip"></div>
             </div>
-            <button id="btnTPublishPhotos" class="btn btn-primary" style="width: 100%;" type="button">
-              Publicar fotos agora
-            </button>
+            <button id="btnTPublishPhotos" class="btn btn-primary" style="width: 100%;" type="button">Publicar fotos agora</button>
             <div id="tProgressBox" class="progress-box">
               <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700;">
                 <span id="tProgressLabel">Preparando...</span>
@@ -628,17 +539,10 @@
             <div id="tPhotosGrid" class="gallery-grid"></div>
           </div>
 
-          <!-- AVISOS DO PROFESSOR -->
           <div id="tPanelNotices" class="teacher-panel hidden">
             <form id="tNoticeForm" style="margin-bottom: 14px;">
-              <div class="field">
-                <label for="tNoticeTitle">Título do aviso</label>
-                <input id="tNoticeTitle" type="text" placeholder="Ex: Lembrete de hoje" required />
-              </div>
-              <div class="field">
-                <label for="tNoticeMsg">Mensagem para as famílias</label>
-                <textarea id="tNoticeMsg" rows="2" required></textarea>
-              </div>
+              <div class="field"><label>Título do aviso</label><input id="tNoticeTitle" type="text" required /></div>
+              <div class="field"><label>Mensagem para as famílias</label><textarea id="tNoticeMsg" rows="2" required></textarea></div>
               <button class="btn btn-primary" type="submit">Publicar aviso</button>
             </form>
             <div id="tNoticesList" class="notices-list"></div>
@@ -664,30 +568,30 @@
       <div id="adminDashboard" class="hidden">
         <div class="card">
           <div class="card-header">
-            <h2 class="card-title">🛠️ Gerenciar Condomínios</h2>
+            <h2 class="card-title">🛠️ Painel do Tio André</h2>
             <button id="btnAdminLogout" class="btn btn-outline btn-sm" type="button">Sair</button>
           </div>
 
           <div class="field">
-            <label for="adminCondoSelect">Selecione o Condomínio para gerenciar</label>
+            <label for="adminCondoSelect">Condomínio selecionado</label>
             <div class="inline-row">
               <select id="adminCondoSelect"></select>
-              <button id="btnAddCondo" class="btn btn-outline btn-sm" type="button">+ Novo condomínio</button>
+              <button id="btnAddCondo" class="btn btn-success btn-sm" type="button">+ Novo condomínio</button>
             </div>
           </div>
 
           <div class="admin-tabs">
-            <button class="tab-btn active" data-apanel="aPanelPhotos" type="button">Fotos &amp; Senhas</button>
-            <button class="tab-btn" data-apanel="aPanelChildren" type="button">Crianças &amp; Chamada</button>
-            <button class="tab-btn" data-apanel="aPanelInfo" type="button">Dados &amp; Cronograma</button>
-            <button class="tab-btn" data-apanel="aPanelNotices" type="button">Avisos</button>
+            <button class="tab-btn active" data-apanel="aPanelPhotos" type="button">📸 Fotos, Capa &amp; Senhas</button>
+            <button class="tab-btn" data-apanel="aPanelChildren" type="button">👶 Crianças, Pago &amp; Chamada</button>
+            <button class="tab-btn" data-apanel="aPanelInfo" type="button">📝 Editar Tudo do Condomínio</button>
+            <button class="tab-btn" data-apanel="aPanelNotices" type="button">📢 Avisos &amp; Recados</button>
           </div>
 
-          <!-- ADMIN ABA 1: FOTOS & SENHAS + WHATSAPP -->
+          <!-- ADMIN ABA 1: FOTOS, CAPAS & SENHAS -->
           <div id="aPanelPhotos" class="admin-panel">
             <div class="quick-pass-box">
               <div class="card-header" style="margin-bottom: 10px;">
-                <strong style="font-size: 0.94rem;">🔑 Acessos deste condomínio</strong>
+                <strong style="font-size: 0.94rem;">🔑 Senhas deste condomínio</strong>
                 <button id="btnACopyWhatsapp" class="btn btn-success btn-sm" type="button">Copiar convite para WhatsApp</button>
               </div>
               <div class="info-pills" style="margin-top: 0; margin-bottom: 10px;">
@@ -696,11 +600,28 @@
                   <input id="aFamilyPassInput" type="text" autocapitalize="characters" />
                 </div>
                 <div>
-                  <label style="font-size: 0.8rem; font-weight: 700;">Senha do Professor (vai direto p/ este condomínio)</label>
+                  <label style="font-size: 0.8rem; font-weight: 700;">Senha do Professor (acesso direto)</label>
                   <input id="aTeacherPassInput" type="text" autocapitalize="characters" />
                 </div>
               </div>
-              <button id="btnASavePasses" class="btn btn-outline btn-sm" type="button">Salvar senhas deste condomínio</button>
+              <button id="btnASavePasses" class="btn btn-outline btn-sm" type="button">Salvar senhas</button>
+            </div>
+
+            <div class="info-pills" style="margin-bottom: 16px;">
+              <div class="info-pill">
+                <span>🖼️ Capa inicial do site (tela de senha)</span>
+                <label class="btn btn-outline btn-sm" style="margin-top: 6px; cursor: pointer;">
+                  Trocar capa inicial
+                  <input id="aUploadGeneralArt" type="file" accept="image/*" style="display: none;" />
+                </label>
+              </div>
+              <div class="info-pill">
+                <span>🎨 Arte deste condomínio</span>
+                <label class="btn btn-outline btn-sm" style="margin-top: 6px; cursor: pointer;">
+                  Trocar arte do condomínio
+                  <input id="aUploadCondoArt" type="file" accept="image/*" style="display: none;" />
+                </label>
+              </div>
             </div>
 
             <div class="field">
@@ -730,26 +651,42 @@
             <div id="aPhotosGrid" class="gallery-grid"></div>
           </div>
 
-          <!-- ADMIN ABA 2: CRIANÇAS & CHAMADA -->
+          <!-- ADMIN ABA 2: CRIANÇAS, PAGO & CHAMADA -->
           <div id="aPanelChildren" class="admin-panel hidden">
-            <div class="inline-row" style="margin-bottom: 12px;">
+            <div class="inline-row" style="margin-bottom: 10px;">
               <input id="aNewChildName" type="text" placeholder="Nome da criança" />
-              <select id="aNewChildGroup" style="max-width: 180px;">
-                <option value="Turma 1 (4 a 6 anos)">Turma 1 (4 a 6 anos)</option>
-                <option value="Turma 2 (7+ anos)">Turma 2 (7+ anos)</option>
-                <option value="Turma única">Turma única</option>
+              <input id="aNewChildAge" type="text" placeholder="Idade (ex: 6 anos)" style="max-width: 140px;" />
+              <select id="aNewChildPaid" style="max-width: 130px;">
+                <option value="true">Pago ✅</option>
+                <option value="false">Pendente</option>
               </select>
-              <button id="btnAAddChild" class="btn btn-primary btn-sm" type="button">+ Cadastrar</button>
+              <button id="btnAAddChild" class="btn btn-success btn-sm" type="button">+ Cadastrar</button>
             </div>
+
+            <div class="field" style="background: #f8fafc; padding: 12px; border-radius: 12px; border: 1px solid var(--border);">
+              <label for="aBulkChildrenInput">Colar lista de crianças de uma vez (uma por linha: Nome, Idade, Pago)</label>
+              <textarea id="aBulkChildrenInput" rows="3" placeholder="Ex:&#10;Lucas Silva, 6 anos, Pago&#10;Maria Clara, 5 anos, Pendente"></textarea>
+              <button id="btnABulkImport" class="btn btn-outline btn-sm" style="margin-top: 8px;" type="button">Importar lista acima</button>
+            </div>
+
+
+            <div class="field" style="background: #eef6ff; padding: 14px; border-radius: 12px; border: 1px solid #bfdbfe; margin-top: 14px;">
+              <strong style="display:block; margin-bottom:4px;">🔄 Sincronização Automática (Google Forms → Site)</strong>
+              <p class="muted" style="font-size: 0.84rem; margin-bottom: 10px;">
+                Cole este script na sua planilha do Google (<strong>Extensões → Apps Script</strong>) e ative o acionador <em>Ao enviar formulário</em>. Toda nova inscrição cai automaticamente no condomínio certo!
+              </p>
+              <button id="btnCopyGasScript" class="btn btn-primary btn-sm" type="button">📋 Copiar Script para Google Planilhas</button>
+            </div>
+
             <div class="field">
-              <label for="aAttendanceDay">Visualizar / marcar chamada do dia</label>
+              <label for="aAttendanceDay">Chamada do dia</label>
               <select id="aAttendanceDay"></select>
             </div>
             <div id="aAttendanceList"></div>
-            <button id="btnASaveAttendance" class="btn btn-primary" style="width: 100%; margin-top: 10px;" type="button">Salvar lista e chamada</button>
+            <button id="btnASaveAttendance" class="btn btn-success" style="width: 100%; margin-top: 10px;" type="button">Salvar lista e chamada</button>
           </div>
 
-          <!-- ADMIN ABA 3: DADOS & CRONOGRAMA -->
+          <!-- ADMIN ABA 3: EDITAR DADOS & CRONOGRAMA -->
           <div id="aPanelInfo" class="admin-panel hidden">
             <div class="field"><label>Nome do Condomínio</label><input id="aCondoNameInput" type="text" /></div>
             <div class="field"><label>Datas</label><input id="aCondoDatesInput" type="text" /></div>
@@ -757,12 +694,21 @@
             <div class="field"><label>Professores Responsáveis</label><input id="aCondoTeachersInput" type="text" /></div>
             <div class="field"><label>Turmas</label><input id="aCondoTurmasInput" type="text" /></div>
             <div class="field"><label>Valores</label><input id="aCondoPricingInput" type="text" /></div>
+            <div class="field">
+              <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input id="aShowChildrenCb" type="checkbox" style="width: auto;" />
+                Mostrar lista de crianças (idade, Pago e chegada/saída) na Área das Famílias
+              </label>
+            </div>
             <div id="aScheduleEditor" style="display: grid; gap: 10px; margin: 14px 0;"></div>
-            <button id="btnASaveInfo" class="btn btn-primary" type="button">Salvar dados e cronograma</button>
+            <button id="btnASaveInfo" class="btn btn-success" type="button">Salvar todas as informações</button>
           </div>
 
-          <!-- ADMIN ABA 4: AVISOS -->
+          <!-- ADMIN ABA 4: AVISOS & RECADOS -->
           <div id="aPanelNotices" class="admin-panel hidden">
+            <h3 class="card-title" style="font-size: 1rem; margin-bottom: 8px;">✉️ Recados enviados pelas mães</h3>
+            <div id="aParentNotesBox" style="margin-bottom: 18px;"></div>
+            <hr style="border: 0; border-top: 1px solid var(--border); margin-bottom: 16px;" />
             <form id="aNoticeForm" style="margin-bottom: 14px;">
               <div class="field"><label>Título do aviso</label><input id="aNoticeTitle" type="text" required /></div>
               <div class="field"><label>Mensagem</label><textarea id="aNoticeMsg" rows="2" required></textarea></div>
@@ -785,6 +731,17 @@
         <a id="btnLbDownload" class="btn btn-success btn-sm" href="#" download>⬇ Baixar</a>
         <button id="btnLbClose" class="btn btn-danger btn-sm" type="button">Fechar</button>
       </div>
+    </div>
+  </div>
+
+
+  <div id="childModal" class="lightbox" role="dialog" aria-modal="true">
+    <div class="card" style="max-width: 520px; width: 100%; max-height: 85vh; overflow-y: auto; margin: 0;">
+      <div class="card-header">
+        <h2 id="cmTitle" class="card-title">📋 Ficha da Criança</h2>
+        <button id="btnCmClose" class="btn btn-danger btn-sm" type="button">Fechar</button>
+      </div>
+      <div id="cmBody" style="display: grid; gap: 10px; font-size: 0.92rem;"></div>
     </div>
   </div>
 
@@ -830,6 +787,18 @@
         .replace(/"/g, "&quot;");
     }
 
+    function nowTimeStr() {
+      const d = new Date();
+      return d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function getAttStatus(condo, dayId, childId) {
+      const val = condo?.attendance?.[dayId]?.[childId];
+      if (!val) return { arrived: false, arrivedAt: "", left: false, leftAt: "" };
+      if (typeof val === "boolean") return { arrived: val, arrivedAt: "", left: false, leftAt: "" };
+      return { arrived: Boolean(val.arrived), arrivedAt: val.arrivedAt || "", left: Boolean(val.left), leftAt: val.leftAt || "" };
+    }
+
     async function apiFetch(url, options = {}) {
       const res = await fetch(url, options);
       const data = await res.json().catch(() => ({}));
@@ -856,7 +825,99 @@
       if (state.adminPass) loginAdmin(state.adminPass).catch(() => {});
     });
 
-    // ÁREA DAS FAMÍLIAS
+    async function loadPublicOverview() {
+      try {
+        const data = await apiFetch("/api/state");
+        if (data.generalArtUrl) $("generalArtImg").src = data.generalArtUrl;
+      } catch {}
+    }
+
+
+    function hasMedicalAlert(ch) {
+      const vals = [ch.allergies, ch.medications, ch.restrictions].map((v) => String(v || "").trim().toLowerCase());
+      return vals.some((v) => v && !["não", "nao", "não.", "nao.", "nenhum", "nenhum.", "nenhuma", "nenhuma.", "nada", "não tem", "nao tem", "não possui", "nao possui", "sem alergia", "sem alergias", "-", "."].includes(v));
+    }
+
+    function openChildModal(ch) {
+      $("cmTitle").textContent = `📋 ${ch.name}` + (ch.age ? ` (${ch.age})` : "");
+      $("cmBody").innerHTML = `
+        <div class="info-pill"><span>👪 Responsável</span><strong>${escapeHtml(ch.responsible || "Não informado")}</strong></div>
+        <div class="info-pill"><span>📞 Telefones / Emergência</span><strong>${escapeHtml(ch.phone || "Não informado")}</strong></div>
+        <div class="info-pill"><span>🚗 Autorizados a buscar</span><strong>${escapeHtml(ch.authorizedPickup || "Não informado")}</strong></div>
+        <div class="info-pill"><span>💊 Medicamentos</span><strong>${escapeHtml(ch.medications || "Nenhum")}</strong></div>
+        <div class="info-pill"><span>⚠️ Alergias</span><strong>${escapeHtml(ch.allergies || "Nenhuma")}</strong></div>
+        <div class="info-pill"><span>🍽️ Restrições alimentares</span><strong>${escapeHtml(ch.restrictions || "Nenhuma")}</strong></div>
+        <div class="info-pill"><span>📝 Observações</span><strong>${escapeHtml(ch.notes || "Nenhuma")}</strong></div>
+      `;
+      $("childModal").classList.add("open");
+    }
+
+    $("btnCmClose").addEventListener("click", () => $("childModal").classList.remove("open"));
+    $("childModal").addEventListener("click", (e) => {
+      if (e.target === $("childModal")) $("childModal").classList.remove("open");
+    });
+
+    $("btnCopyGasScript").addEventListener("click", async () => {
+      const endpoint = window.location.origin + "/api/sync-sheets";
+      const script = `function enviarParaColonia(e) {
+  var url = "${endpoint}";
+  var secret = "${state.adminPass || "TIOANDRE2026"}";
+  var nv = e.namedValues || {};
+  function pick(keys) {
+    for (var k in nv) {
+      var kl = k.toLowerCase();
+      for (var i = 0; i < keys.length; i++) {
+        if (kl.indexOf(keys[i]) !== -1 && nv[k] && nv[k][0]) return nv[k][0];
+      }
+    }
+    return "";
+  }
+  var wpp = pick(["whatsapp", "telefone do responsável"]);
+  var emerg = pick(["para quem podemos ligar", "emergência"]);
+  var authP = pick(["pessoa autorizada", "autorizada a buscar"]);
+  var saida = pick(["como a criança deve sair"]);
+  var ageVal = pick(["idade atual", "idade"]);
+  var weeksVal = pick(["quais semanas", "semanas"]);
+  var apoio = pick(["ajuda a criança", "observa"]);
+  var vinculo = pick(["mora neste condomínio", "convidada"]);
+  var part = pick(["como a criança vai participar", "diária"]);
+  var foto = pick(["fotografar", "autoriza"]);
+
+  var payload = {
+    secret: secret,
+    condoName: pick(["em qual condomínio", "condom", "unidade", "local"]),
+    weeks: weeksVal,
+    childName: pick(["nome completo da criança", "nome da criança", "criança"]),
+    age: ageVal && !isNaN(Number(ageVal)) ? (Number(ageVal) === 1 ? "1 ano" : ageVal + " anos") : ageVal,
+    responsible: pick(["nome completo do responsável", "responsável", "mãe", "pai"]),
+    phone: [wpp ? "WhatsApp: " + wpp : "", emerg ? "Emergência: " + emerg : ""].filter(Boolean).join(" | "),
+    authorizedPickup: [authP, saida ? "Saída: " + saida : ""].filter(Boolean).join(" | "),
+    medications: pick(["medicamento", "remédio"]),
+    allergies: pick(["alergia", "restrição alimentar"]),
+    restrictions: "",
+    notes: [
+      vinculo ? "Vínculo: " + vinculo : "",
+      part ? "Participação: " + part : "",
+      weeksVal ? "Semanas: " + weeksVal : "",
+      foto ? "Foto/Vídeo: " + foto : "",
+      apoio ? "Apoio/Obs: " + apoio : ""
+    ].filter(Boolean).join(" • ")
+  };
+  UrlFetchApp.fetch(url, {
+    method: "post",
+    contentType: "application/json",
+    payload: JSON.stringify(payload)
+  });
+}`;
+      try {
+        await navigator.clipboard.writeText(script);
+        showToast("Script copiado! Cole em Extensões → Apps Script na planilha.");
+      } catch {
+        prompt("Copie o script abaixo:", script);
+      }
+    });
+
+    // 1. ÁREA DAS FAMÍLIAS
     async function loginFamily(password) {
       const data = await apiFetch("/api/verify-family", {
         method: "POST",
@@ -886,6 +947,12 @@
         state.lightboxItems = [{ src: $("fCondoArtImg").src, caption: c.name, download: $("fCondoArtImg").src }];
         openLightbox(0);
       };
+
+      // Seletor de dia para acompanhar chegada/saída
+      $("fAttendanceDaySelect").innerHTML = (c.schedule || [])
+        .map((d) => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.dateLabel)}</option>`)
+        .join("");
+      renderFamilyChildrenList();
 
       const nBox = $("fNoticesList");
       nBox.innerHTML = (c.notices || []).length
@@ -933,6 +1000,73 @@
 
       renderFamilyGallery();
     }
+
+    function renderFamilyChildrenList() {
+      const c = state.familyCondo;
+      const show = c.showChildrenToFamilies !== false;
+      $("fChildrenCard").classList.toggle("hidden", !show);
+      if (!show) return;
+
+      const dayId = $("fAttendanceDaySelect").value;
+      const children = c.children || [];
+      if (!children.length) {
+        $("fChildrenList").innerHTML = '<div class="empty-state">Lista de crianças em atualização pelos professores.</div>';
+        return;
+      }
+
+      $("fChildrenList").innerHTML = children
+        .map((ch) => {
+          const st = getAttStatus(c, dayId, ch.id);
+          const paidBadge = ch.paid !== false
+            ? '<span class="badge badge-paid">Pago ✅</span>'
+            : '<span class="badge badge-pending">Pendente</span>';
+
+          let statusBadge = '<span class="badge badge-wait">Aguardando entrada</span>';
+          if (st.left) {
+            statusBadge = `<span class="badge badge-left">🏁 Saiu / Buscado${st.leftAt ? " às " + escapeHtml(st.leftAt) : ""}</span>`;
+          } else if (st.arrived) {
+            statusBadge = `<span class="badge badge-arrived">🟢 Presente${st.arrivedAt ? " desde " + escapeHtml(st.arrivedAt) : ""}</span>`;
+          }
+
+          return `
+            <div class="attendance-row">
+              <div>
+                <strong>${escapeHtml(ch.name)}</strong>
+                ${ch.age ? `<span class="muted"> • ${escapeHtml(ch.age)}</span>` : ""}
+              </div>
+              <div class="inline-row" style="gap: 6px;">
+                ${paidBadge}
+                ${statusBadge}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    $("fAttendanceDaySelect").addEventListener("change", renderFamilyChildrenList);
+
+    $("fSendNoteForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("btnFSendNote").disabled = true;
+      try {
+        await apiFetch("/api/family-note", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Family-Password": state.familyPass },
+          body: JSON.stringify({
+            childName: $("fNoteChildInput").value.trim(),
+            message: $("fNoteMsgInput").value.trim()
+          })
+        });
+        $("fNoteChildInput").value = "";
+        $("fNoteMsgInput").value = "";
+        showToast("Recado enviado para os professores!");
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        $("btnFSendNote").disabled = false;
+      }
+    });
 
     function renderFamilyGallery() {
       const photos = state.familyPhotos || [];
@@ -998,7 +1132,7 @@
       $("familyLoginError").classList.add("hidden");
       try {
         await loginFamily($("familyPasswordInput").value);
-        showToast("Bem-vindos ao portal do condomínio!");
+        showToast("Bem-vindos!");
       } catch (err) {
         $("familyLoginError").textContent = err.message;
         $("familyLoginError").classList.remove("hidden");
@@ -1021,7 +1155,8 @@
     });
 
     $("generalArtImg").addEventListener("click", () => {
-      state.lightboxItems = [{ src: "/artes/aqua-verao-geral.jpg", caption: "Colônia de Férias Aqua Verão", download: "/artes/aqua-verao-geral.jpg" }];
+      const src = $("generalArtImg").src;
+      state.lightboxItems = [{ src, caption: "Colônia Tio André", download: src }];
       openLightbox(0);
     });
 
@@ -1060,7 +1195,7 @@
       });
     }
 
-    // ÁREA DO PROFESSOR
+    // 2. ÁREA DO PROFESSOR
     document.querySelectorAll("[data-tpanel]").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("[data-tpanel]").forEach((b) => b.classList.remove("active"));
@@ -1097,15 +1232,46 @@
       $("tAttendanceDay").innerHTML = dayOpts;
       $("tPhotoDaySelect").innerHTML = dayOpts;
 
+      renderTeacherParentNotes();
       renderTeacherAttendance();
       renderTeacherPhotos();
       renderTeacherNotices();
     }
 
+    function renderTeacherParentNotes() {
+      const notes = (state.teacherCondo.parentNotes || []).filter((n) => !n.seen);
+      const box = $("tParentNotesBox");
+      if (!notes.length) {
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = `<div style="font-weight: 800; font-size: 0.92rem; margin-bottom: 8px; color: var(--primary-dark);">✉️ Recados novos das mães:</div>` +
+        notes.map((n) => `
+          <div class="parent-note-card">
+            <div>
+              <strong>${escapeHtml(n.childName)}</strong>
+              <p style="font-size: 0.88rem; margin-top: 2px;">${escapeHtml(n.message)}</p>
+            </div>
+            <button type="button" class="btn btn-success btn-sm t-mark-seen" data-nid="${escapeHtml(n.id)}">✓ Visto</button>
+          </div>
+        `).join("");
+
+      box.querySelectorAll(".t-mark-seen").forEach((b) => {
+        b.addEventListener("click", async () => {
+          const res = await apiFetch("/api/teacher-auth", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-Teacher-Password": state.teacherPass },
+            body: JSON.stringify({ action: "mark_note_seen", noteId: b.dataset.nid })
+          });
+          state.teacherCondo.parentNotes = res.parentNotes || [];
+          renderTeacherParentNotes();
+        });
+      });
+    }
+
     function renderTeacherAttendance() {
       const c = state.teacherCondo;
       const dayId = $("tAttendanceDay").value;
-      const dayMap = (c.attendance && c.attendance[dayId]) || {};
       const children = c.children || [];
       if (!children.length) {
         $("tAttendanceList").innerHTML = '<div class="empty-state">Nenhuma criança cadastrada ainda. Use o campo acima para adicionar.</div>';
@@ -1113,23 +1279,64 @@
       }
       $("tAttendanceList").innerHTML = children
         .map((ch) => {
-          const present = Boolean(dayMap[ch.id]);
+          const st = getAttStatus(c, dayId, ch.id);
+          const hasAlert = hasMedicalAlert(ch);
           return `
             <div class="attendance-row">
-              <div><strong>${escapeHtml(ch.name)}</strong><div class="muted" style="font-size: 0.78rem;">${escapeHtml(ch.ageGroup || "")}</div></div>
-              <button type="button" class="att-toggle ${present ? "att-present" : "att-absent"}" data-cid="${escapeHtml(ch.id)}">
-                ${present ? "✅ Presente" : "⬜ Ausente"}
-              </button>
+              <div>
+                <strong>${escapeHtml(ch.name)}</strong>
+                ${ch.age ? `<span class="muted"> • ${escapeHtml(ch.age)}</span>` : ""}
+                ${hasAlert ? '<span class="badge badge-pending" style="margin-left:6px;">⚠️ Alergia/Remédio</span>' : ""}
+              </div>
+              <div class="inline-row" style="gap: 6px;">
+                <button type="button" class="btn btn-outline btn-sm t-btn-ficha" data-cid="${escapeHtml(ch.id)}">📋 Ficha</button>
+                <button type="button" class="att-btn ${st.arrived ? "on-arrived" : ""} t-btn-arrived" data-cid="${escapeHtml(ch.id)}">
+                  ${st.arrived ? `✅ Chegou ${escapeHtml(st.arrivedAt)}` : "Chegou"}
+                </button>
+                <button type="button" class="att-btn ${st.left ? "on-left" : ""} t-btn-left" data-cid="${escapeHtml(ch.id)}">
+                  ${st.left ? `🏁 Saiu ${escapeHtml(st.leftAt)}` : "Saiu / Buscado"}
+                </button>
+              </div>
             </div>
           `;
         })
         .join("");
 
-      $("tAttendanceList").querySelectorAll(".att-toggle").forEach((btn) => {
+      $("tAttendanceList").querySelectorAll(".t-btn-ficha").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ch = children.find((x) => x.id === btn.dataset.cid);
+          if (ch) openChildModal(ch);
+        });
+      });
+
+      $("tAttendanceList").querySelectorAll(".t-btn-arrived").forEach((btn) => {
         btn.addEventListener("click", () => {
           c.attendance = c.attendance || {};
           c.attendance[dayId] = c.attendance[dayId] || {};
-          c.attendance[dayId][btn.dataset.cid] = !c.attendance[dayId][btn.dataset.cid];
+          const cur = getAttStatus(c, dayId, btn.dataset.cid);
+          const next = !cur.arrived;
+          c.attendance[dayId][btn.dataset.cid] = {
+            ...cur,
+            arrived: next,
+            arrivedAt: next ? (cur.arrivedAt || nowTimeStr()) : ""
+          };
+          renderTeacherAttendance();
+        });
+      });
+
+      $("tAttendanceList").querySelectorAll(".t-btn-left").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          c.attendance = c.attendance || {};
+          c.attendance[dayId] = c.attendance[dayId] || {};
+          const cur = getAttStatus(c, dayId, btn.dataset.cid);
+          const next = !cur.left;
+          c.attendance[dayId][btn.dataset.cid] = {
+            ...cur,
+            arrived: next ? true : cur.arrived,
+            arrivedAt: next && !cur.arrivedAt ? nowTimeStr() : cur.arrivedAt,
+            left: next,
+            leftAt: next ? (cur.leftAt || nowTimeStr()) : ""
+          };
           renderTeacherAttendance();
         });
       });
@@ -1144,9 +1351,11 @@
       state.teacherCondo.children.push({
         id: "cri-" + Date.now(),
         name,
-        ageGroup: $("tNewChildGroup").value
+        age: $("tNewChildAge").value.trim(),
+        paid: true
       });
       $("tNewChildName").value = "";
+      $("tNewChildAge").value = "";
       renderTeacherAttendance();
     });
 
@@ -1160,7 +1369,7 @@
           attendance: state.teacherCondo.attendance
         })
       });
-      showToast("Chamada salva na nuvem!");
+      showToast("Chamada salva! As mães já conseguem ver.");
     });
 
     $("tPhotoFilesInput").addEventListener("change", (e) => {
@@ -1204,7 +1413,7 @@
         $("tSelectedCount").textContent = "Nenhuma foto selecionada.";
         $("tPreviewStrip").innerHTML = "";
         renderTeacherPhotos();
-        showToast("Fotos publicadas para as famílias!");
+        showToast("Fotos publicadas!");
       } catch (err) {
         showToast(err.message);
       } finally {
@@ -1307,7 +1516,7 @@
       $("teacherDashboard").classList.add("hidden");
     });
 
-    // PAINEL ADMIN
+    // 3. PAINEL ADMIN
     document.querySelectorAll("[data-apanel]").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("[data-apanel]").forEach((b) => b.classList.remove("active"));
@@ -1364,6 +1573,7 @@
       $("aCondoTeachersInput").value = c.teachers || "";
       $("aCondoTurmasInput").value = c.turmasInfo || "";
       $("aCondoPricingInput").value = c.pricing || "";
+      $("aShowChildrenCb").checked = c.showChildrenToFamilies !== false;
 
       $("aScheduleEditor").innerHTML = (c.schedule || [])
         .map((d, idx) => `
@@ -1396,9 +1606,10 @@
       base.name = name.trim();
       base.familyPassword = slug.toUpperCase().replace(/-/g, "").slice(0, 8) + "26";
       base.teacherPassword = "PROF" + slug.toUpperCase().replace(/-/g, "").slice(0, 6);
-      base.artUrl = "/artes/aqua-verao-geral.jpg";
+      base.artUrl = state.adminConfig.generalArtUrl || "/artes/aqua-verao-geral.jpg";
       base.children = [];
       base.attendance = {};
+      base.parentNotes = [];
       const res = await apiFetch("/api/admin-config", {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-Admin-Password": state.adminPass },
@@ -1430,9 +1641,9 @@
     $("btnACopyWhatsapp").addEventListener("click", async () => {
       const c = getAdminCondo();
       const msg =
-        `☀️ *Colônia de Férias Tio André — ${c.name}* ☀️\n\n` +
+        `☀️ *Colônia Tio André — ${c.name}* ☀️\n\n` +
         `📅 ${c.dates} | ⏰ ${c.hours}\n` +
-        `Confira o cronograma, o que levar e todas as fotos no nosso portal:\n\n` +
+        `Confira as fotos, cronograma, chegada/saída e avisos do seu filho:\n\n` +
         `🔗 Acesse: ${window.location.origin}\n` +
         `🔑 Senha do condomínio: *${c.familyPassword}*`;
       try {
@@ -1442,6 +1653,23 @@
         prompt("Copie a mensagem para o WhatsApp:", msg);
       }
     });
+
+    async function uploadArtImage(file, target, condoId) {
+      if (!file) return;
+      showToast("Enviando imagem...");
+      const comp = await compressImageInBrowser(file, 1200, 0.85);
+      const res = await apiFetch("/api/admin-config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Admin-Password": state.adminPass },
+        body: JSON.stringify({ action: "upload_art", target, condoId, dataBase64: comp.dataBase64 })
+      });
+      state.adminConfig = res.config;
+      if (target === "general" && res.url) $("generalArtImg").src = res.url;
+      showToast("Imagem atualizada na hora!");
+    }
+
+    $("aUploadGeneralArt").addEventListener("change", (e) => uploadArtImage(e.target.files?.[0], "general", null));
+    $("aUploadCondoArt").addEventListener("change", (e) => uploadArtImage(e.target.files?.[0], "condo", state.adminCondoId));
 
     $("aPhotoFilesInput").addEventListener("change", (e) => {
       const files = Array.from(e.target.files || []);
@@ -1485,7 +1713,7 @@
         $("aSelectedCount").textContent = "Nenhuma foto selecionada.";
         $("aPreviewStrip").innerHTML = "";
         renderAdminPhotos();
-        showToast("Fotos publicadas para as famílias deste condomínio!");
+        showToast("Fotos publicadas!");
       } catch (err) {
         showToast(err.message);
       } finally {
@@ -1526,18 +1754,30 @@
     function renderAdminAttendance() {
       const c = getAdminCondo();
       const dayId = $("aAttendanceDay").value;
-      const dayMap = (c.attendance && c.attendance[dayId]) || {};
       const children = c.children || [];
       $("aAttendanceList").innerHTML = children.length
         ? children
             .map((ch) => {
-              const present = Boolean(dayMap[ch.id]);
+              const st = getAttStatus(c, dayId, ch.id);
+              const isPaid = ch.paid !== false;
               return `
                 <div class="attendance-row">
-                  <div><strong>${escapeHtml(ch.name)}</strong><div class="muted" style="font-size: 0.78rem;">${escapeHtml(ch.ageGroup || "")}</div></div>
-                  <div class="inline-row">
-                    <button type="button" class="att-toggle ${present ? "att-present" : "att-absent"}" data-cid="${escapeHtml(ch.id)}">${present ? "✅ Presente" : "⬜ Ausente"}</button>
-                    <button type="button" class="btn btn-danger btn-sm a-del-child" data-cid="${escapeHtml(ch.id)}">Remover</button>
+                  <div>
+                    <strong>${escapeHtml(ch.name)}</strong>
+                    ${ch.age ? `<span class="muted"> • ${escapeHtml(ch.age)}</span>` : ""}
+                  </div>
+                  <div class="inline-row" style="gap: 6px;">
+                    <button type="button" class="btn btn-outline btn-sm a-btn-ficha" data-cid="${escapeHtml(ch.id)}">📋 Ficha</button>
+                    <button type="button" class="badge ${isPaid ? "badge-paid" : "badge-pending"} a-toggle-paid" data-cid="${escapeHtml(ch.id)}" style="border:0; cursor:pointer;">
+                      ${isPaid ? "Pago ✅" : "Pendente"}
+                    </button>
+                    <button type="button" class="att-btn ${st.arrived ? "on-arrived" : ""} a-btn-arrived" data-cid="${escapeHtml(ch.id)}">
+                      ${st.arrived ? `✅ Chegou ${escapeHtml(st.arrivedAt)}` : "Chegou"}
+                    </button>
+                    <button type="button" class="att-btn ${st.left ? "on-left" : ""} a-btn-left" data-cid="${escapeHtml(ch.id)}">
+                      ${st.left ? `🏁 Saiu ${escapeHtml(st.leftAt)}` : "Saiu"}
+                    </button>
+                    <button type="button" class="btn btn-danger btn-sm a-del-child" data-cid="${escapeHtml(ch.id)}">✕</button>
                   </div>
                 </div>
               `;
@@ -1545,11 +1785,39 @@
             .join("")
         : '<div class="empty-state">Nenhuma criança cadastrada neste condomínio.</div>';
 
-      $("aAttendanceList").querySelectorAll(".att-toggle").forEach((btn) => {
+      $("aAttendanceList").querySelectorAll(".a-btn-ficha").forEach((btn) => { btn.addEventListener("click", () => { const ch = children.find((x) => x.id === btn.dataset.cid); if (ch) openChildModal(ch); }); });
+      $("aAttendanceList").querySelectorAll(".a-toggle-paid").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = c.children.find((x) => x.id === btn.dataset.cid);
+          if (item) item.paid = !(item.paid !== false);
+          renderAdminAttendance();
+        });
+      });
+
+      $("aAttendanceList").querySelectorAll(".a-btn-arrived").forEach((btn) => {
         btn.addEventListener("click", () => {
           c.attendance = c.attendance || {};
           c.attendance[dayId] = c.attendance[dayId] || {};
-          c.attendance[dayId][btn.dataset.cid] = !c.attendance[dayId][btn.dataset.cid];
+          const cur = getAttStatus(c, dayId, btn.dataset.cid);
+          const next = !cur.arrived;
+          c.attendance[dayId][btn.dataset.cid] = { ...cur, arrived: next, arrivedAt: next ? (cur.arrivedAt || nowTimeStr()) : "" };
+          renderAdminAttendance();
+        });
+      });
+
+      $("aAttendanceList").querySelectorAll(".a-btn-left").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          c.attendance = c.attendance || {};
+          c.attendance[dayId] = c.attendance[dayId] || {};
+          const cur = getAttStatus(c, dayId, btn.dataset.cid);
+          const next = !cur.left;
+          c.attendance[dayId][btn.dataset.cid] = {
+            ...cur,
+            arrived: next ? true : cur.arrived,
+            arrivedAt: next && !cur.arrivedAt ? nowTimeStr() : cur.arrivedAt,
+            left: next,
+            leftAt: next ? (cur.leftAt || nowTimeStr()) : ""
+          };
           renderAdminAttendance();
         });
       });
@@ -1569,9 +1837,36 @@
       if (!name) return;
       const c = getAdminCondo();
       c.children = c.children || [];
-      c.children.push({ id: "cri-" + Date.now(), name, ageGroup: $("aNewChildGroup").value });
+      c.children.push({
+        id: "cri-" + Date.now(),
+        name,
+        age: $("aNewChildAge").value.trim(),
+        paid: $("aNewChildPaid").value === "true"
+      });
       $("aNewChildName").value = "";
+      $("aNewChildAge").value = "";
       renderAdminAttendance();
+    });
+
+    $("btnABulkImport").addEventListener("click", () => {
+      const raw = $("aBulkChildrenInput").value.trim();
+      if (!raw) return;
+      const c = getAdminCondo();
+      c.children = c.children || [];
+      let added = 0;
+      raw.split(/\n+/).forEach((line, idx) => {
+        const parts = line.split(",").map((p) => p.trim()).filter(Boolean);
+        if (!parts.length) return;
+        const name = parts[0];
+        const age = parts[1] || "";
+        const paidTxt = (parts[2] || "pago").toLowerCase();
+        const paid = !paidTxt.includes("pend") && !paidTxt.includes("nao") && !paidTxt.includes("não");
+        c.children.push({ id: `cri-${Date.now()}-${idx}`, name, age, paid });
+        added++;
+      });
+      $("aBulkChildrenInput").value = "";
+      renderAdminAttendance();
+      showToast(`${added} criança(s) adicionada(s)! Clique em Salvar lista.`);
     });
 
     $("btnASaveAttendance").addEventListener("click", async () => {
@@ -1587,6 +1882,7 @@
       c.teachers = $("aCondoTeachersInput").value.trim();
       c.turmasInfo = $("aCondoTurmasInput").value.trim();
       c.pricing = $("aCondoPricingInput").value.trim();
+      c.showChildrenToFamilies = $("aShowChildrenCb").checked;
       document.querySelectorAll("#aScheduleEditor .schedule-card").forEach((card, idx) => {
         if (!c.schedule[idx]) return;
         c.schedule[idx].dateLabel = card.querySelector(".as-date").value.trim();
@@ -1597,11 +1893,29 @@
       });
       await saveAdminCondo(c);
       renderAdminUI();
-      showToast("Dados e cronograma atualizados!");
+      showToast("Dados atualizados!");
     });
 
     function renderAdminNotices() {
       const c = getAdminCondo();
+      const notes = c.parentNotes || [];
+      $("aParentNotesBox").innerHTML = notes.length
+        ? notes.map((n) => `
+            <div class="parent-note-card">
+              <div><strong>${escapeHtml(n.childName)}</strong><p style="font-size:0.86rem;">${escapeHtml(n.message)}</p></div>
+              <button type="button" class="btn btn-danger btn-sm a-del-pnote" data-nid="${escapeHtml(n.id)}">Remover</button>
+            </div>
+          `).join("")
+        : '<div class="empty-state">Nenhum recado enviado pelas mães ainda.</div>';
+
+      $("aParentNotesBox").querySelectorAll(".a-del-pnote").forEach((b) => {
+        b.addEventListener("click", async () => {
+          c.parentNotes = c.parentNotes.filter((n) => n.id !== b.dataset.nid);
+          await saveAdminCondo(c);
+          renderAdminNotices();
+        });
+      });
+
       const box = $("aNoticesList");
       box.innerHTML = (c.notices || []).length
         ? c.notices
@@ -1675,6 +1989,7 @@
       if (e.target === $("lightbox")) $("lightbox").classList.remove("open");
     });
 
+    loadPublicOverview();
     if (state.familyPass) {
       loginFamily(state.familyPass).catch(() => sessionStorage.removeItem("cf2026_family_pass"));
     }

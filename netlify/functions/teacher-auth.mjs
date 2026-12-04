@@ -54,6 +54,14 @@ export default async (req) => {
       return jsonResponse({ ok: true, notices: config.condos[idx].notices });
     }
 
+    if (body?.action === "mark_note_seen" && body.noteId) {
+      config.condos[idx].parentNotes = (config.condos[idx].parentNotes || []).map((n) =>
+        n.id === body.noteId ? { ...n, seen: true } : n
+      );
+      await saveConfig(config);
+      return jsonResponse({ ok: true, parentNotes: config.condos[idx].parentNotes });
+    }
+
     return jsonResponse({ error: "Ação inválida." }, 400);
   } catch (err) {
     console.error("Erro em /api/teacher-auth:", err);
