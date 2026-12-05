@@ -4,6 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Colônia Tio André • Atividades Infantis</title>
+  <meta name="description" content="Portal das famílias: fotos diárias, avisos dos professores, chegada e saída ao vivo e cronograma do seu condomínio." />
+  <link rel="icon" type="image/jpeg" href="/artes/aqua-verao-geral.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Colônia Tio André" />
+  <meta property="og:title" content="Colônia Tio André • Atividades Infantis" />
+  <meta property="og:description" content="Portal das famílias: fotos diárias, avisos dos professores, chegada e saída ao vivo e cronograma do seu condomínio." />
+  <meta property="og:url" content="https://coloniatioandre.netlify.app/" />
+  <meta property="og:image" content="https://coloniatioandre.netlify.app/artes/aqua-verao-geral.jpg" />
+  <meta property="og:image:secure_url" content="https://coloniatioandre.netlify.app/artes/aqua-verao-geral.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1000" />
+  <meta property="og:image:height" content="760" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Colônia Tio André • Atividades Infantis" />
+  <meta name="twitter:description" content="Portal das famílias: fotos diárias, avisos dos professores, chegada e saída ao vivo e cronograma do seu condomínio." />
+  <meta name="twitter:image" content="https://coloniatioandre.netlify.app/artes/aqua-verao-geral.jpg" />
   <style>
     :root {
       --bg: #fffdf5;
@@ -369,7 +385,7 @@
               </div>
               <div class="info-pill">
                 <span>📸 Instagram</span>
-                <strong>@tioandrecg</strong>
+                <strong><a href="https://www.instagram.com/tioandrecg/" target="_blank" rel="noopener" style="color: var(--primary); text-decoration: none;">@tioandrecg</a></strong>
               </div>
             </div>
           </div>
@@ -402,6 +418,7 @@
               </div>
               <div style="margin-top: 12px;" class="inline-row">
                 <a class="btn btn-success btn-sm" href="https://wa.me/5567992693987" target="_blank" rel="noopener">💬 WhatsApp Tio André (67) 99269-3987</a>
+                <a class="btn btn-outline btn-sm" href="https://www.instagram.com/tioandrecg/" target="_blank" rel="noopener">📸 Instagram @tioandrecg</a>
               </div>
             </div>
             <div>
@@ -506,6 +523,7 @@
               <input id="tNewChildAge" type="text" placeholder="Idade (ex: 6 anos)" style="max-width: 140px;" />
               <button id="btnTAddChild" class="btn btn-outline btn-sm" type="button">+ Adicionar</button>
             </div>
+            <div id="tTurmaFilterBar" class="filter-bar" style="margin-bottom: 10px;"></div>
             <div id="tAttendanceList"></div>
             <button id="btnTSaveAttendance" class="btn btn-success" style="width: 100%; margin-top: 10px;" type="button">
               Salvar chamada agora
@@ -1499,11 +1517,28 @@
       const c = state.teacherCondo;
       const dayId = $("tAttendanceDay").value;
       const children = c.children || [];
+      const twoTurmas = (c.schedule || []).some((d) => d.t2Title) || /2 turmas/i.test(c.turmasInfo || "");
+      if (!state.tTurmaFilter) state.tTurmaFilter = "all";
+      const filterBar = $("tTurmaFilterBar");
+      if (twoTurmas && children.length) {
+        filterBar.innerHTML = [
+          { id: "all", label: "Todas" },
+          { id: "A", label: "🟢 Turma A (até 6)" },
+          { id: "B", label: "🔵 Turma B (7+)" }
+        ].map((o) => `<button type="button" class="filter-pill ${state.tTurmaFilter === o.id ? "active" : ""}" data-tf="${o.id}">${o.label}</button>`).join("");
+        filterBar.querySelectorAll(".filter-pill").forEach((b) => {
+          b.addEventListener("click", () => {
+            state.tTurmaFilter = b.dataset.tf;
+            renderTeacherAttendance();
+          });
+        });
+      } else {
+        filterBar.innerHTML = "";
+      }
       if (!children.length) {
         $("tAttendanceList").innerHTML = '<div class="empty-state">Nenhuma criança cadastrada ainda. Use o campo acima para adicionar.</div>';
         return;
       }
-      const twoTurmas = (c.schedule || []).some((d) => d.t2Title) || /2 turmas/i.test(c.turmasInfo || "");
       const renderTRow = (ch) => {
         const st = getAttStatus(c, dayId, ch.id);
         const hasAlert = hasMedicalAlert(ch);
@@ -1535,8 +1570,8 @@
         const tA = children.filter((ch) => !isB(ch));
         const tB = children.filter((ch) => isB(ch));
         let out = "";
-        if (tA.length) out += `<div style="font-weight:800; color:#047857; margin:10px 0 6px;">🟢 Turma A — até 6 anos (${tA.length})</div>` + tA.map(renderTRow).join("");
-        if (tB.length) out += `<div style="font-weight:800; color:#1d4ed8; margin:14px 0 6px;">🔵 Turma B — a partir de 7 anos (${tB.length})</div>` + tB.map(renderTRow).join("");
+        if (tA.length && (state.tTurmaFilter === "all" || state.tTurmaFilter === "A")) out += `<div style="font-weight:800; color:#047857; margin:10px 0 6px;">🟢 Turma A — até 6 anos (${tA.length})</div>` + tA.map(renderTRow).join("");
+        if (tB.length && (state.tTurmaFilter === "all" || state.tTurmaFilter === "B")) out += `<div style="font-weight:800; color:#1d4ed8; margin:14px 0 6px;">🔵 Turma B — a partir de 7 anos (${tB.length})</div>` + tB.map(renderTRow).join("");
         $("tAttendanceList").innerHTML = out;
       } else {
         $("tAttendanceList").innerHTML = children.map(renderTRow).join("");
@@ -2030,35 +2065,48 @@
       const c = getAdminCondo();
       const dayId = $("aAttendanceDay").value;
       const children = c.children || [];
-      $("aAttendanceList").innerHTML = children.length
-        ? children
-            .map((ch) => {
-              const st = getAttStatus(c, dayId, ch.id);
-              const isPaid = ch.paid !== false;
-              return `
-                <div class="attendance-row">
-                  <div>
-                    <strong>${escapeHtml(ch.name)}</strong>
-                    ${ch.age ? `<span class="muted"> • ${escapeHtml(ch.age)}</span>` : ""}
-                  </div>
-                  <div class="inline-row" style="gap: 6px;">
-                    <button type="button" class="btn btn-outline btn-sm a-btn-ficha" data-cid="${escapeHtml(ch.id)}">📋 Ficha</button>
-                    <button type="button" class="badge ${isPaid ? "badge-paid" : "badge-pending"} a-toggle-paid" data-cid="${escapeHtml(ch.id)}" style="border:0; cursor:pointer;">
-                      ${isPaid ? "Pago ✅" : "Pendente"}
-                    </button>
-                    <button type="button" class="att-btn ${st.arrived ? "on-arrived" : ""} a-btn-arrived" data-cid="${escapeHtml(ch.id)}">
-                      ${st.arrived ? `✅ Chegou ${escapeHtml(st.arrivedAt)}` : "Chegou"}
-                    </button>
-                    <button type="button" class="att-btn ${st.left ? "on-left" : ""} a-btn-left" data-cid="${escapeHtml(ch.id)}">
-                      ${st.left ? `🏁 Saiu ${escapeHtml(st.leftAt)}` : "Saiu"}
-                    </button>
-                    <button type="button" class="btn btn-danger btn-sm a-del-child" data-cid="${escapeHtml(ch.id)}">✕</button>
-                  </div>
-                </div>
-              `;
-            })
-            .join("")
-        : '<div class="empty-state">Nenhuma criança cadastrada neste condomínio.</div>';
+      const twoTurmas = (c.schedule || []).some((d) => d.t2Title) || /2 turmas/i.test(c.turmasInfo || "");
+      const renderARow = (ch) => {
+        const st = getAttStatus(c, dayId, ch.id);
+        const isPaid = ch.paid !== false;
+        return `
+          <div class="attendance-row">
+            <div>
+              <strong>${escapeHtml(ch.name)}</strong>
+              ${ch.age ? `<span class="muted"> • ${escapeHtml(ch.age)}</span>` : ""}
+            </div>
+            <div class="inline-row" style="gap: 6px;">
+              <button type="button" class="btn btn-outline btn-sm a-btn-ficha" data-cid="${escapeHtml(ch.id)}">📋 Ficha</button>
+              <button type="button" class="badge ${isPaid ? "badge-paid" : "badge-pending"} a-toggle-paid" data-cid="${escapeHtml(ch.id)}" style="border:0; cursor:pointer;">
+                ${isPaid ? "Pago ✅" : "Pendente"}
+              </button>
+              <button type="button" class="att-btn ${st.arrived ? "on-arrived" : ""} a-btn-arrived" data-cid="${escapeHtml(ch.id)}">
+                ${st.arrived ? `✅ Chegou ${escapeHtml(st.arrivedAt)}` : "Chegou"}
+              </button>
+              <button type="button" class="att-btn ${st.left ? "on-left" : ""} a-btn-left" data-cid="${escapeHtml(ch.id)}">
+                ${st.left ? `🏁 Saiu ${escapeHtml(st.leftAt)}` : "Saiu"}
+              </button>
+              <button type="button" class="btn btn-danger btn-sm a-del-child" data-cid="${escapeHtml(ch.id)}">✕</button>
+            </div>
+          </div>
+        `;
+      };
+      if (!children.length) {
+        $("aAttendanceList").innerHTML = '<div class="empty-state">Nenhuma criança cadastrada neste condomínio.</div>';
+      } else if (twoTurmas) {
+        const isB = (ch) => {
+          const n = parseInt(String(ch.age || "").replace(/\D+/g, ""), 10);
+          return !isNaN(n) && n >= 7;
+        };
+        const aList = children.filter((ch) => !isB(ch));
+        const bList = children.filter((ch) => isB(ch));
+        let out = "";
+        if (aList.length) out += `<div style="font-weight:800; color:#047857; margin:10px 0 6px;">🟢 Turma A — até 6 anos (${aList.length})</div>` + aList.map(renderARow).join("");
+        if (bList.length) out += `<div style="font-weight:800; color:#1d4ed8; margin:14px 0 6px;">🔵 Turma B — a partir de 7 anos (${bList.length})</div>` + bList.map(renderARow).join("");
+        $("aAttendanceList").innerHTML = out;
+      } else {
+        $("aAttendanceList").innerHTML = children.map(renderARow).join("");
+      }
 
       $("aAttendanceList").querySelectorAll(".a-btn-ficha").forEach((btn) => { btn.addEventListener("click", () => { const ch = children.find((x) => x.id === btn.dataset.cid); if (ch) openChildModal(ch); }); });
       $("aAttendanceList").querySelectorAll(".a-toggle-paid").forEach((btn) => {
