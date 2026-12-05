@@ -411,85 +411,105 @@
             </div>
           </div>
 
-          <div class="hero-grid">
-            <div>
-              <div class="info-pills">
-                <div class="info-pill"><span>⏰ Horário</span><strong id="fCondoHours"></strong></div>
-                <div class="info-pill"><span>👩‍🏫 Professores</span><strong id="fCondoTeachers"></strong></div>
-                <div class="info-pill"><span>👥 Turmas</span><strong id="fCondoTurmas"></strong></div>
-                <div class="info-pill"><span>🎟️ Valores</span><strong id="fCondoPricing"></strong></div>
+          <div class="tab-bar" style="margin-top: 8px; margin-bottom: 0;">
+            <button class="tab-btn active" data-fpanel="fPanelPhotos" type="button">📸 Fotos</button>
+            <button class="tab-btn" data-fpanel="fPanelChildren" type="button">👶 Crianças &amp; Chamada</button>
+            <button class="tab-btn" data-fpanel="fPanelNotices" type="button">📢 Avisos &amp; Regras</button>
+            <button class="tab-btn" data-fpanel="fPanelSchedule" type="button">📅 Cronograma &amp; Mochila</button>
+            <button class="tab-btn" data-fpanel="fPanelActivities" type="button">🎨 Atividades &amp; Infos</button>
+          </div>
+        </div>
+
+        <!-- ABA 1: FOTOS -->
+        <div id="fPanelPhotos" class="family-panel">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">📸 Galeria de Fotos</h2></div>
+            <div id="fGalleryFilterBar" class="filter-bar"></div>
+            <div id="fGalleryGrid" class="gallery-grid"></div>
+          </div>
+        </div>
+
+        <!-- ABA 2: CRIANÇAS, CHAMADA E RECADO -->
+        <div id="fPanelChildren" class="family-panel hidden">
+          <div id="fChildrenCard" class="card">
+            <div class="card-header">
+              <h2 class="card-title">👦👧 Crianças &amp; Chegada/Saída ao Vivo</h2>
+              <select id="fAttendanceDaySelect" style="max-width: 240px;"></select>
+            </div>
+            <div id="fChildrenList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">✉️ Avisar aos Professores (Quem busca / Ausência)</h2></div>
+            <p class="muted" style="margin-bottom: 10px;">
+              Vai mandar outra pessoa buscar ou seu filho não vai hoje? Escreva aqui que aparece direto no celular dos professores!
+            </p>
+            <form id="fSendNoteForm">
+              <div class="inline-row" style="margin-bottom: 10px;">
+                <input id="fNoteChildInput" type="text" placeholder="Nome da criança" required />
               </div>
-              <div style="margin-top: 12px;" class="inline-row">
-                <a class="btn btn-success btn-sm" href="https://wa.me/5567992693987" target="_blank" rel="noopener">💬 WhatsApp Tio André (67) 99269-3987</a>
-                <a class="btn btn-outline btn-sm" href="https://www.instagram.com/tioandrecg/" target="_blank" rel="noopener">📸 Instagram @tioandrecg</a>
-                <a id="btnCondoForm" class="btn btn-primary btn-sm" href="https://forms.gle/HxA6mE6DTLXHiB668" target="_blank" rel="noopener">📝 Inscrição / Diária</a>
+              <div class="field">
+                <textarea id="fNoteMsgInput" rows="2" placeholder="Ex: Hoje quem busca é a avó Maria (67 99999-9999) / Hoje não vai participar." required></textarea>
+              </div>
+              <button id="btnFSendNote" class="btn btn-success" type="submit">Enviar recado para os professores</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- ABA 3: AVISOS E REGRAS -->
+        <div id="fPanelNotices" class="family-panel hidden">
+          <div class="card" style="background: #fffbeb; border-color: #fde68a;">
+            <div class="card-header" style="margin-bottom: 10px;">
+              <h2 class="card-title" style="color: #92400e;">📌 Regras Importantes da Colônia</h2>
+            </div>
+            <div style="display: grid; gap: 8px; font-size: 0.9rem; color: #78350f;">
+              <div><strong>📅 Diárias (R$ 70):</strong> precisam ser fechadas <strong>até as 23h59 do dia anterior</strong> (ex.: para participar na terça, fechar até segunda à meia-noite). <strong>Não aceitamos diárias no próprio dia nem na chegada.</strong></div>
+              <div><strong>🚻 Banheiro e autonomia:</strong> crianças a partir de 4 anos precisam ir ao banheiro com autonomia (enviar troca extra de roupa na mochila). Crianças de 3 anos participam acompanhadas de um responsável.</div>
+              <div><strong>🚗 Saída e segurança:</strong> a criança só é liberada para pessoas autorizadas na ficha de inscrição ou mediante recado enviado aqui no portal.</div>
+              <div><strong>🥪 Lanche e água:</strong> enviar lanche coletivo para compartilhar e garrafinha de água identificada todos os dias.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">📢 Avisos dos Professores</h2></div>
+            <div id="fNoticesList" class="notices-list"></div>
+          </div>
+        </div>
+
+        <!-- ABA 4: CRONOGRAMA & O QUE LEVAR -->
+        <div id="fPanelSchedule" class="family-panel hidden">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">📅 Cronograma &amp; 🎒 O que levar</h2></div>
+            <div id="fScheduleGrid" class="schedule-grid"></div>
+          </div>
+        </div>
+
+        <!-- ABA 5: ATIVIDADES, OFICINAS & INFOS -->
+        <div id="fPanelActivities" class="family-panel hidden">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">🎨 Oficinas &amp; Informações do Condomínio</h2></div>
+            <div style="margin-bottom: 16px;">
+              <strong style="font-size: 0.92rem;">🎨 Oficinas da Semana:</strong>
+              <div id="fWorkshopsBar" class="workshops-bar"></div>
+            </div>
+            <div class="hero-grid">
+              <div>
+                <div class="info-pills">
+                  <div class="info-pill"><span>⏰ Horário</span><strong id="fCondoHours"></strong></div>
+                  <div class="info-pill"><span>👩‍🏫 Professores</span><strong id="fCondoTeachers"></strong></div>
+                  <div class="info-pill"><span>👥 Turmas</span><strong id="fCondoTurmas"></strong></div>
+                  <div class="info-pill"><span>🎟️ Valores</span><strong id="fCondoPricing"></strong></div>
+                </div>
+                <div style="margin-top: 12px;" class="inline-row">
+                  <a class="btn btn-success btn-sm" href="https://wa.me/5567992693987" target="_blank" rel="noopener">💬 WhatsApp Tio André (67) 99269-3987</a>
+                  <a class="btn btn-outline btn-sm" href="https://www.instagram.com/tioandrecg/" target="_blank" rel="noopener">📸 Instagram @tioandrecg</a>
+                  <a id="btnCondoForm" class="btn btn-primary btn-sm" href="https://forms.gle/HxA6mE6DTLXHiB668" target="_blank" rel="noopener">📝 Inscrição / Diária</a>
+                </div>
+              </div>
+              <div>
+                <img id="fCondoArtImg" class="art-preview" src="" alt="Arte do Condomínio" />
               </div>
             </div>
-            <div>
-              <img id="fCondoArtImg" class="art-preview" src="" alt="Arte do Condomínio" />
-            </div>
-          </div>
-        </div>
-
-        <!-- REGRAS IMPORTANTES -->
-        <div class="card" style="background: #fffbeb; border-color: #fde68a;">
-          <div class="card-header" style="margin-bottom: 10px;">
-            <h2 class="card-title" style="color: #92400e;">📌 Regras Importantes da Colônia</h2>
-          </div>
-          <div style="display: grid; gap: 8px; font-size: 0.9rem; color: #78350f;">
-            <div><strong>📅 Diárias (R$ 70):</strong> precisam ser fechadas <strong>até as 23h59 do dia anterior</strong> (ex.: para participar na terça, fechar até segunda à meia-noite). <strong>Não aceitamos diárias no próprio dia nem na chegada.</strong></div>
-            <div><strong>🚻 Banheiro e autonomia:</strong> crianças a partir de 4 anos precisam ir ao banheiro com autonomia (enviar troca extra de roupa na mochila). Crianças de 3 anos participam acompanhadas de um responsável.</div>
-            <div><strong>🚗 Saída e segurança:</strong> a criança só é liberada para pessoas autorizadas na ficha de inscrição ou mediante recado enviado aqui no portal.</div>
-            <div><strong>🥪 Lanche e água:</strong> enviar lanche coletivo para compartilhar e garrafinha de água identificada todos os dias.</div>
-          </div>
-        </div>
-
-        <!-- AVISOS DO CONDOMÍNIO -->
-        <div class="card">
-          <div class="card-header"><h2 class="card-title">📢 Avisos dos Professores</h2></div>
-          <div id="fNoticesList" class="notices-list"></div>
-        </div>
-
-        <!-- GALERIA LOGO NO TOPO PARA FACILITAR PARA AS MÃES -->
-        <div class="card">
-          <div class="card-header"><h2 class="card-title">📸 Galeria de Fotos</h2></div>
-          <div id="fGalleryFilterBar" class="filter-bar"></div>
-          <div id="fGalleryGrid" class="gallery-grid"></div>
-        </div>
-
-        <!-- CHEGADA / SAÍDA E INSCRITOS -->
-        <div id="fChildrenCard" class="card">
-          <div class="card-header">
-            <h2 class="card-title">👦👧 Crianças &amp; Chegada/Saída ao Vivo</h2>
-            <select id="fAttendanceDaySelect" style="max-width: 240px;"></select>
-          </div>
-          <div id="fChildrenList"></div>
-        </div>
-
-        <!-- RECADO RÁPIDO DA MÃE PARA OS PROFESSORES -->
-        <div class="card">
-          <div class="card-header"><h2 class="card-title">✉️ Avisar aos Professores (Quem busca / Ausência)</h2></div>
-          <p class="muted" style="margin-bottom: 10px;">
-            Vai mandar outra pessoa buscar ou seu filho não vai hoje? Escreva aqui que aparece direto no celular dos professores!
-          </p>
-          <form id="fSendNoteForm">
-            <div class="inline-row" style="margin-bottom: 10px;">
-              <input id="fNoteChildInput" type="text" placeholder="Nome da criança" required />
-            </div>
-            <div class="field">
-              <textarea id="fNoteMsgInput" rows="2" placeholder="Ex: Hoje quem busca é a avó Maria (67 99999-9999) / Hoje não vai participar." required></textarea>
-            </div>
-            <button id="btnFSendNote" class="btn btn-success" type="submit">Enviar recado para os professores</button>
-          </form>
-        </div>
-
-        <!-- CRONOGRAMA & O QUE LEVAR -->
-        <div class="card">
-          <div class="card-header"><h2 class="card-title">📅 Cronograma &amp; 🎒 O que levar</h2></div>
-          <div id="fScheduleGrid" class="schedule-grid"></div>
-          <div style="margin-top: 16px;">
-            <strong style="font-size: 0.92rem;">🎨 Oficinas da Semana:</strong>
-            <div id="fWorkshopsBar" class="workshops-bar"></div>
           </div>
         </div>
       </div>
@@ -1306,6 +1326,15 @@
     }
 
     // 2. ÁREA DO PROFESSOR
+    document.querySelectorAll("[data-fpanel]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-fpanel]").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".family-panel").forEach((p) => p.classList.add("hidden"));
+        btn.classList.add("active");
+        $(btn.dataset.fpanel).classList.remove("hidden");
+      });
+    });
+
     document.querySelectorAll("[data-tpanel]").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("[data-tpanel]").forEach((b) => b.classList.remove("active"));
