@@ -11,6 +11,7 @@ export default async (req) => {
       whatsappNumber: config.whatsappNumber,
       whatsappDisplay: config.whatsappDisplay,
       instagram: config.instagram,
+      registrationFormUrl: config.registrationFormUrl || "https://forms.gle/HxA6mE6DTLXHiB668",
       generalArtUrl: config.generalArtUrl,
       condosSummary: config.condos.map((c) => ({
         id: c.id,

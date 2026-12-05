@@ -1,7 +1,7 @@
 import { getStore } from "@netlify/blobs";
 
 const STORE_NAME = "colonia-ferias-2026-v2";
-const CONFIG_KEY = "app-config-v7";
+const CONFIG_KEY = "app-config-v8";
 const PHOTOS_INDEX_KEY = "photos-index-v2";
 
 const WORKSHOPS_DEFAULT = [
@@ -17,6 +17,7 @@ export const DEFAULT_CONFIG = {
   whatsappNumber: "5567992693987",
   whatsappDisplay: "(67) 99269-3987",
   instagram: "@tioandrecg",
+  registrationFormUrl: "https://forms.gle/HxA6mE6DTLXHiB668",
   generalArtUrl: "/artes/aqua-verao-geral.jpg",
   condos: [
     {
