@@ -66,7 +66,7 @@ export default async (req) => {
 
     if (req.method === "POST") {
       const body = await req.json();
-      const { condoId: requestedCondoId, dayId, dayLabel, dataBase64, mimeType, filename } = body || {};
+      const { condoId: requestedCondoId, dayId, dayLabel, caption, dataBase64, mimeType, filename } = body || {};
       const auth = resolveUploadRole(req, config, requestedCondoId);
       if (!auth || !auth.condoId) {
         return jsonResponse({ error: "Permissão de professor ou admin necessária." }, 401);
@@ -98,6 +98,7 @@ export default async (req) => {
         condoId: auth.condoId,
         dayId: String(dayId),
         dayLabel: String(dayLabel),
+        caption: String(caption || "").trim(),
         mimeType: safeMime,
         filename: safeFilename,
         size: buffer.length,

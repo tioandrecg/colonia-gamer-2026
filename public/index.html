@@ -573,6 +573,10 @@
               <select id="tPhotoDaySelect"></select>
             </div>
             <div class="field">
+              <label for="tPhotoCaptionInput">Legenda / Nome (opcional)</label>
+              <input id="tPhotoCaptionInput" type="text" placeholder="Ex: Prof. Lucas / Brincadeira da tarde" />
+            </div>
+            <div class="field">
               <label>Fotos da galeria do celular</label>
               <label class="upload-dropzone" for="tPhotoFilesInput">
                 <div style="font-size: 1.7rem;">📱📸</div>
@@ -1234,7 +1238,7 @@
             <div class="photo-card">
               <div class="photo-thumb-wrap f-open-lb" data-idx="${idx}"><img src="${viewUrl}" alt="${escapeHtml(p.dayLabel)}" loading="lazy" /></div>
               <div class="photo-meta">
-                <div class="photo-day">${escapeHtml(p.dayLabel)}</div>
+                <div class="photo-day">${escapeHtml(p.dayLabel)}</div>${p.caption ? `<div style="font-size:0.82rem; font-weight:700; color:var(--primary-dark); margin-bottom:6px;">${escapeHtml(p.caption)}</div>` : ""}
                 <div class="photo-actions">
                   <button class="btn btn-outline btn-sm f-open-lb" data-idx="${idx}" type="button">👁️ Ver</button>
                   <a class="btn btn-primary btn-sm" href="${dlUrl}" download="${escapeHtml(p.filename || "foto.jpg")}">⬇ Baixar</a>
@@ -1249,7 +1253,7 @@
         el.addEventListener("click", () => {
           state.lightboxItems = list.map((p) => ({
             src: `/api/photo-file?id=${encodeURIComponent(p.id)}`,
-            caption: p.dayLabel,
+            caption: p.caption ? `${p.dayLabel} — ${p.caption}` : p.dayLabel,
             download: `/api/photo-file?id=${encodeURIComponent(p.id)}&download=1`
           }));
           openLightbox(Number(el.dataset.idx));
@@ -1702,6 +1706,7 @@
       state.teacherSelectedFiles = files;
       $("tSelectedCount").textContent = files.length ? `${files.length} foto(s) selecionada(s).` : "Nenhuma foto selecionada.";
       $("tPreviewStrip").innerHTML = "";
+        $("tPhotoCaptionInput").value = "";
       files.slice(0, 10).forEach((f) => {
         const img = document.createElement("img");
         img.src = URL.createObjectURL(f);
@@ -1726,7 +1731,7 @@
           const res = await apiFetch("/api/photos", {
             method: "POST",
             headers: { "Content-Type": "application/json", "X-Teacher-Password": state.teacherPass },
-            body: JSON.stringify({ condoId: state.teacherCondo.id, dayId, dayLabel, ...comp })
+            body: JSON.stringify({ condoId: state.teacherCondo.id, dayId, dayLabel, caption: $("tPhotoCaptionInput").value.trim(), ...comp })
           });
           if (res.photo) state.teacherPhotos.unshift(res.photo);
         }
@@ -1755,6 +1760,7 @@
                 <div class="photo-thumb-wrap"><img src="/api/photo-file?id=${encodeURIComponent(p.id)}" loading="lazy" /></div>
                 <div class="photo-meta">
                   <div class="photo-day">${escapeHtml(p.dayLabel)}</div>
+                  ${p.caption ? `<div style="font-size:0.82rem; font-weight:700; color:var(--primary-dark); margin-bottom:6px;">${escapeHtml(p.caption)}</div>` : ""}
                   <button class="btn btn-danger btn-sm t-del-photo" data-id="${escapeHtml(p.id)}" type="button">Excluir</button>
                 </div>
               </div>
@@ -2091,6 +2097,7 @@
                 <div class="photo-thumb-wrap"><img src="/api/photo-file?id=${encodeURIComponent(p.id)}" loading="lazy" /></div>
                 <div class="photo-meta">
                   <div class="photo-day">${escapeHtml(p.dayLabel)}</div>
+                  ${p.caption ? `<div style="font-size:0.82rem; font-weight:700; color:var(--primary-dark); margin-bottom:6px;">${escapeHtml(p.caption)}</div>` : ""}
                   <button class="btn btn-danger btn-sm a-del-photo" data-id="${escapeHtml(p.id)}" type="button">Excluir</button>
                 </div>
               </div>
