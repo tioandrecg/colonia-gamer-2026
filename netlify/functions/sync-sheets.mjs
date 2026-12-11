@@ -44,6 +44,10 @@ function matchCondoIndexes(condos, rawCondo, rawWeeks) {
     const i = condos.findIndex((c) => c.id.includes("setvillage"));
     return i >= 0 ? [i] : [];
   }
+  if (txt.includes("grand")) {
+    const i = condos.findIndex((c) => c.id.includes("grand"));
+    return i >= 0 ? [i] : [];
+  }
 
   for (let i = 0; i < condos.length; i++) {
     const nameNorm = norm(condos[i].name);
