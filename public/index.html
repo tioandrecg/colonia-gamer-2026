@@ -463,10 +463,10 @@
               <h2 class="card-title" style="color: #92400e;">📌 Regras Importantes da Colônia</h2>
             </div>
             <div style="display: grid; gap: 8px; font-size: 0.9rem; color: #78350f;">
-              <div><strong>📅 Diárias (R$ 70):</strong> precisam ser fechadas <strong>até as 23h59 do dia anterior</strong> (ex.: para participar na terça, fechar até segunda à meia-noite). <strong>Não aceitamos diárias no próprio dia nem na chegada.</strong></div>
+              <div id="fRuleDiarias"><strong>📅 Diárias (R$ 70):</strong> precisam ser fechadas <strong>até as 23h59 do dia anterior</strong> (ex.: para participar na terça, fechar até segunda à meia-noite). <strong>Não aceitamos diárias no próprio dia nem na chegada.</strong></div>
               <div><strong>🚻 Banheiro e autonomia:</strong> crianças a partir de 4 anos precisam ir ao banheiro com autonomia (enviar troca extra de roupa na mochila). Crianças de 3 anos participam acompanhadas de um responsável.</div>
               <div><strong>🚗 Saída e segurança:</strong> a criança só é liberada para pessoas autorizadas na ficha de inscrição ou mediante recado enviado aqui no portal.</div>
-              <div><strong>🥪 Lanche e água:</strong> enviar lanche coletivo para compartilhar e garrafinha de água identificada todos os dias.</div>
+              <div id="fRuleLanche"><strong>🥪 Lanche e água:</strong> enviar lanche coletivo para compartilhar e garrafinha de água identificada todos os dias.</div>
             </div>
           </div>
 
@@ -1044,7 +1044,19 @@
       const c = state.familyCondo;
       if (!c) return;
       $("fCondoName").textContent = c.name;
-      $("fCondoDates").textContent = `📅 ${c.dates} • Lanche coletivo todos os dias`;
+      const isVillas = c.id === "villas-damha";
+      $("fCondoDates").textContent = isVillas
+        ? `📅 ${c.dates} • Lanche individual todos os dias`
+        : `📅 ${c.dates} • Lanche coletivo todos os dias`;
+      if ($("fRuleDiarias")) $("fRuleDiarias").style.display = isVillas ? "none" : "";
+      if ($("fRuleLanche")) {
+        $("fRuleLanche").innerHTML = isVillas
+          ? "<strong>🥪 Lanche e água:</strong> enviar <strong>lanche individual</strong> e garrafinha de água identificada todos os dias."
+          : "<strong>🥪 Lanche e água:</strong> enviar lanche coletivo para compartilhar e garrafinha de água identificada todos os dias.";
+      }
+      if ($("btnCondoForm")) {
+        $("btnCondoForm").textContent = isVillas ? "📝 Fazer Inscrição" : "📝 Inscrição / Diária";
+      }
       $("fCondoHours").textContent = c.hours;
       $("fCondoTeachers").textContent = c.teachers || "Tio André e Equipe";
       $("fCondoTurmas").textContent = c.turmasInfo || "";

@@ -1,7 +1,7 @@
 import { getStore } from "@netlify/blobs";
 
 const STORE_NAME = "colonia-ferias-2026-v2";
-const CONFIG_KEY = "app-config-v9";
+const CONFIG_KEY = "app-config-v11";
 const PHOTOS_INDEX_KEY = "photos-index-v2";
 
 export const DEFAULT_CONFIG = {
@@ -348,7 +348,7 @@ export const DEFAULT_CONFIG = {
       "name": "Square (14 a 18/12)",
       "dates": "14 a 18 de dezembro",
       "hours": "13h30 às 17h30",
-      "turmasInfo": "2 turmas: Turma A (até 6 anos) e Turma B (a partir de 7 anos)",
+      "turmasInfo": "Turma única – a partir de 4 anos (3 anos acompanhada)",
       "pricing": "Semana: R$ 180 • Diária: R$ 70",
       "teachers": "Tio André e Equipe",
       "artUrl": "/artes/square-14-18-dez.jpg",
@@ -356,121 +356,121 @@ export const DEFAULT_CONFIG = {
       "teacherPassword": "PROFSQUARE1426",
       "showChildrenToFamilies": true,
       "workshops": [
-        "Escultura com jornal e cola",
-        "Pintura das esculturas",
-        "Pulseirinhas",
-        "Balangandã",
-        "Massinha caseira"
+        "Desafios em equipe",
+        "Jogos de Tabuleiro",
+        "Oficina de Bilboquê",
+        "Caça ao Tesouro",
+        "Brincadeiras aquáticas"
       ],
       "schedule": [
         {
           "id": "dia-1",
           "dateLabel": "Dia 1 • Seg 14/12",
-          "t1Title": "Circuitos e Movimento",
-          "t1Desc": "Percursos lúdicos com cones, bambolês, chão é lava, equilíbrio e pequenos obstáculos",
-          "t2Title": "Tower of Hell",
-          "t2Desc": "Circuito radical de parkour, equilíbrio, saltos e travessia de obstáculos seguros em equipe",
+          "t1Title": "Parkour e Jogos de Quadra",
+          "t1Desc": "Desafios de movimento, obstáculos e brincadeiras em equipe",
+          "t2Title": "",
+          "t2Desc": "",
+          "checklist": [
+            "Garrafinha de água identificada",
+            "Tênis fechado confortável",
+            "Lanche coletivo"
+          ],
+          "workshop": "Desafios de movimento em equipe"
+        },
+        {
+          "id": "dia-2",
+          "dateLabel": "Dia 2 • Ter 15/12",
+          "t1Title": "Queimada, Bandeirinha e Jogos de Tabuleiro",
+          "t1Desc": "Ação, estratégia e diversão em grupo",
+          "t2Title": "",
+          "t2Desc": "",
           "checklist": [
             "Garrafinha de água",
             "Tênis confortável",
             "Lanche coletivo"
           ],
-          "workshop": "Escultura com jornal e cola"
+          "workshop": "Jogos de Tabuleiro"
         },
         {
-          "id": "dia-2",
-          "dateLabel": "Dia 2 • Ter 15/12",
-          "t1Title": "Futebol de Sabão",
-          "t1Desc": "Muita diversão no campo inflável com escorregador, chutes ao gol e brincadeiras com água",
-          "t2Title": "Futebol de Sabão",
-          "t2Desc": "Muita diversão no campo inflável com escorregador, chutes ao gol e brincadeiras com água",
+          "id": "dia-3",
+          "dateLabel": "Dia 3 • Qua 16/12",
+          "t1Title": "Polícia e Ladrão, Among Us Humano e Oficina de Bilboquê",
+          "t1Desc": "Perseguição, investigação e coordenação",
+          "t2Title": "",
+          "t2Desc": "",
+          "checklist": [
+            "Garrafinha de água",
+            "Protetor solar",
+            "Tênis confortável"
+          ],
+          "workshop": "Oficina de Bilboquê"
+        },
+        {
+          "id": "dia-4",
+          "dateLabel": "Dia 4 • Qui 17/12",
+          "t1Title": "Bandeirinha de Território, Variação de Pega-Pega e Caça ao Tesouro",
+          "t1Desc": "Estratégia, movimento e muita aventura",
+          "t2Title": "",
+          "t2Desc": "",
+          "checklist": [
+            "Garrafinha de água",
+            "Protetor solar",
+            "Boné"
+          ],
+          "workshop": "Caça ao Tesouro"
+        },
+        {
+          "id": "dia-5",
+          "dateLabel": "Dia 5 • Sex 18/12",
+          "t1Title": "Guerra de Balão de Água, Fortnite Aquático e Futebol de Sabão",
+          "t1Desc": "Diversão com água para fechar a semana!",
+          "t2Title": "",
+          "t2Desc": "",
           "checklist": [
             "Roupa de banho / troca extra",
             "Toalha",
             "Chinelo",
             "Protetor solar"
           ],
-          "workshop": "Pintura das esculturas"
-        },
-        {
-          "id": "dia-3",
-          "dateLabel": "Dia 3 • Qua 16/12",
-          "t1Title": "Caça ao Tesouro",
-          "t1Desc": "Exploração com pistas coloridas, busca de objetos escondidos, bandeirinhas e minidesafios",
-          "t2Title": "Conquista do Território",
-          "t2Desc": "Jogos estratégicos ao ar livre com bandeirinha, queimada e desafios em equipe",
-          "checklist": [
-            "Garrafinha de água",
-            "Protetor solar",
-            "Boné"
-          ],
-          "workshop": "Pulseirinhas"
-        },
-        {
-          "id": "dia-4",
-          "dateLabel": "Dia 4 • Qui 17/12",
-          "t1Title": "Mini Olimpíadas",
-          "t1Desc": "Corridas curtas, arremessos, circuito com bola e brincadeiras cooperativas em equipe",
-          "t2Title": "Copa dos Games",
-          "t2Desc": "Minitorneios animados de futebol, vôlei e desafios esportivos em equipe",
-          "checklist": [
-            "Tênis fechado",
-            "Garrafinha de água",
-            "Lanche coletivo"
-          ],
-          "workshop": "Balangandã"
-        },
-        {
-          "id": "dia-5",
-          "dateLabel": "Dia 5 • Sex 18/12",
-          "t1Title": "Festival das Brincadeiras",
-          "t1Desc": "Brincadeiras musicais, dança, estátua, caça às cores e gincanas cooperativas",
-          "t2Title": "Brawl Stars",
-          "t2Desc": "Batalha recreativa com Nerf aquática, alvos e minibrincadeiras refrescantes com água",
-          "checklist": [
-            "Troca de roupa e toalha",
-            "Chinelo",
-            "Protetor solar"
-          ],
-          "workshop": "Massinha caseira"
+          "workshop": "Brincadeiras aquáticas"
         }
       ],
       "notices": [
         {
           "id": "aviso-square-14-geral",
           "title": "📌 Informações Gerais — Square (14 a 18/12)",
-          "message": "Todos os dias: enviar garrafinha de água identificada, lanche para compartilhar e protetor solar já aplicado antes de sair de casa.",
-          "createdAt": "2026-12-04T12:00:00.000Z"
+          "message": "Turma única (a partir de 4 anos; 3 anos acompanhada). Todos os dias: enviar garrafinha de água identificada, lanche coletivo para compartilhar e protetor solar já aplicado antes de sair de casa.",
+          "createdAt": "2026-12-13T22:25:00.000Z"
         },
         {
           "id": "aviso-square-14-dia-1",
           "title": "🎒 Dia 1 • Seg 14/12 — O que trazer",
-          "message": "Hoje tem Circuitos e Movimento / Tower of Hell! Vir com tênis fechado confortável e roupa leve. Não esquecer a garrafinha de água e o lanche coletivo.",
-          "createdAt": "2026-12-04T12:00:00.000Z"
+          "message": "Hoje tem Parkour e Jogos de Quadra! Vir com tênis fechado confortável e roupa leve. Não esquecer a garrafinha de água e o lanche coletivo.",
+          "createdAt": "2026-12-13T22:25:00.000Z"
         },
         {
           "id": "aviso-square-14-dia-2",
           "title": "🎒 Dia 2 • Ter 15/12 — O que trazer",
-          "message": "Hoje tem Futebol de Sabão! Enviar roupa de banho ou que possa molhar, toalha, chinelo, troca de roupa seca e protetor solar.",
-          "createdAt": "2026-12-04T12:00:00.000Z"
+          "message": "Hoje tem Queimada, Bandeirinha e Jogos de Tabuleiro! Vir com tênis confortável, garrafinha de água e lanche coletivo.",
+          "createdAt": "2026-12-13T22:25:00.000Z"
         },
         {
           "id": "aviso-square-14-dia-3",
           "title": "🎒 Dia 3 • Qua 16/12 — O que trazer",
-          "message": "Hoje tem Caça ao Tesouro / Conquista do Território! Enviar tênis confortável, boné ou viseira, protetor solar e garrafinha de água identificada.",
-          "createdAt": "2026-12-04T12:00:00.000Z"
+          "message": "Hoje tem Polícia e Ladrão, Among Us Humano e Oficina de Bilboquê! Enviar tênis confortável, protetor solar, garrafinha de água e lanche coletivo.",
+          "createdAt": "2026-12-13T22:25:00.000Z"
         },
         {
           "id": "aviso-square-14-dia-4",
           "title": "🎒 Dia 4 • Qui 17/12 — O que trazer",
-          "message": "Hoje tem Mini Olimpíadas / Copa dos Games! Vir com tênis fechado confortável e roupa leve. Não esquecer a garrafinha de água e o lanche coletivo.",
-          "createdAt": "2026-12-04T12:00:00.000Z"
+          "message": "Hoje tem Bandeirinha de Território, Pega-Pega e Caça ao Tesouro! Enviar tênis confortável, boné, protetor solar e garrafinha de água.",
+          "createdAt": "2026-12-13T22:25:00.000Z"
         },
         {
           "id": "aviso-square-14-dia-5",
           "title": "🎒 Dia 5 • Sex 18/12 — O que trazer",
-          "message": "Hoje tem Festival das Brincadeiras / Brawl Stars! Enviar roupa de banho ou que possa molhar, toalha, chinelo, troca de roupa seca e protetor solar.",
-          "createdAt": "2026-12-04T12:00:00.000Z"
+          "message": "Hoje tem Guerra de Balão de Água, Fortnite Aquático e Futebol de Sabão! Enviar roupa de banho ou que possa molhar, toalha, chinelo, troca de roupa seca e protetor solar.",
+          "createdAt": "2026-12-13T22:25:00.000Z"
         }
       ],
       "children": [
@@ -587,7 +587,7 @@ export const DEFAULT_CONFIG = {
       "name": "Terras do Golf (14 a 18/12)",
       "dates": "14 a 18 de dezembro",
       "hours": "13h30 às 17h30",
-      "turmasInfo": "2 turmas: Turma A (4 a 6 anos) e Turma B (a partir de 7 anos) • 3 anos acompanhada",
+      "turmasInfo": "2 turmas: Turma 1 (4 a 6 anos) e Turma 2 (a partir de 7 anos)",
       "pricing": "Semana: R$ 180 • Diária: R$ 70",
       "teachers": "Tio André e Equipe",
       "artUrl": "/artes/terras-do-golf-14-18-dez.jpg",
@@ -956,7 +956,7 @@ export const DEFAULT_CONFIG = {
       "name": "Damha 3 (14 a 18/12)",
       "dates": "14 a 18 de dezembro",
       "hours": "13h30 às 17h30",
-      "turmasInfo": "2 turmas: Turma A (4 a 6 anos) e Turma B (a partir de 7 anos) • 3 anos acompanhada",
+      "turmasInfo": "2 turmas: Turma 1 (4 a 6 anos) e Turma 2 (a partir de 7 anos) • 3 anos acompanhada",
       "pricing": "Semana: R$ 180 • Diária: R$ 70",
       "teachers": "Tio André e Equipe",
       "artUrl": "/artes/damha-3-14-18-dez.jpg",
@@ -974,14 +974,15 @@ export const DEFAULT_CONFIG = {
         {
           "id": "dia-1",
           "dateLabel": "Dia 1 • Seg 14/12",
-          "t1Title": "Circuitos e Movimento",
-          "t1Desc": "Percursos lúdicos com cones, bambolês, chão é lava, equilíbrio e pequenos obstáculos",
-          "t2Title": "Tower of Hell",
-          "t2Desc": "Circuito radical de parkour, equilíbrio, saltos e travessia de obstáculos seguros em equipe",
+          "t1Title": "Futebol de Sabão",
+          "t1Desc": "Escorrega, chutes ao gol, corridinhas e diversão com água",
+          "t2Title": "Futebol de Sabão",
+          "t2Desc": "Desafios, jogos e competição",
           "checklist": [
-            "Garrafinha de água",
-            "Tênis confortável",
-            "Lanche coletivo"
+            "Roupa de banho / troca extra",
+            "Toalha",
+            "Chinelo",
+            "Protetor solar"
           ],
           "workshop": "Escultura com jornal e cola"
         },
@@ -989,9 +990,9 @@ export const DEFAULT_CONFIG = {
           "id": "dia-2",
           "dateLabel": "Dia 2 • Ter 15/12",
           "t1Title": "Caça ao Tesouro",
-          "t1Desc": "Exploração com pistas coloridas, busca de objetos escondidos, bandeirinhas e minidesafios",
+          "t1Desc": "Pistas coloridas, busca de objetos, bandeirinhas e minidesafios",
           "t2Title": "Conquista do Território",
-          "t2Desc": "Jogos estratégicos ao ar livre com bandeirinha, queimada e desafios em equipe",
+          "t2Desc": "Bandeirinha, queimada e desafios",
           "checklist": [
             "Garrafinha de água",
             "Protetor solar",
@@ -1002,15 +1003,14 @@ export const DEFAULT_CONFIG = {
         {
           "id": "dia-3",
           "dateLabel": "Dia 3 • Qua 16/12",
-          "t1Title": "Futebol de Sabão",
-          "t1Desc": "Muita diversão no campo inflável com escorregador, chutes ao gol e brincadeiras com água",
-          "t2Title": "Futebol de Sabão",
-          "t2Desc": "Muita diversão no campo inflável com escorregador, chutes ao gol e brincadeiras com água",
+          "t1Title": "Circuitos e Movimento",
+          "t1Desc": "Cones, bambolês, chão é lava, equilíbrio e pequenos obstáculos",
+          "t2Title": "Tower of Hell",
+          "t2Desc": "Parkour e obstáculos",
           "checklist": [
-            "Roupa de banho / troca extra",
-            "Toalha",
-            "Chinelo",
-            "Protetor solar"
+            "Garrafinha de água",
+            "Tênis confortável",
+            "Lanche coletivo"
           ],
           "workshop": "Pulseirinhas"
         },
@@ -1018,9 +1018,9 @@ export const DEFAULT_CONFIG = {
           "id": "dia-4",
           "dateLabel": "Dia 4 • Qui 17/12",
           "t1Title": "Mini Olimpíadas",
-          "t1Desc": "Corridas curtas, arremessos, circuito com bola e brincadeiras cooperativas em equipe",
+          "t1Desc": "Corridas curtas, arremessos, circuito com bola e desafios em equipe",
           "t2Title": "Copa dos Games",
-          "t2Desc": "Minitorneios animados de futebol, vôlei e desafios esportivos em equipe",
+          "t2Desc": "Futebol, vôlei e minitorneios",
           "checklist": [
             "Tênis fechado",
             "Garrafinha de água",
@@ -1032,9 +1032,9 @@ export const DEFAULT_CONFIG = {
           "id": "dia-5",
           "dateLabel": "Dia 5 • Sex 18/12",
           "t1Title": "Festival das Brincadeiras",
-          "t1Desc": "Brincadeiras musicais, dança, estátua, caça às cores e gincanas cooperativas",
+          "t1Desc": "Dança, estátua, caça às cores e gincanas cooperativas",
           "t2Title": "Brawl Stars",
-          "t2Desc": "Batalha recreativa com Nerf aquática, alvos e minibrincadeiras refrescantes com água",
+          "t2Desc": "Nerf aquática e minibrincadeiras com água",
           "checklist": [
             "Troca de roupa e toalha",
             "Chinelo",
@@ -1047,38 +1047,38 @@ export const DEFAULT_CONFIG = {
         {
           "id": "aviso-damha-3-geral",
           "title": "📌 Informações Gerais — Damha 3 (14 a 18/12)",
-          "message": "Todos os dias: enviar garrafinha de água identificada, lanche para compartilhar e protetor solar já aplicado antes de sair de casa.",
-          "createdAt": "2026-12-04T12:00:00.000Z"
+          "message": "Todos os dias: enviar garrafinha de água identificada, lanche coletivo para compartilhar e protetor solar já aplicado antes de sair de casa. Crianças de 3 anos participam acompanhadas de um responsável.",
+          "createdAt": "2026-12-13T22:25:00.000Z"
         },
         {
           "id": "aviso-damha-3-dia-1",
           "title": "🎒 Dia 1 • Seg 14/12 — O que trazer",
-          "message": "Hoje tem Circuitos e Movimento / Tower of Hell! Vir com tênis fechado confortável e roupa leve. Não esquecer a garrafinha de água e o lanche coletivo.",
-          "createdAt": "2026-12-04T12:00:00.000Z"
+          "message": "Hoje tem Futebol de Sabão! Enviar roupa de banho ou que possa molhar, toalha, chinelo, troca de roupa seca e protetor solar.",
+          "createdAt": "2026-12-13T22:25:00.000Z"
         },
         {
           "id": "aviso-damha-3-dia-2",
           "title": "🎒 Dia 2 • Ter 15/12 — O que trazer",
           "message": "Hoje tem Caça ao Tesouro / Conquista do Território! Enviar tênis confortável, boné ou viseira, protetor solar e garrafinha de água identificada.",
-          "createdAt": "2026-12-04T12:00:00.000Z"
+          "createdAt": "2026-12-13T22:25:00.000Z"
         },
         {
           "id": "aviso-damha-3-dia-3",
           "title": "🎒 Dia 3 • Qua 16/12 — O que trazer",
-          "message": "Hoje tem Futebol de Sabão! Enviar roupa de banho ou que possa molhar, toalha, chinelo, troca de roupa seca e protetor solar.",
-          "createdAt": "2026-12-04T12:00:00.000Z"
+          "message": "Hoje tem Circuitos e Movimento / Tower of Hell! Vir com tênis fechado confortável e roupa leve. Não esquecer a garrafinha de água e o lanche coletivo.",
+          "createdAt": "2026-12-13T22:25:00.000Z"
         },
         {
           "id": "aviso-damha-3-dia-4",
           "title": "🎒 Dia 4 • Qui 17/12 — O que trazer",
           "message": "Hoje tem Mini Olimpíadas / Copa dos Games! Vir com tênis fechado confortável e roupa leve. Não esquecer a garrafinha de água e o lanche coletivo.",
-          "createdAt": "2026-12-04T12:00:00.000Z"
+          "createdAt": "2026-12-13T22:25:00.000Z"
         },
         {
           "id": "aviso-damha-3-dia-5",
           "title": "🎒 Dia 5 • Sex 18/12 — O que trazer",
-          "message": "Hoje tem Festival das Brincadeiras / Brawl Stars! Enviar roupa de banho ou que possa molhar, toalha, chinelo, troca de roupa seca e protetor solar.",
-          "createdAt": "2026-12-04T12:00:00.000Z"
+          "message": "Hoje tem Festival das Brincadeiras / Brawl Stars! Enviar roupa que possa molhar, toalha, chinelo, troca de roupa seca e protetor solar.",
+          "createdAt": "2026-12-13T22:25:00.000Z"
         }
       ],
       "children": [
@@ -1416,8 +1416,8 @@ export const DEFAULT_CONFIG = {
       "name": "Villas Damha (14 a 18/12)",
       "dates": "14 a 18 de dezembro",
       "hours": "13h30 às 17h30",
-      "turmasInfo": "2 turmas: Turma A (até 6 anos) e Turma B (a partir de 7 anos)",
-      "pricing": "Semana: R$ 180 • Diária: R$ 70",
+      "turmasInfo": "2 turmas: Turma 1 (4, 5 e 6 anos) e Turma 2 (a partir de 7 anos) • 3 anos acompanhada",
+      "pricing": "Semana: R$ 180 • 2 irmãos: R$ 320",
       "teachers": "Tio André e Equipe",
       "artUrl": "/artes/villas-damha-14-18-dez.jpg",
       "familyPassword": "VILLAS26",
@@ -1425,80 +1425,84 @@ export const DEFAULT_CONFIG = {
       "showChildrenToFamilies": true,
       "workshops": [
         "Escultura com jornal e cola",
-        "Pintura das esculturas",
-        "Pulseirinhas",
+        "Pintura da escultura",
         "Balangandã",
+        "Pulseirinha",
         "Massinha caseira"
       ],
       "schedule": [
         {
           "id": "dia-1",
           "dateLabel": "Dia 1 • Seg 14/12",
-          "t1Title": "Circuitos e Movimento",
-          "t1Desc": "Percursos lúdicos com cones, bambolês, chão é lava, equilíbrio e pequenos obstáculos",
+          "t1Title": "Tower of Hell",
+          "t1Desc": "Parkour, obstáculos e chão é lava",
           "t2Title": "Tower of Hell",
-          "t2Desc": "Circuito radical de parkour, equilíbrio, saltos e travessia de obstáculos seguros em equipe",
+          "t2Desc": "Parkour, obstáculos e chão é lava",
           "checklist": [
-            "Garrafinha de água",
+            "Garrafinha de água identificada",
             "Tênis confortável",
-            "Lanche coletivo"
+            "Lanche individual"
           ],
           "workshop": "Escultura com jornal e cola"
         },
         {
           "id": "dia-2",
           "dateLabel": "Dia 2 • Ter 15/12",
-          "t1Title": "Caça ao Tesouro",
-          "t1Desc": "Exploração com pistas coloridas, busca de objetos escondidos, bandeirinhas e minidesafios",
+          "t1Title": "Conquista do Território",
+          "t1Desc": "Caça ao tesouro, bandeirinha e queimada",
           "t2Title": "Conquista do Território",
-          "t2Desc": "Jogos estratégicos ao ar livre com bandeirinha, queimada e desafios em equipe",
+          "t2Desc": "Caça ao tesouro, bandeirinha e queimada",
           "checklist": [
-            "Garrafinha de água",
+            "Garrafinha de água identificada",
             "Protetor solar",
-            "Boné"
+            "Boné",
+            "Lanche individual"
           ],
-          "workshop": "Pintura das esculturas"
+          "workshop": "Pintura da escultura"
         },
         {
           "id": "dia-3",
           "dateLabel": "Dia 3 • Qua 16/12",
-          "t1Title": "Mini Olimpíadas",
-          "t1Desc": "Corridas curtas, arremessos, circuito com bola e brincadeiras cooperativas em equipe",
-          "t2Title": "Copa dos Games",
-          "t2Desc": "Minitorneios animados de futebol, vôlei e desafios esportivos em equipe",
-          "checklist": [
-            "Tênis fechado",
-            "Garrafinha de água",
-            "Lanche coletivo"
-          ],
-          "workshop": "Pulseirinhas"
-        },
-        {
-          "id": "dia-4",
-          "dateLabel": "Dia 4 • Qui 17/12",
-          "t1Title": "Futebol de Sabão",
-          "t1Desc": "Muita diversão no campo inflável com escorregador, chutes ao gol e brincadeiras com água",
-          "t2Title": "Futebol de Sabão",
-          "t2Desc": "Muita diversão no campo inflável com escorregador, chutes ao gol e brincadeiras com água",
+          "t1Title": "Stumble Guys",
+          "t1Desc": "Futebol de sabão, sol e diversão",
+          "t2Title": "Stumble Guys",
+          "t2Desc": "Futebol de sabão, sol e diversão",
           "checklist": [
             "Roupa de banho / troca extra",
             "Toalha",
             "Chinelo",
-            "Protetor solar"
+            "Protetor solar",
+            "Lanche individual"
           ],
           "workshop": "Balangandã"
         },
         {
+          "id": "dia-4",
+          "dateLabel": "Dia 4 • Qui 17/12",
+          "t1Title": "Copa dos Games",
+          "t1Desc": "Futebol e vôlei",
+          "t2Title": "Copa dos Games",
+          "t2Desc": "Futebol e vôlei",
+          "checklist": [
+            "Tênis fechado",
+            "Garrafinha de água identificada",
+            "Lanche individual"
+          ],
+          "workshop": "Pulseirinha"
+        },
+        {
           "id": "dia-5",
           "dateLabel": "Dia 5 • Sex 18/12",
-          "t1Title": "Festival das Brincadeiras",
-          "t1Desc": "Brincadeiras musicais, dança, estátua, caça às cores e gincanas cooperativas",
+          "t1Title": "Brawl Stars",
+          "t1Desc": "Nerf aquática e mini brincadeiras com água",
           "t2Title": "Brawl Stars",
-          "t2Desc": "Batalha recreativa com Nerf aquática, alvos e minibrincadeiras refrescantes com água",
+          "t2Desc": "Nerf aquática e mini brincadeiras com água",
           "checklist": [
-            "Troca de roupa e toalha",
+            "Roupa que possa molhar",
+            "Toalha e troca de roupa",
             "Chinelo",
-            "Protetor solar"
+            "Protetor solar",
+            "Lanche individual"
           ],
           "workshop": "Massinha caseira"
         }
@@ -1507,38 +1511,38 @@ export const DEFAULT_CONFIG = {
         {
           "id": "aviso-villas-damha-geral",
           "title": "📌 Informações Gerais — Villas Damha (14 a 18/12)",
-          "message": "Todos os dias: enviar garrafinha de água identificada, lanche para compartilhar e protetor solar já aplicado antes de sair de casa.",
-          "createdAt": "2026-12-04T12:00:00.000Z"
+          "message": "Todos os dias: enviar garrafinha de água identificada, lanche individual e protetor solar já aplicado antes de sair de casa. Crianças de 3 anos participam acompanhadas de um responsável.",
+          "createdAt": "2026-12-13T23:15:00.000Z"
         },
         {
           "id": "aviso-villas-damha-dia-1",
           "title": "🎒 Dia 1 • Seg 14/12 — O que trazer",
-          "message": "Hoje tem Circuitos e Movimento / Tower of Hell! Vir com tênis fechado confortável e roupa leve. Não esquecer a garrafinha de água e o lanche coletivo.",
-          "createdAt": "2026-12-04T12:00:00.000Z"
+          "message": "Hoje tem Tower of Hell! Vir com tênis fechado confortável e roupa leve. Não esquecer a garrafinha de água e o lanche individual.",
+          "createdAt": "2026-12-13T23:15:00.000Z"
         },
         {
           "id": "aviso-villas-damha-dia-2",
           "title": "🎒 Dia 2 • Ter 15/12 — O que trazer",
-          "message": "Hoje tem Caça ao Tesouro / Conquista do Território! Enviar tênis confortável, boné ou viseira, protetor solar e garrafinha de água identificada.",
-          "createdAt": "2026-12-04T12:00:00.000Z"
+          "message": "Hoje tem Conquista do Território! Enviar tênis confortável, boné ou viseira, protetor solar, garrafinha de água identificada e lanche individual.",
+          "createdAt": "2026-12-13T23:15:00.000Z"
         },
         {
           "id": "aviso-villas-damha-dia-3",
           "title": "🎒 Dia 3 • Qua 16/12 — O que trazer",
-          "message": "Hoje tem Mini Olimpíadas / Copa dos Games! Vir com tênis fechado confortável e roupa leve. Não esquecer a garrafinha de água e o lanche coletivo.",
-          "createdAt": "2026-12-04T12:00:00.000Z"
+          "message": "Hoje tem Stumble Guys (Futebol de Sabão)! Enviar roupa de banho ou que possa molhar, toalha, chinelo, troca de roupa seca, protetor solar e lanche individual.",
+          "createdAt": "2026-12-13T23:15:00.000Z"
         },
         {
           "id": "aviso-villas-damha-dia-4",
           "title": "🎒 Dia 4 • Qui 17/12 — O que trazer",
-          "message": "Hoje tem Futebol de Sabão! Enviar roupa de banho ou que possa molhar, toalha, chinelo, troca de roupa seca e protetor solar.",
-          "createdAt": "2026-12-04T12:00:00.000Z"
+          "message": "Hoje tem Copa dos Games! Vir com tênis fechado confortável e roupa leve. Não esquecer a garrafinha de água e o lanche individual.",
+          "createdAt": "2026-12-13T23:15:00.000Z"
         },
         {
           "id": "aviso-villas-damha-dia-5",
           "title": "🎒 Dia 5 • Sex 18/12 — O que trazer",
-          "message": "Hoje tem Festival das Brincadeiras / Brawl Stars! Enviar roupa de banho ou que possa molhar, toalha, chinelo, troca de roupa seca e protetor solar.",
-          "createdAt": "2026-12-04T12:00:00.000Z"
+          "message": "Hoje tem Brawl Stars! Enviar roupa que possa molhar, toalha, chinelo, troca de roupa seca, protetor solar e lanche individual.",
+          "createdAt": "2026-12-13T23:15:00.000Z"
         }
       ],
       "children": [
@@ -2102,8 +2106,22 @@ export const DEFAULT_CONFIG = {
         {
           "id": "dia-1",
           "dateLabel": "Dia 1 • Seg 14/12",
+          "t1Title": "Tower of Hell",
+          "t1Desc": "Parkour e obstáculos",
+          "t2Title": "",
+          "t2Desc": "",
+          "checklist": [
+            "Garrafinha de água identificada",
+            "Tênis fechado confortável",
+            "Lanche coletivo"
+          ],
+          "workshop": "Escultura com jornal e cola"
+        },
+        {
+          "id": "dia-2",
+          "dateLabel": "Dia 2 • Ter 15/12",
           "t1Title": "Futebol de Sabão",
-          "t1Desc": "Desafios, jogos e competição no campo inflável com escorregador e água",
+          "t1Desc": "Desafios, jogos e competição",
           "t2Title": "",
           "t2Desc": "",
           "checklist": [
@@ -2112,27 +2130,13 @@ export const DEFAULT_CONFIG = {
             "Chinelo",
             "Protetor solar"
           ],
-          "workshop": "Escultura com jornal e cola"
-        },
-        {
-          "id": "dia-2",
-          "dateLabel": "Dia 2 • Ter 15/12",
-          "t1Title": "Tower of Hell",
-          "t1Desc": "Parkour, equilíbrio e obstáculos seguros em equipe",
-          "t2Title": "",
-          "t2Desc": "",
-          "checklist": [
-            "Garrafinha de água",
-            "Tênis confortável",
-            "Lanche coletivo"
-          ],
           "workshop": "Pintura das esculturas"
         },
         {
           "id": "dia-3",
           "dateLabel": "Dia 3 • Qua 16/12",
           "t1Title": "Conquista do Território",
-          "t1Desc": "Bandeirinha, queimada e desafios ao ar livre",
+          "t1Desc": "Bandeirinha, queimada e desafios",
           "t2Title": "",
           "t2Desc": "",
           "checklist": [
@@ -2146,7 +2150,7 @@ export const DEFAULT_CONFIG = {
           "id": "dia-4",
           "dateLabel": "Dia 4 • Qui 17/12",
           "t1Title": "Copa dos Games",
-          "t1Desc": "Futebol, vôlei e minitorneios em equipe",
+          "t1Desc": "Futebol, vôlei e minitorneios",
           "t2Title": "",
           "t2Desc": "",
           "checklist": [
@@ -2160,7 +2164,7 @@ export const DEFAULT_CONFIG = {
           "id": "dia-5",
           "dateLabel": "Dia 5 • Sex 18/12",
           "t1Title": "Brawl Stars",
-          "t1Desc": "Nerf aquática e minibrincadeiras refrescantes com água",
+          "t1Desc": "Nerf aquática e minibrincadeiras com água",
           "t2Title": "",
           "t2Desc": "",
           "checklist": [
@@ -2177,37 +2181,37 @@ export const DEFAULT_CONFIG = {
           "id": "aviso-acqua-verano-geral",
           "title": "📌 Informações Gerais — Acqua Verano (14 a 18/12)",
           "message": "Turma única (a partir de 4 anos). Todos os dias: enviar garrafinha de água identificada, lanche coletivo para compartilhar e protetor solar já aplicado antes de sair de casa.",
-          "createdAt": "2026-12-11T12:00:00.000Z"
+          "createdAt": "2026-12-13T22:25:00.000Z"
         },
         {
           "id": "aviso-acqua-verano-dia-1",
           "title": "🎒 Dia 1 • Seg 14/12 — O que trazer",
-          "message": "Hoje tem Futebol de Sabão! Enviar roupa de banho ou que possa molhar, toalha, chinelo, troca de roupa seca e protetor solar.",
-          "createdAt": "2026-12-11T12:00:00.000Z"
+          "message": "Hoje tem Tower of Hell! Vir com tênis fechado confortável e roupa leve. Não esquecer a garrafinha de água e o lanche coletivo.",
+          "createdAt": "2026-12-13T22:25:00.000Z"
         },
         {
           "id": "aviso-acqua-verano-dia-2",
           "title": "🎒 Dia 2 • Ter 15/12 — O que trazer",
-          "message": "Hoje tem Tower of Hell! Vir com tênis fechado confortável e roupa leve. Não esquecer a garrafinha de água e o lanche coletivo.",
-          "createdAt": "2026-12-11T12:00:00.000Z"
+          "message": "Hoje tem Futebol de Sabão! Enviar roupa de banho ou que possa molhar, toalha, chinelo, troca de roupa seca e protetor solar.",
+          "createdAt": "2026-12-13T22:25:00.000Z"
         },
         {
           "id": "aviso-acqua-verano-dia-3",
           "title": "🎒 Dia 3 • Qua 16/12 — O que trazer",
           "message": "Hoje tem Conquista do Território! Enviar tênis confortável, boné ou viseira, protetor solar e garrafinha de água identificada.",
-          "createdAt": "2026-12-11T12:00:00.000Z"
+          "createdAt": "2026-12-13T22:25:00.000Z"
         },
         {
           "id": "aviso-acqua-verano-dia-4",
           "title": "🎒 Dia 4 • Qui 17/12 — O que trazer",
           "message": "Hoje tem Copa dos Games! Vir com tênis fechado confortável e roupa leve. Não esquecer a garrafinha de água e o lanche coletivo.",
-          "createdAt": "2026-12-11T12:00:00.000Z"
+          "createdAt": "2026-12-13T22:25:00.000Z"
         },
         {
           "id": "aviso-acqua-verano-dia-5",
           "title": "🎒 Dia 5 • Sex 18/12 — O que trazer",
           "message": "Hoje tem Brawl Stars! Enviar roupa que possa molhar, toalha, chinelo, troca de roupa seca e protetor solar.",
-          "createdAt": "2026-12-11T12:00:00.000Z"
+          "createdAt": "2026-12-13T22:25:00.000Z"
         }
       ],
       "children": [
@@ -2485,15 +2489,14 @@ export const DEFAULT_CONFIG = {
         {
           "id": "dia-1",
           "dateLabel": "Dia 1 • Seg 14/12",
-          "t1Title": "Futebol de Sabão",
-          "t1Desc": "Desafios, jogos e competição no campo inflável com escorregador e água",
+          "t1Title": "Copa dos Games",
+          "t1Desc": "Futebol, vôlei e minitorneios",
           "t2Title": "",
           "t2Desc": "",
           "checklist": [
-            "Roupa de banho / troca extra",
-            "Toalha",
-            "Chinelo",
-            "Protetor solar"
+            "Tênis fechado",
+            "Garrafinha de água",
+            "Lanche coletivo"
           ],
           "workshop": "Escultura com jornal e cola"
         },
@@ -2501,7 +2504,7 @@ export const DEFAULT_CONFIG = {
           "id": "dia-2",
           "dateLabel": "Dia 2 • Ter 15/12",
           "t1Title": "Tower of Hell",
-          "t1Desc": "Parkour, equilíbrio e obstáculos seguros em equipe",
+          "t1Desc": "Parkour e obstáculos",
           "t2Title": "",
           "t2Desc": "",
           "checklist": [
@@ -2515,7 +2518,7 @@ export const DEFAULT_CONFIG = {
           "id": "dia-3",
           "dateLabel": "Dia 3 • Qua 16/12",
           "t1Title": "Conquista do Território",
-          "t1Desc": "Bandeirinha, queimada e desafios ao ar livre",
+          "t1Desc": "Bandeirinha, queimada e desafios",
           "t2Title": "",
           "t2Desc": "",
           "checklist": [
@@ -2528,14 +2531,15 @@ export const DEFAULT_CONFIG = {
         {
           "id": "dia-4",
           "dateLabel": "Dia 4 • Qui 17/12",
-          "t1Title": "Copa dos Games",
-          "t1Desc": "Futebol, vôlei e minitorneios em equipe",
+          "t1Title": "Futebol de Sabão",
+          "t1Desc": "Desafios, jogos e competição",
           "t2Title": "",
           "t2Desc": "",
           "checklist": [
-            "Tênis fechado",
-            "Garrafinha de água",
-            "Lanche coletivo"
+            "Roupa de banho / troca extra",
+            "Toalha",
+            "Chinelo",
+            "Protetor solar"
           ],
           "workshop": "Balangandã"
         },
@@ -2543,7 +2547,7 @@ export const DEFAULT_CONFIG = {
           "id": "dia-5",
           "dateLabel": "Dia 5 • Sex 18/12",
           "t1Title": "Brawl Stars",
-          "t1Desc": "Nerf aquática e minibrincadeiras refrescantes com água",
+          "t1Desc": "Nerf aquática e minibrincadeiras com água",
           "t2Title": "",
           "t2Desc": "",
           "checklist": [
@@ -2560,37 +2564,37 @@ export const DEFAULT_CONFIG = {
           "id": "aviso-setvillage-2-geral",
           "title": "📌 Informações Gerais — Setvillage 2 (14 a 18/12)",
           "message": "Turma única (a partir de 4 anos). Todos os dias: enviar garrafinha de água identificada, lanche coletivo para compartilhar e protetor solar já aplicado antes de sair de casa.",
-          "createdAt": "2026-12-11T12:00:00.000Z"
+          "createdAt": "2026-12-13T22:25:00.000Z"
         },
         {
           "id": "aviso-setvillage-2-dia-1",
           "title": "🎒 Dia 1 • Seg 14/12 — O que trazer",
-          "message": "Hoje tem Futebol de Sabão! Enviar roupa de banho ou que possa molhar, toalha, chinelo, troca de roupa seca e protetor solar.",
-          "createdAt": "2026-12-11T12:00:00.000Z"
+          "message": "Hoje tem Copa dos Games! Vir com tênis fechado confortável e roupa leve. Não esquecer a garrafinha de água e o lanche coletivo.",
+          "createdAt": "2026-12-13T22:25:00.000Z"
         },
         {
           "id": "aviso-setvillage-2-dia-2",
           "title": "🎒 Dia 2 • Ter 15/12 — O que trazer",
           "message": "Hoje tem Tower of Hell! Vir com tênis fechado confortável e roupa leve. Não esquecer a garrafinha de água e o lanche coletivo.",
-          "createdAt": "2026-12-11T12:00:00.000Z"
+          "createdAt": "2026-12-13T22:25:00.000Z"
         },
         {
           "id": "aviso-setvillage-2-dia-3",
           "title": "🎒 Dia 3 • Qua 16/12 — O que trazer",
           "message": "Hoje tem Conquista do Território! Enviar tênis confortável, boné ou viseira, protetor solar e garrafinha de água identificada.",
-          "createdAt": "2026-12-11T12:00:00.000Z"
+          "createdAt": "2026-12-13T22:25:00.000Z"
         },
         {
           "id": "aviso-setvillage-2-dia-4",
           "title": "🎒 Dia 4 • Qui 17/12 — O que trazer",
-          "message": "Hoje tem Copa dos Games! Vir com tênis fechado confortável e roupa leve. Não esquecer a garrafinha de água e o lanche coletivo.",
-          "createdAt": "2026-12-11T12:00:00.000Z"
+          "message": "Hoje tem Futebol de Sabão! Enviar roupa de banho ou que possa molhar, toalha, chinelo, troca de roupa seca e protetor solar.",
+          "createdAt": "2026-12-13T22:25:00.000Z"
         },
         {
           "id": "aviso-setvillage-2-dia-5",
           "title": "🎒 Dia 5 • Sex 18/12 — O que trazer",
           "message": "Hoje tem Brawl Stars! Enviar roupa que possa molhar, toalha, chinelo, troca de roupa seca e protetor solar.",
-          "createdAt": "2026-12-11T12:00:00.000Z"
+          "createdAt": "2026-12-13T22:25:00.000Z"
         }
       ],
       "children": [
@@ -2811,8 +2815,8 @@ export const DEFAULT_CONFIG = {
       "name": "Grand Village (14 a 18/12)",
       "dates": "14 a 18 de dezembro",
       "hours": "13h30 às 17h30",
-      "turmasInfo": "2 turmas: Turma A (4, 5 e 6 anos) e Turma B (a partir de 7 anos) • 3 anos acompanhada",
-      "pricing": "Semana: R$ 180 • 2 irmãos: R$ 320",
+      "turmasInfo": "2 turmas divididas por faixa etária (a partir de 3 anos)",
+      "pricing": "Semana: R$ 180",
       "teachers": "Tio André e Equipe",
       "artUrl": "/artes/grand-village-14-18-dez.jpg",
       "familyPassword": "GRAND26",
