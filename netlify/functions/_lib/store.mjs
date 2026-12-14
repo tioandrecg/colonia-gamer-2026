@@ -1,7 +1,7 @@
 import { getStore } from "@netlify/blobs";
 
 const STORE_NAME = "colonia-ferias-2026-v2";
-const CONFIG_KEY = "app-config-v11";
+const CONFIG_KEY = "app-config-v13";
 const PHOTOS_INDEX_KEY = "photos-index-v2";
 
 export const DEFAULT_CONFIG = {
@@ -19,7 +19,7 @@ export const DEFAULT_CONFIG = {
       "hours": "13h30 às 17h30",
       "turmasInfo": "Turma única – a partir de 4 anos (3 anos acompanhada)",
       "pricing": "Semana: R$ 180 • Diária: R$ 70",
-      "teachers": "Tio André e Equipe",
+      "teachers": "Larissa Rocha",
       "artUrl": "/artes/square-07-11-dez.jpg",
       "familyPassword": "SQUARE26",
       "teacherPassword": "PROFSQUARE26",
@@ -350,7 +350,7 @@ export const DEFAULT_CONFIG = {
       "hours": "13h30 às 17h30",
       "turmasInfo": "Turma única – a partir de 4 anos (3 anos acompanhada)",
       "pricing": "Semana: R$ 180 • Diária: R$ 70",
-      "teachers": "Tio André e Equipe",
+      "teachers": "Larissa Rocha",
       "artUrl": "/artes/square-14-18-dez.jpg",
       "familyPassword": "SQUARE1426",
       "teacherPassword": "PROFSQUARE1426",
@@ -476,6 +476,19 @@ export const DEFAULT_CONFIG = {
       "children": [
         {
           "id": "sq14-1",
+          "name": "Benjamin comin Resende",
+          "age": "6 anos",
+          "paid": false,
+          "responsible": "Marina comin Resende",
+          "phone": "WhatsApp: 67996040272 | Emergência: 67999172025",
+          "authorizedPickup": "Sonia 67992194890",
+          "medications": "",
+          "allergies": "Nao",
+          "restrictions": "",
+          "notes": "Participação: Diária — 14/12/2026 • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
+        },
+        {
+          "id": "sq14-2",
           "name": "Catarina Damiani",
           "age": "3 anos",
           "paid": false,
@@ -488,7 +501,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Diárias 09, 10 e 11/12 — pagas. Semana completa de 14 a 18/12 — pendente. • Semanas: Semana 2 — 07/12 a 11/12, Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Não autorizo"
         },
         {
-          "id": "sq14-2",
+          "id": "sq14-3",
           "name": "Catarina Silveira Becegato",
           "age": "8 anos",
           "paid": true,
@@ -501,7 +514,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 2 — 07/12 a 11/12, Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "sq14-3",
+          "id": "sq14-4",
           "name": "Clara Zambrim Volci",
           "age": "11 anos",
           "paid": true,
@@ -514,7 +527,20 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "sq14-4",
+          "id": "sq14-5",
+          "name": "Heitor Roth Yachel",
+          "age": "5 anos",
+          "paid": false,
+          "responsible": "Monik Schimidt Roth",
+          "phone": "WhatsApp: 67991068757 | Emergência: Eduardo 67999019416",
+          "authorizedPickup": "Eduardo Yachel Braga",
+          "medications": "",
+          "allergies": "Nenhuma",
+          "restrictions": "",
+          "notes": "Participação: Diária — 14/12/2026 • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Ele adora estar na liderança e ter espaço de fala"
+        },
+        {
+          "id": "sq14-6",
           "name": "João Felipe de Souza Haas",
           "age": "7 anos",
           "paid": true,
@@ -527,7 +553,20 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 2 — 07/12 a 11/12, Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "sq14-5",
+          "id": "sq14-7",
+          "name": "Luiz Henrique Viana de Almeida",
+          "age": "5 anos",
+          "paid": false,
+          "responsible": "Jacira de Almeida",
+          "phone": "WhatsApp: 67 9263-1960 | Emergência: Nathalia 67992133544",
+          "authorizedPickup": "Jacira ou Luiz Carvalho 992649920",
+          "medications": "",
+          "allergies": "Não",
+          "restrictions": "",
+          "notes": "Participação: Diária — 14/12/2026 • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Dar atenção para que ele possa se sentir seguro."
+        },
+        {
+          "id": "sq14-8",
           "name": "Luísa Bagatini",
           "age": "8 anos",
           "paid": true,
@@ -540,7 +579,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 2 — 07/12 a 11/12, Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "sq14-6",
+          "id": "sq14-9",
           "name": "Maria Eduarda Candeloro",
           "age": "11 anos",
           "paid": true,
@@ -553,7 +592,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 2 — 07/12 a 11/12, Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Não autorizo"
         },
         {
-          "id": "sq14-7",
+          "id": "sq14-10",
           "name": "Maria Elvira Albieri Loureiro",
           "age": "6 anos",
           "paid": true,
@@ -566,7 +605,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 2 — 07/12 a 11/12, Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "sq14-8",
+          "id": "sq14-11",
           "name": "Rafaela Bagatini",
           "age": "9 anos",
           "paid": true,
@@ -589,7 +628,7 @@ export const DEFAULT_CONFIG = {
       "hours": "13h30 às 17h30",
       "turmasInfo": "2 turmas: Turma 1 (4 a 6 anos) e Turma 2 (a partir de 7 anos)",
       "pricing": "Semana: R$ 180 • Diária: R$ 70",
-      "teachers": "Tio André e Equipe",
+      "teachers": "Turma A (até 6 anos): Luany e Luana | Turma B (7+ anos): Yuri",
       "artUrl": "/artes/terras-do-golf-14-18-dez.jpg",
       "familyPassword": "GOLF26",
       "teacherPassword": "PROFGOLF26",
@@ -860,7 +899,7 @@ export const DEFAULT_CONFIG = {
           "id": "golf-12",
           "name": "Mateus Oliveira Braga de Souza",
           "age": "3 anos",
-          "paid": false,
+          "paid": true,
           "responsible": "Lara Regina Cerantola de Oliveira",
           "phone": "WhatsApp: 67981248241 | Emergência: 6799865-8241",
           "authorizedPickup": "67 981248241",
@@ -932,20 +971,7 @@ export const DEFAULT_CONFIG = {
           "medications": "",
           "allergies": "Nenhuma",
           "restrictions": "",
-          "notes": "Participação: Diária — 14/12/2026 • Semanas: Semana 1 — 30/11 a 04/12, Semana 2 — 07/12 a 11/12, Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
-        },
-        {
-          "id": "golf-18",
-          "name": "Vinicius couro rezande",
-          "age": "4 anos",
-          "paid": false,
-          "responsible": "letania coutinho",
-          "phone": "WhatsApp: 067-984166000 | Emergência: 67 984178888",
-          "authorizedPickup": "Letania",
-          "medications": "",
-          "allergies": "Não",
-          "restrictions": "",
-          "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Motivação"
+          "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 1 — 30/11 a 04/12, Semana 2 — 07/12 a 11/12, Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         }
       ],
       "attendance": {},
@@ -958,7 +984,7 @@ export const DEFAULT_CONFIG = {
       "hours": "13h30 às 17h30",
       "turmasInfo": "2 turmas: Turma 1 (4 a 6 anos) e Turma 2 (a partir de 7 anos) • 3 anos acompanhada",
       "pricing": "Semana: R$ 180 • Diária: R$ 70",
-      "teachers": "Tio André e Equipe",
+      "teachers": "Turma A (até 6 anos): Silvia e Amanda | Turma B (7+ anos): Mayara Lima e Bruno",
       "artUrl": "/artes/damha-3-14-18-dez.jpg",
       "familyPassword": "DAMHA326",
       "teacherPassword": "PROFDAMHA326",
@@ -1084,9 +1110,35 @@ export const DEFAULT_CONFIG = {
       "children": [
         {
           "id": "damha3-1",
+          "name": "Alice De Carli",
+          "age": "8 anos",
+          "paid": true,
+          "responsible": "Melina Theobald",
+          "phone": "WhatsApp: 67981544040 | Emergência: (67)981236797 pai",
+          "authorizedPickup": "Pai (67)981236786 / Mãe (67)981544040 / irmã ( Valentina)",
+          "medications": "",
+          "allergies": "Nenhuma",
+          "restrictions": "",
+          "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Não autorizo"
+        },
+        {
+          "id": "damha3-2",
+          "name": "Antonella Blema Cassanelli",
+          "age": "7 anos",
+          "paid": false,
+          "responsible": "Franciele Blema Cassanelli",
+          "phone": "WhatsApp: 67998061819 | Emergência: Jorge Cassanelli",
+          "authorizedPickup": "",
+          "medications": "",
+          "allergies": "Nenhuma",
+          "restrictions": "",
+          "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Conversando"
+        },
+        {
+          "id": "damha3-3",
           "name": "Antonia Mattiello",
           "age": "7 anos",
-          "paid": true,
+          "paid": false,
           "responsible": "Maria Antônia Brito",
           "phone": "WhatsApp: 67992855596 | Emergência: 67992855596",
           "authorizedPickup": "Isabella moraes 67992855596",
@@ -1096,7 +1148,33 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 2 — 07/12 a 11/12, Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Não"
         },
         {
-          "id": "damha3-2",
+          "id": "damha3-4",
+          "name": "Benjamin cordeiro ayoub",
+          "age": "9 anos",
+          "paid": false,
+          "responsible": "Fernanda sella cordeiro",
+          "phone": "WhatsApp: 67981807162 | Emergência: 67996673932",
+          "authorizedPickup": "",
+          "medications": "",
+          "allergies": "Nao",
+          "restrictions": "",
+          "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
+        },
+        {
+          "id": "damha3-5",
+          "name": "Felipe Ferreira Sperb Wanderley",
+          "age": "8 anos",
+          "paid": true,
+          "responsible": "Larissa Refatti Ferreira Wanderley",
+          "phone": "WhatsApp: 67 99985-5745 | Emergência: Pedro (pai) - (67) 98409-4302",
+          "authorizedPickup": "",
+          "medications": "",
+          "allergies": "Nenhuma",
+          "restrictions": "",
+          "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
+        },
+        {
+          "id": "damha3-6",
           "name": "Gabriela Helena Asato Penteado",
           "age": "7 anos",
           "paid": true,
@@ -1109,10 +1187,10 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Gosta de oficinas e brincadeiras com água"
         },
         {
-          "id": "damha3-3",
+          "id": "damha3-7",
           "name": "Gael Piovesan Farias",
           "age": "8 anos",
-          "paid": false,
+          "paid": true,
           "responsible": "Claudia Caroline Piovesan Farias",
           "phone": "WhatsApp: (67)99286-4902 | Emergência: Alexandre (67)99292-4878",
           "authorizedPickup": "",
@@ -1122,7 +1200,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Não autorizo"
         },
         {
-          "id": "damha3-4",
+          "id": "damha3-8",
           "name": "Giovanna V Oliveira",
           "age": "7 anos",
           "paid": true,
@@ -1135,7 +1213,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Que a professora no início fique perto. Pra ela se soltar."
         },
         {
-          "id": "damha3-5",
+          "id": "damha3-9",
           "name": "Jade Dias",
           "age": "11 anos",
           "paid": true,
@@ -1148,7 +1226,33 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "damha3-6",
+          "id": "damha3-10",
+          "name": "Joaquim cordeiro ayoub",
+          "age": "9 anos",
+          "paid": false,
+          "responsible": "Fernanda sella cordeiro",
+          "phone": "WhatsApp: 67981807162 | Emergência: 67996673932",
+          "authorizedPickup": "",
+          "medications": "",
+          "allergies": "Nao",
+          "restrictions": "",
+          "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
+        },
+        {
+          "id": "damha3-11",
+          "name": "Laura Fernandes Garcia",
+          "age": "5 anos",
+          "paid": true,
+          "responsible": "Luciana Vidal Fernandes Garcia",
+          "phone": "WhatsApp: 6799620-8676 | Emergência: 67996999296",
+          "authorizedPickup": "Luciana Vidal Fernandes Garcia 6799620-8676",
+          "medications": "",
+          "allergies": "Nenhuma",
+          "restrictions": "",
+          "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Podem chama la"
+        },
+        {
+          "id": "damha3-12",
           "name": "Laís Zucchi Nimer",
           "age": "5 anos",
           "paid": true,
@@ -1161,7 +1265,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Laís é uma criança tranquila e obediente"
         },
         {
-          "id": "damha3-7",
+          "id": "damha3-13",
           "name": "Lila Senarezi Carbone",
           "age": "5 anos",
           "paid": true,
@@ -1174,7 +1278,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Diária — 14/12/2026 • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "damha3-8",
+          "id": "damha3-14",
           "name": "Lucas Mesquita",
           "age": "8 anos",
           "paid": true,
@@ -1187,7 +1291,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "damha3-9",
+          "id": "damha3-15",
           "name": "Lucca veraldi",
           "age": "9 anos",
           "paid": true,
@@ -1200,7 +1304,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Ele interagi facilmente"
         },
         {
-          "id": "damha3-10",
+          "id": "damha3-16",
           "name": "Luísa Kohatsu",
           "age": "9 anos",
           "paid": true,
@@ -1213,7 +1317,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "damha3-11",
+          "id": "damha3-17",
           "name": "Luísa Mesquita",
           "age": "11 anos",
           "paid": true,
@@ -1226,7 +1330,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "damha3-12",
+          "id": "damha3-18",
           "name": "Maria Antônia Menezes Ferro",
           "age": "8 anos",
           "paid": true,
@@ -1239,7 +1343,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "damha3-13",
+          "id": "damha3-19",
           "name": "Maria Clara Iunes Monteiro",
           "age": "5 anos",
           "paid": true,
@@ -1252,10 +1356,10 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "damha3-14",
+          "id": "damha3-20",
           "name": "Maria Sofia Coppolla",
           "age": "5 anos",
-          "paid": false,
+          "paid": true,
           "responsible": "Mariana Coppolla",
           "phone": "WhatsApp: 67992925353 | Emergência: (67)98111-1188 (pai) Maurício",
           "authorizedPickup": "Maria de Miranda, Mariana Coppolla, Maurício Oliveira",
@@ -1265,7 +1369,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "damha3-15",
+          "id": "damha3-21",
           "name": "Maria Vitória Menezes Ferro",
           "age": "5 anos",
           "paid": true,
@@ -1278,7 +1382,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "damha3-16",
+          "id": "damha3-22",
           "name": "Martim Senarezi Carbone",
           "age": "8 anos",
           "paid": true,
@@ -1291,7 +1395,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Diária — 14/12/2026 • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "damha3-17",
+          "id": "damha3-23",
           "name": "Melissa Lefevre Veraldi",
           "age": "9 anos",
           "paid": true,
@@ -1304,7 +1408,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 2 — 07/12 a 11/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Ela se interna se chamar"
         },
         {
-          "id": "damha3-18",
+          "id": "damha3-24",
           "name": "Melissa Toyokawa Monteiro Tavares",
           "age": "5 anos",
           "paid": true,
@@ -1317,7 +1421,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "damha3-19",
+          "id": "damha3-25",
           "name": "Paola Rocha",
           "age": "9 anos",
           "paid": true,
@@ -1330,10 +1434,10 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "damha3-20",
+          "id": "damha3-26",
           "name": "Pedro Lelis Guedes",
           "age": "8 anos",
-          "paid": false,
+          "paid": true,
           "responsible": "Claudia Lelis Guedes",
           "phone": "WhatsApp: 67-99271-0545 | Emergência: 67-99282-0545",
           "authorizedPickup": "Bianca Rafaela - 67-98162-0104",
@@ -1343,10 +1447,10 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Pedro AMAAAA futebol…mas mostrei programação e ele ficou animado….pq geralmente ele não quer participar das recreações do condomínio."
         },
         {
-          "id": "damha3-21",
+          "id": "damha3-27",
           "name": "Pedro Miguel Passos",
           "age": "11 anos",
-          "paid": false,
+          "paid": true,
           "responsible": "Michele Cristina Rodrigues",
           "phone": "WhatsApp: 67992740887 | Emergência: 67992710545",
           "authorizedPickup": "",
@@ -1356,10 +1460,10 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Ele e bem participativo"
         },
         {
-          "id": "damha3-22",
+          "id": "damha3-28",
           "name": "Rafaela Guedes",
           "age": "6 anos",
-          "paid": false,
+          "paid": true,
           "responsible": "Claudia Guedes",
           "phone": "WhatsApp: 67-99271-0545 | Emergência: 67-99282-0545. Eduardo Guedes (pai)",
           "authorizedPickup": "Bianca e Moisés (tios) - 67- 98162-0104",
@@ -1369,7 +1473,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Não autorizo • Apoio/Obs: A princípio Rafa só precisa de uma ajuda de uma adulto para começar a ficar a vontade com as outras crianças."
         },
         {
-          "id": "damha3-23",
+          "id": "damha3-29",
           "name": "Rafaella Alvarenga",
           "age": "4 anos",
           "paid": true,
@@ -1382,10 +1486,10 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Será a primeira vez dela na colônia."
         },
         {
-          "id": "damha3-24",
+          "id": "damha3-30",
           "name": "Sabrina Carmo",
           "age": "11 anos",
-          "paid": false,
+          "paid": true,
           "responsible": "Lilian de Campos Carmo",
           "phone": "WhatsApp: 67999968494 | Emergência: 67999537294",
           "authorizedPickup": "",
@@ -1395,7 +1499,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "damha3-25",
+          "id": "damha3-31",
           "name": "Vinícius Alvarenga",
           "age": "6 anos",
           "paid": true,
@@ -1418,7 +1522,7 @@ export const DEFAULT_CONFIG = {
       "hours": "13h30 às 17h30",
       "turmasInfo": "2 turmas: Turma 1 (4, 5 e 6 anos) e Turma 2 (a partir de 7 anos) • 3 anos acompanhada",
       "pricing": "Semana: R$ 180 • 2 irmãos: R$ 320",
-      "teachers": "Tio André e Equipe",
+      "teachers": "Turma A (até 6 anos): Tia Lais e Adrielli | Turma B (7+ anos): Vitoria, Rhaira e Flavia",
       "artUrl": "/artes/villas-damha-14-18-dez.jpg",
       "familyPassword": "VILLAS26",
       "teacherPassword": "PROFVILLAS26",
@@ -1548,6 +1652,19 @@ export const DEFAULT_CONFIG = {
       "children": [
         {
           "id": "villas-1",
+          "name": "Alice Vicente Soares Brustolin",
+          "age": "7 anos",
+          "paid": true,
+          "responsible": "Gustavo Antonio Brustolin",
+          "phone": "WhatsApp: 67981821111 | Emergência: Larissa 67981574747",
+          "authorizedPickup": "Larissa Erani Buzzo 67981574747",
+          "medications": "",
+          "allergies": "Nenhuma",
+          "restrictions": "",
+          "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Não autorizo"
+        },
+        {
+          "id": "villas-2",
           "name": "Aline Hinata Mascarenhas Yamada",
           "age": "3 anos",
           "paid": true,
@@ -1560,7 +1677,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Eu, o pai ou o avô estaremos presentes, pois ela tem 3 anos, então qualquer coisa conversamos com ela."
         },
         {
-          "id": "villas-2",
+          "id": "villas-3",
           "name": "Amelie Viegas Meira",
           "age": "11 anos",
           "paid": true,
@@ -1573,7 +1690,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "villas-3",
+          "id": "villas-4",
           "name": "Anna Luísa Coimbra Foizer",
           "age": "7 anos",
           "paid": true,
@@ -1586,7 +1703,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Tranquila"
         },
         {
-          "id": "villas-4",
+          "id": "villas-5",
           "name": "Ariel Rigo de Castro",
           "age": "5 anos",
           "paid": true,
@@ -1599,7 +1716,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Ela sempre participa"
         },
         {
-          "id": "villas-5",
+          "id": "villas-6",
           "name": "Betina Carneiro Chociai",
           "age": "3 anos",
           "paid": true,
@@ -1612,7 +1729,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Não autorizo • Apoio/Obs: Interatividade e confiança."
         },
         {
-          "id": "villas-6",
+          "id": "villas-7",
           "name": "Betina Menezes dias Maciel",
           "age": "8 anos",
           "paid": true,
@@ -1625,7 +1742,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Ok"
         },
         {
-          "id": "villas-7",
+          "id": "villas-8",
           "name": "Davi Poiato Vieira",
           "age": "9 anos",
           "paid": true,
@@ -1638,7 +1755,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "villas-8",
+          "id": "villas-9",
           "name": "Denis Henrique Roza Martins",
           "age": "11 anos",
           "paid": true,
@@ -1651,7 +1768,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Naturalmente"
         },
         {
-          "id": "villas-9",
+          "id": "villas-10",
           "name": "Eduardo Bogdanovicz Pereira de Figueiredo",
           "age": "7 anos",
           "paid": true,
@@ -1664,7 +1781,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Conversar, chamar"
         },
         {
-          "id": "villas-10",
+          "id": "villas-11",
           "name": "Enrico Perezin Hentschke",
           "age": "5 anos",
           "paid": true,
@@ -1677,7 +1794,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Os amigos dele são mais velhos, e pelo corte de idade ele ficará separado. Ele precisa de um adulto que se conecte com ele e ele sinta confiança, depois disso ele vai numa boa."
         },
         {
-          "id": "villas-11",
+          "id": "villas-12",
           "name": "Fernanda Nogueira Valeriano",
           "age": "8 anos",
           "paid": true,
@@ -1690,7 +1807,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: A Fernanda se beneficia de um ambiente acolhedor, com incentivo à interação com outras crianças e orientações claras sobre as brincadeiras. É importante respeitar seu tempo de adaptação, incentivando sua participação de forma natural, sem pressioná-la."
         },
         {
-          "id": "villas-12",
+          "id": "villas-13",
           "name": "Francisco Coelho Oliveira Lopes",
           "age": "10 anos",
           "paid": true,
@@ -1703,7 +1820,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "villas-13",
+          "id": "villas-14",
           "name": "Gabriel Pohl Mendonça",
           "age": "11 anos",
           "paid": true,
@@ -1716,7 +1833,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 2 — 07/12 a 11/12, Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "villas-14",
+          "id": "villas-15",
           "name": "Gustavo Ramos Rodriguez",
           "age": "10 anos",
           "paid": true,
@@ -1729,7 +1846,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Pessoa atenciosa"
         },
         {
-          "id": "villas-15",
+          "id": "villas-16",
           "name": "Heitor Drysdale Canato",
           "age": "8 anos",
           "paid": true,
@@ -1742,7 +1859,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "villas-16",
+          "id": "villas-17",
           "name": "Helena Drysdale Canato",
           "age": "11 anos",
           "paid": true,
@@ -1755,7 +1872,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "villas-17",
+          "id": "villas-18",
           "name": "Heloísa Rodrigues Bernal",
           "age": "12 anos",
           "paid": true,
@@ -1768,7 +1885,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "villas-18",
+          "id": "villas-19",
           "name": "Henrique nunes velloso vilela",
           "age": "7 anos",
           "paid": true,
@@ -1781,7 +1898,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Acolher"
         },
         {
-          "id": "villas-19",
+          "id": "villas-20",
           "name": "Isabela Araújo Escrivano",
           "age": "12 anos",
           "paid": true,
@@ -1794,7 +1911,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "villas-20",
+          "id": "villas-21",
           "name": "José Eduardo de Carvalho Moreira Wagner",
           "age": "8 anos",
           "paid": true,
@@ -1807,9 +1924,9 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Tratando conflitos no particular sem expo-lo na frente dos outros"
         },
         {
-          "id": "villas-21",
+          "id": "villas-22",
           "name": "José Henrique da Silva Andrade",
-          "age": "5 anos",
+          "age": "6 anos",
           "paid": true,
           "responsible": "Daiane Cristina da Silva Andrade",
           "phone": "WhatsApp: (67)996057461 | Emergência: Lúcio (67)998108274",
@@ -1820,7 +1937,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "villas-22",
+          "id": "villas-23",
           "name": "João Bernardo Bertola Pimentel",
           "age": "4 anos",
           "paid": true,
@@ -1833,7 +1950,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Ele gosta de ajudar os prof. E fantasia muito."
         },
         {
-          "id": "villas-23",
+          "id": "villas-24",
           "name": "João Bernardo de Carvalho Moreira Wagner",
           "age": "10 anos",
           "paid": true,
@@ -1846,7 +1963,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Chamar sua atenção no particular, evitar expor na frente de todos mundo"
         },
         {
-          "id": "villas-24",
+          "id": "villas-25",
           "name": "João Guilherme Coimbra Foizer",
           "age": "4 anos",
           "paid": true,
@@ -1859,7 +1976,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Se estiver chato, ligar para a Babá"
         },
         {
-          "id": "villas-25",
+          "id": "villas-26",
           "name": "João Gustavo Roza Martins",
           "age": "8 anos",
           "paid": true,
@@ -1872,9 +1989,9 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Gosta de auxiliar"
         },
         {
-          "id": "villas-26",
+          "id": "villas-27",
           "name": "João Miguel da Silva Andrade",
-          "age": "5 anos",
+          "age": "6 anos",
           "paid": true,
           "responsible": "Daiane Cristina da Silva Andrade",
           "phone": "WhatsApp: (67)996057461 | Emergência: Lúcio (67)998108274",
@@ -1885,7 +2002,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "villas-27",
+          "id": "villas-28",
           "name": "Laura Ramos Engel",
           "age": "5 anos",
           "paid": true,
@@ -1898,7 +2015,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Não autorizo • Apoio/Obs: Ter amigos conhecidos proximo"
         },
         {
-          "id": "villas-28",
+          "id": "villas-29",
           "name": "Lorenzo Massuda de Oliveira",
           "age": "8 anos",
           "paid": true,
@@ -1911,7 +2028,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Ele entrosa facilmente"
         },
         {
-          "id": "villas-29",
+          "id": "villas-30",
           "name": "Lucas Correia Caminha",
           "age": "7 anos",
           "paid": true,
@@ -1924,7 +2041,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Não autorizo • Apoio/Obs: Não"
         },
         {
-          "id": "villas-30",
+          "id": "villas-31",
           "name": "Lucas Reis Pereira",
           "age": "8 anos",
           "paid": true,
@@ -1934,10 +2051,23 @@ export const DEFAULT_CONFIG = {
           "medications": "",
           "allergies": "Não",
           "restrictions": "",
-          "notes": "Participação: Diária — 14/12/2026 • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Não autorizo • Apoio/Obs: Conversa e alegria"
+          "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Não autorizo • Apoio/Obs: Conversa e alegria"
         },
         {
-          "id": "villas-31",
+          "id": "villas-32",
+          "name": "Lucas Silva Souza Francischetto",
+          "age": "8 anos",
+          "paid": true,
+          "responsible": "Karla Gabrielle Silva Souza Francischetto",
+          "phone": "WhatsApp: (21)972299886 | Emergência: (27)99718-1944 (contato do Pai - Cezar)",
+          "authorizedPickup": "Cezar Francischetto Quitiba (27)99718-1944",
+          "medications": "",
+          "allergies": "Nenhuma",
+          "restrictions": "",
+          "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Ele conhece uma amiguinha que vai participar também, Fernanda da casa 58"
+        },
+        {
+          "id": "villas-33",
           "name": "Maria Fernanda Bueno Smaniotto",
           "age": "11 anos",
           "paid": true,
@@ -1950,7 +2080,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "villas-32",
+          "id": "villas-34",
           "name": "Maria Helena da Silva Andrade",
           "age": "8 anos",
           "paid": true,
@@ -1963,7 +2093,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "villas-33",
+          "id": "villas-35",
           "name": "Maria Luiza Perezin Hentschke",
           "age": "8 anos",
           "paid": true,
@@ -1976,7 +2106,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Malu precisa de um apoio de uma adulta ali incentivando no início, depois vai numa boa."
         },
         {
-          "id": "villas-34",
+          "id": "villas-36",
           "name": "Melina nunes velloso vilela",
           "age": "10 anos",
           "paid": true,
@@ -1989,7 +2119,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Acolher"
         },
         {
-          "id": "villas-35",
+          "id": "villas-37",
           "name": "Miguel Macedo de Rezende",
           "age": "8 anos",
           "paid": true,
@@ -2002,7 +2132,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Apoio/Obs: Só chamar que ele vai"
         },
         {
-          "id": "villas-36",
+          "id": "villas-38",
           "name": "Pedro Henrique Weis Rosa",
           "age": "8 anos",
           "paid": true,
@@ -2015,7 +2145,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Não tem necessidade"
         },
         {
-          "id": "villas-37",
+          "id": "villas-39",
           "name": "Pedro José Soares Brigatto",
           "age": "8 anos",
           "paid": true,
@@ -2028,7 +2158,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 2 — 07/12 a 11/12, Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "villas-38",
+          "id": "villas-40",
           "name": "Rafael Cardoso",
           "age": "9 anos",
           "paid": true,
@@ -2041,7 +2171,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "villas-39",
+          "id": "villas-41",
           "name": "Rafael Spessatto Clivatti",
           "age": "7 anos",
           "paid": true,
@@ -2054,7 +2184,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "villas-40",
+          "id": "villas-42",
           "name": "Sofia Sobral Chierici",
           "age": "6 anos",
           "paid": true,
@@ -2067,7 +2197,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Na verdade, como a Sofia tem quase 7 anos, se possível, gostaria que a equipe avaliasse as brincadeiras das 2 faixas etárias e a ajudasse a escolher a brincadeira que se enquadre melhor para ela, a cada brincadeira nova. É possível? Muito obrigada!"
         },
         {
-          "id": "villas-41",
+          "id": "villas-43",
           "name": "Vicente Menezes dias Maciel",
           "age": "5 anos",
           "paid": true,
@@ -2090,7 +2220,7 @@ export const DEFAULT_CONFIG = {
       "hours": "13h30 às 17h30",
       "turmasInfo": "Turma única – a partir de 4 anos",
       "pricing": "Semana: R$ 180 • Diária: R$ 70",
-      "teachers": "Tio André e Equipe",
+      "teachers": "Turma A (até 6 anos): Nicoly e Simone | Turma B (7+ anos): Rhayna Vitória e Apolo",
       "artUrl": "/artes/acqua-verao-14-18-dez.jpg",
       "familyPassword": "ACQUA26",
       "teacherPassword": "PROFACQUA26",
@@ -2243,6 +2373,19 @@ export const DEFAULT_CONFIG = {
         },
         {
           "id": "acqua-3",
+          "name": "Antonella.Marques Alves",
+          "age": "9 anos",
+          "paid": true,
+          "responsible": "Marta de Fátima Boer",
+          "phone": "WhatsApp: 67 981364506 | Emergência: 67 996112504",
+          "authorizedPickup": "Marta Boer e Daniela Prado",
+          "medications": "",
+          "allergies": "Não",
+          "restrictions": "",
+          "notes": "Participação: Diária — 14/12/2026 • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
+        },
+        {
+          "id": "acqua-4",
           "name": "Bento Costa Folhes",
           "age": "8 anos",
           "paid": true,
@@ -2255,7 +2398,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "acqua-4",
+          "id": "acqua-5",
           "name": "Clara Mafra Soler",
           "age": "11 anos",
           "paid": true,
@@ -2268,7 +2411,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Não autorizo"
         },
         {
-          "id": "acqua-5",
+          "id": "acqua-6",
           "name": "Elisa Hikari São Pedro Watanabe",
           "age": "5 anos",
           "paid": true,
@@ -2281,7 +2424,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "acqua-6",
+          "id": "acqua-7",
           "name": "Eva Maria Garcia Ayres",
           "age": "4 anos",
           "paid": true,
@@ -2294,7 +2437,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Ela gosta de tudo"
         },
         {
-          "id": "acqua-7",
+          "id": "acqua-8",
           "name": "Giovana Prado Vargas",
           "age": "6 anos",
           "paid": true,
@@ -2307,7 +2450,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "acqua-8",
+          "id": "acqua-9",
           "name": "Guilherme Wahl Salinas",
           "age": "6 anos",
           "paid": true,
@@ -2320,7 +2463,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Ele participa, e é mto competitivo"
         },
         {
-          "id": "acqua-9",
+          "id": "acqua-10",
           "name": "Isabela Figueiredo Wahl",
           "age": "4 anos",
           "paid": true,
@@ -2333,7 +2476,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "acqua-10",
+          "id": "acqua-11",
           "name": "José Barbosa Blans",
           "age": "3 anos",
           "paid": true,
@@ -2346,7 +2489,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Ele participa bem"
         },
         {
-          "id": "acqua-11",
+          "id": "acqua-12",
           "name": "João Henrique de Oliveira Cavassa",
           "age": "4 anos",
           "paid": true,
@@ -2359,7 +2502,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Ele costuma se enturmar fácil e participa bem de tudo, especialmente quando envolve movimento (correr/brincar livre)"
         },
         {
-          "id": "acqua-12",
+          "id": "acqua-13",
           "name": "Julia Mattos dos Reis",
           "age": "9 anos",
           "paid": true,
@@ -2372,7 +2515,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "acqua-13",
+          "id": "acqua-14",
           "name": "Laura Prata Gonçalves",
           "age": "5 anos",
           "paid": true,
@@ -2385,7 +2528,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "acqua-14",
+          "id": "acqua-15",
           "name": "Lucas Figueiredo Metz",
           "age": "7 anos",
           "paid": true,
@@ -2398,7 +2541,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "acqua-15",
+          "id": "acqua-16",
           "name": "Lucas Lemos Navarros Filho",
           "age": "8 anos",
           "paid": true,
@@ -2411,7 +2554,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Luquinhas é tranquilo. Gosta muito de brincar com os amiguinhos."
         },
         {
-          "id": "acqua-16",
+          "id": "acqua-17",
           "name": "Maria Eduarda Ferreira Garcia",
           "age": "7 anos",
           "paid": true,
@@ -2424,7 +2567,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Apresentar para os colegas"
         },
         {
-          "id": "acqua-17",
+          "id": "acqua-18",
           "name": "Maria Leite Costa",
           "age": "4 anos",
           "paid": true,
@@ -2437,7 +2580,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Diária — 16/12/2026 • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Encorajar ela, segurança."
         },
         {
-          "id": "acqua-18",
+          "id": "acqua-19",
           "name": "Mariana Barbosa Blans",
           "age": "7 anos",
           "paid": true,
@@ -2450,7 +2593,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Ela é uma criança sensível mas ela participa bem"
         },
         {
-          "id": "acqua-19",
+          "id": "acqua-20",
           "name": "Marina Prado Vargas",
           "age": "9 anos",
           "paid": true,
@@ -2473,7 +2616,7 @@ export const DEFAULT_CONFIG = {
       "hours": "13h30 às 17h30",
       "turmasInfo": "Turma única – a partir de 4 anos",
       "pricing": "Semana: R$ 180 • Diária: R$ 70",
-      "teachers": "Tio André e Equipe",
+      "teachers": "Brenda e Fhernanda",
       "artUrl": "/artes/setvillage-2-14-18-dez.jpg",
       "familyPassword": "SETVILLAGE26",
       "teacherPassword": "PROFSET26",
@@ -2691,6 +2834,19 @@ export const DEFAULT_CONFIG = {
         },
         {
           "id": "setv-8",
+          "name": "Frederico El Kadri de Andrade",
+          "age": "13 anos",
+          "paid": true,
+          "responsible": "Nemer El Kadri",
+          "phone": "WhatsApp: 67981621817 | Emergência: 67993032020",
+          "authorizedPickup": "",
+          "medications": "",
+          "allergies": "Nenhuma",
+          "restrictions": "",
+          "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Futebol"
+        },
+        {
+          "id": "setv-9",
           "name": "Guilherme Azevedo da Silva Alves",
           "age": "10 anos",
           "paid": true,
@@ -2703,7 +2859,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "setv-9",
+          "id": "setv-10",
           "name": "Ian Caires Kettenhuber",
           "age": "10 anos",
           "paid": true,
@@ -2716,7 +2872,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "setv-10",
+          "id": "setv-11",
           "name": "Issam Moussa Neto",
           "age": "11 anos",
           "paid": true,
@@ -2729,7 +2885,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Brincadeiras para a idade, com bola"
         },
         {
-          "id": "setv-11",
+          "id": "setv-12",
           "name": "Joana Scobar Bignotto",
           "age": "7 anos",
           "paid": true,
@@ -2742,7 +2898,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Participa tranquilamente"
         },
         {
-          "id": "setv-12",
+          "id": "setv-13",
           "name": "Joaquim Scobar Bignotto",
           "age": "5 anos",
           "paid": true,
@@ -2755,7 +2911,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Participa tranquilamente"
         },
         {
-          "id": "setv-13",
+          "id": "setv-14",
           "name": "Maria Cecília de Almeida Caires",
           "age": "6 anos",
           "paid": true,
@@ -2768,7 +2924,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "setv-14",
+          "id": "setv-15",
           "name": "Mateus de Almeida Caires Pinto",
           "age": "9 anos",
           "paid": true,
@@ -2781,7 +2937,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "setv-15",
+          "id": "setv-16",
           "name": "Munir Dahroug Moussa",
           "age": "9 anos",
           "paid": true,
@@ -2794,7 +2950,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Chama-lá pelo nome"
         },
         {
-          "id": "setv-16",
+          "id": "setv-17",
           "name": "Sara Caires Kettenhuber",
           "age": "6 anos",
           "paid": true,
@@ -2805,6 +2961,19 @@ export const DEFAULT_CONFIG = {
           "allergies": "Nenhuma",
           "restrictions": "",
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
+        },
+        {
+          "id": "setv-18",
+          "name": "ísis oliveira delatori",
+          "age": "6 anos",
+          "paid": true,
+          "responsible": "bruna camila de oliveira",
+          "phone": "WhatsApp: 67982005385 | Emergência: 67992916565",
+          "authorizedPickup": "bruna 67982005385",
+          "medications": "",
+          "allergies": "nenhuma",
+          "restrictions": "",
+          "notes": "Participação: Diária — 16/12/2026 • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: convidando a para iniciar ela é tímida."
         }
       ],
       "attendance": {},
@@ -2817,7 +2986,7 @@ export const DEFAULT_CONFIG = {
       "hours": "13h30 às 17h30",
       "turmasInfo": "2 turmas divididas por faixa etária (a partir de 3 anos)",
       "pricing": "Semana: R$ 180",
-      "teachers": "Tio André e Equipe",
+      "teachers": "Turma A (até 6 anos): Nayara, Lisangela e Beatriz Schultz | Turma B (7+ anos): Maisa e Larissa",
       "artUrl": "/artes/grand-village-14-18-dez.jpg",
       "familyPassword": "GRAND26",
       "teacherPassword": "PROFGRAND26",
@@ -2957,6 +3126,19 @@ export const DEFAULT_CONFIG = {
         },
         {
           "id": "grand-2",
+          "name": "Antônio Alves Ribeiro",
+          "age": "5 anos",
+          "paid": false,
+          "responsible": "ARIANA ALVES",
+          "phone": "WhatsApp: 67992586868 | Emergência: Renato 67- 99248-2794",
+          "authorizedPickup": "Renato 67 99248-2794 Ariana 99258-6868",
+          "medications": "",
+          "allergies": "Nenhuma",
+          "restrictions": "",
+          "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 2 — 07/12 a 11/12 • Foto/Vídeo: Autorizo"
+        },
+        {
+          "id": "grand-3",
           "name": "Bernardo Frigeri",
           "age": "6 anos",
           "paid": true,
@@ -2969,7 +3151,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "grand-3",
+          "id": "grand-4",
           "name": "Caetano Pedroli Ferreira",
           "age": "5 anos",
           "paid": true,
@@ -2982,7 +3164,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Não autorizo • Apoio/Obs: É bem participativo"
         },
         {
-          "id": "grand-4",
+          "id": "grand-5",
           "name": "Camille bucalon",
           "age": "4 anos",
           "paid": true,
@@ -2995,7 +3177,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "grand-5",
+          "id": "grand-6",
           "name": "Clarice Pedroli Ferreira",
           "age": "2 anos",
           "paid": true,
@@ -3008,7 +3190,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Não autorizo • Apoio/Obs: É participativa. Adora pega pega"
         },
         {
-          "id": "grand-6",
+          "id": "grand-7",
           "name": "Emanuel Roque",
           "age": "9 anos",
           "paid": true,
@@ -3021,7 +3203,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Não autorizo • Apoio/Obs: Incentivando"
         },
         {
-          "id": "grand-7",
+          "id": "grand-8",
           "name": "Esther Faria Queiroz Matsumoto",
           "age": "6 anos",
           "paid": true,
@@ -3034,7 +3216,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Gosta de ser acolhida e de colinho kkk"
         },
         {
-          "id": "grand-8",
+          "id": "grand-9",
           "name": "Gabriel Santos de Arruda",
           "age": "5 anos",
           "paid": true,
@@ -3047,7 +3229,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Não autorizo"
         },
         {
-          "id": "grand-9",
+          "id": "grand-10",
           "name": "Gabriela Frigeri",
           "age": "3 anos",
           "paid": true,
@@ -3060,7 +3242,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "grand-10",
+          "id": "grand-11",
           "name": "Gael Camargo",
           "age": "5 anos",
           "paid": true,
@@ -3073,7 +3255,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Gael é brincalhão.. acredito que ele gosta das brincadeiras.."
         },
         {
-          "id": "grand-11",
+          "id": "grand-12",
           "name": "Gustavo Medrado",
           "age": "11 anos",
           "paid": true,
@@ -3086,7 +3268,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "grand-12",
+          "id": "grand-13",
           "name": "Helena Bueno Lara",
           "age": "9 anos",
           "paid": true,
@@ -3099,7 +3281,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "grand-13",
+          "id": "grand-14",
           "name": "Helena Santos de Arruda",
           "age": "7 anos",
           "paid": true,
@@ -3112,7 +3294,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Não autorizo"
         },
         {
-          "id": "grand-14",
+          "id": "grand-15",
           "name": "Isabel Baes Quevedo",
           "age": "8 anos",
           "paid": true,
@@ -3125,7 +3307,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Ela e bem participativa em tudo, so convida-la"
         },
         {
-          "id": "grand-15",
+          "id": "grand-16",
           "name": "Isis Roberto",
           "age": "8 anos",
           "paid": true,
@@ -3138,7 +3320,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "grand-16",
+          "id": "grand-17",
           "name": "Joaquim Roque Lima",
           "age": "7 anos",
           "paid": true,
@@ -3151,10 +3333,10 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Não autorizo • Apoio/Obs: Incentivando"
         },
         {
-          "id": "grand-17",
+          "id": "grand-18",
           "name": "Lucas de Almeida Orondjian",
           "age": "5 anos",
-          "paid": false,
+          "paid": true,
           "responsible": "Natalia de Almeida Silva",
           "phone": "WhatsApp: 67 999752310",
           "authorizedPickup": "",
@@ -3164,7 +3346,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "grand-18",
+          "id": "grand-19",
           "name": "Luiza couto",
           "age": "4 anos",
           "paid": true,
@@ -3177,7 +3359,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Não autorizo"
         },
         {
-          "id": "grand-19",
+          "id": "grand-20",
           "name": "Luke Mota",
           "age": "4 anos",
           "paid": true,
@@ -3190,10 +3372,10 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "grand-20",
+          "id": "grand-21",
           "name": "Maria Clara Orondjian",
           "age": "9 anos",
-          "paid": false,
+          "paid": true,
           "responsible": "Natalia de Almeida Orondjian",
           "phone": "WhatsApp: 67999752310",
           "authorizedPickup": "",
@@ -3203,7 +3385,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "grand-21",
+          "id": "grand-22",
           "name": "Maria Júlia A R Lima",
           "age": "11 anos",
           "paid": true,
@@ -3216,7 +3398,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Diária — 14/12/2026 • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Não autorizo • Apoio/Obs: Interagindo"
         },
         {
-          "id": "grand-22",
+          "id": "grand-23",
           "name": "Maria Júlia S Zambillo",
           "age": "8 anos",
           "paid": true,
@@ -3229,7 +3411,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Ela normalmente é super participativa"
         },
         {
-          "id": "grand-23",
+          "id": "grand-24",
           "name": "Maria Sophia Figueiró Borges",
           "age": "10 anos",
           "paid": true,
@@ -3242,7 +3424,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Ela não gosta que a toque (abraços, beijo)"
         },
         {
-          "id": "grand-24",
+          "id": "grand-25",
           "name": "Mariah",
           "age": "9 anos",
           "paid": true,
@@ -3255,7 +3437,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "grand-25",
+          "id": "grand-26",
           "name": "Mariana Pereira Dias",
           "age": "10 anos",
           "paid": true,
@@ -3268,7 +3450,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "grand-26",
+          "id": "grand-27",
           "name": "Mariê Frigeri",
           "age": "7 anos",
           "paid": true,
@@ -3281,7 +3463,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo"
         },
         {
-          "id": "grand-27",
+          "id": "grand-28",
           "name": "Mathias Carpes Ely",
           "age": "5 anos",
           "paid": true,
@@ -3294,7 +3476,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Atenção"
         },
         {
-          "id": "grand-28",
+          "id": "grand-29",
           "name": "Murilo Leonardo de Paula Lopes",
           "age": "4 anos",
           "paid": true,
@@ -3307,7 +3489,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Gosta do grupo. Copia e se integra aos pares."
         },
         {
-          "id": "grand-29",
+          "id": "grand-30",
           "name": "Nina Isabela Nogueira do Amaral",
           "age": "9 anos",
           "paid": true,
@@ -3320,7 +3502,7 @@ export const DEFAULT_CONFIG = {
           "notes": "Participação: Semana(s) completa(s) • Semanas: Semana 3 — 14/12 a 18/12 • Foto/Vídeo: Autorizo • Apoio/Obs: Tranquila"
         },
         {
-          "id": "grand-30",
+          "id": "grand-31",
           "name": "Theo Mota",
           "age": "4 anos",
           "paid": true,

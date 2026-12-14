@@ -116,6 +116,12 @@ export default async (req) => {
       }
     }
 
+    for (const condo of config.condos) {
+      if (Array.isArray(condo.children)) {
+        condo.children.sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "pt-BR", { sensitivity: "base" }));
+      }
+    }
+
     await saveConfig(config);
     return jsonResponse({ ok: true, added, updated });
   } catch (err) {

@@ -1132,7 +1132,7 @@
       if (!show) return;
 
       const dayId = $("fAttendanceDaySelect").value;
-      const children = c.children || [];
+      const children = [...(c.children || [])].sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "pt-BR", { sensitivity: "base" }));
       if (!children.length) {
         $("fChildrenList").innerHTML = '<div class="empty-state">Lista de crianças em atualização pelos professores.</div>';
         return;
@@ -1395,7 +1395,7 @@
     }
 
     function buildAttendanceHistoryHtml(c) {
-      const children = c.children || [];
+      const children = [...(c.children || [])].sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "pt-BR", { sensitivity: "base" }));
       const sched = c.schedule || [];
       if (!children.length || !sched.length) return '<div class="empty-state">Sem registros de chamada ainda.</div>';
       const twoTurmas = sched.some((d) => d.t2Title) || /2 turmas/i.test(c.turmasInfo || "");
@@ -1582,7 +1582,7 @@
     function renderTeacherAttendance() {
       const c = state.teacherCondo;
       const dayId = $("tAttendanceDay").value;
-      const children = c.children || [];
+      const children = [...(c.children || [])].sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "pt-BR", { sensitivity: "base" }));
       const twoTurmas = (c.schedule || []).some((d) => d.t2Title) || /2 turmas/i.test(c.turmasInfo || "");
       if (!state.tTurmaFilter) state.tTurmaFilter = "all";
       const filterBar = $("tTurmaFilterBar");
@@ -2133,7 +2133,7 @@
     function renderAdminAttendance() {
       const c = getAdminCondo();
       const dayId = $("aAttendanceDay").value;
-      const children = c.children || [];
+      const children = [...(c.children || [])].sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "pt-BR", { sensitivity: "base" }));
       const twoTurmas = (c.schedule || []).some((d) => d.t2Title) || /2 turmas/i.test(c.turmasInfo || "");
       const renderARow = (ch) => {
         const st = getAttStatus(c, dayId, ch.id);
